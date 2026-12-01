@@ -607,6 +607,7 @@ main, .site-header, .modal, .toast, .config-banner { position: relative; z-index
   margin-top: 0.35rem;
 }
 .offer-price span { font-size: 0.36em; letter-spacing: 0.28em; color: #8a6a28; }
+.offer-usd { font-size: 0.95rem; color: var(--crema-muted); margin-top: 0.2rem; font-style: italic; }
 .offer-tag {
   font-size: 0.64rem; letter-spacing: 0.22em; text-transform: uppercase;
   color: #6f5318;
