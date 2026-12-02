@@ -4,21 +4,64 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Orden Creativo — Fernando Matias Acri Gorbalan</title>
-
+  <title>Orden Creativo | Fernando Acri — Creatividad y Mirada Sistémica</title>
   <meta
     name="description"
-    content="Orden Creativo. Constelaciones del Dinero, Áurea — Oráculo Sistémico de 22 Arcanos, y acompañamiento sistémico y creativo."
+    content="Conocé Orden Creativo: herramientas simbólicas, ÁUREA, Constelaciones del Dinero y acompañamientos individuales creados por Fernando Matías Acri."
   />
+  <meta name="author" content="Fernando Matías Acri" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#f6f2e9" />
+  <link rel="canonical" href="https://ingustudio-ai.github.io/oc-orden-creativo/" />
+
+  <!-- Open Graph / Redes -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Orden Creativo" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:url" content="https://ingustudio-ai.github.io/oc-orden-creativo/" />
+  <meta property="og:title" content="Orden Creativo | Fernando Acri — Creatividad y Mirada Sistémica" />
+  <meta
+    property="og:description"
+    content="Herramientas simbólicas, ÁUREA, Constelaciones del Dinero y acompañamientos individuales. Un espacio donde la creatividad se encuentra con la mirada sistémica."
+  />
+  <meta property="og:image" content="https://ingustudio-ai.github.io/oc-orden-creativo/assets/og-orden-creativo.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Orden Creativo — Fernando Matías Acri" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Orden Creativo | Fernando Acri" />
+  <meta
+    name="twitter:description"
+    content="Herramientas simbólicas, ÁUREA, Constelaciones del Dinero y acompañamientos individuales."
+  />
+  <meta name="twitter:image" content="https://ingustudio-ai.github.io/oc-orden-creativo/assets/og-orden-creativo.png" />
 
   <link rel="icon" href="assets/favicon-circulo.png" type="image/png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="image" href="assets/hero-orden-creativo.webp" />
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
     rel="stylesheet"
   />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Orden Creativo",
+    "url": "https://ingustudio-ai.github.io/oc-orden-creativo/",
+    "logo": "https://ingustudio-ai.github.io/oc-orden-creativo/assets/logo-campo-sagrado.webp",
+    "email": "ingu.studio@gmail.com",
+    "description": "Universo de experiencias, herramientas simbólicas y acompañamientos que integran creatividad y mirada sistémica.",
+    "founder": {
+      "@type": "Person",
+      "name": "Fernando Matías Acri",
+      "jobTitle": "Diseñador gráfico y creador de Orden Creativo"
+    }
+  }
+  </script>
 
   <style>
     :root {
@@ -57,19 +100,50 @@
       line-height: 1.08;
     }
     a { color: inherit; text-decoration: none; }
-    a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    img { max-width: 100%; }
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
 
     .container { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
 
+    .skip-link {
+      position: absolute; top: -120px; left: 16px; z-index: 100;
+      padding: 12px 24px; background: var(--black); color: var(--white);
+      font-size: 13px; border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* BOTONES */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      padding: 15px 26px; border-radius: 999px; border: 1px solid transparent;
+      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+      font-family: inherit; cursor: pointer;
+      transition: all var(--transition);
+    }
+    .btn-solid { background: var(--black); color: var(--white); }
+    .btn-solid:hover { background: var(--gold); color: var(--black); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(181, 154, 98, 0.25); }
+    .btn-line { border-color: rgba(23, 23, 20, 0.20); color: var(--black); background: transparent; }
+    .btn-line:hover { background: var(--black); border-color: var(--black); color: var(--white); }
+    .btn-arrow { font-size: 16px; line-height: 1; transition: transform var(--transition); }
+    .btn:hover .btn-arrow { transform: translateX(4px); }
+
     /* HEADER */
     header {
-      position: absolute; top: 0; left: 0; width: 100%; z-index: 20; padding: 28px 0;
+      position: relative; z-index: 20; padding: 28px 0 0;
+      background: var(--cream);
     }
-    .nav { display: flex; flex-direction: column; align-items: center; position: relative; gap: 16px; }
+    .nav { display: flex; flex-direction: column; align-items: center; position: relative; gap: 14px; }
     .brand { display: flex; align-items: center; }
     .nav-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
     .brand img {
-      height: 160px; width: 160px; object-fit: cover;
+      height: 148px; width: 148px; object-fit: cover;
       border-radius: 50%; border: 2px solid var(--gold);
       background: var(--white); padding: 6px;
       box-shadow: var(--shadow-soft);
@@ -85,72 +159,195 @@
 
     /* HERO */
     .hero {
-      min-height: 90vh; display: flex; align-items: center; justify-content: center;
-      text-align: center; position: relative; overflow: hidden;
+      position: relative; overflow: hidden;
+      padding: 56px 0 110px;
       background:
-        radial-gradient(ellipse at 50% 40%, rgba(181, 154, 98, 0.10), transparent 55%),
-        radial-gradient(ellipse at 80% 80%, rgba(181, 154, 98, 0.06), transparent 40%),
+        linear-gradient(180deg, var(--cream) 0px, rgba(246, 242, 233, 0) 150px),
+        radial-gradient(ellipse at 20% 15%, rgba(181, 154, 98, 0.12), transparent 55%),
+        radial-gradient(ellipse at 85% 85%, rgba(181, 154, 98, 0.10), transparent 45%),
         var(--cream);
     }
-    .hero::before { content: ""; position: absolute; width: 600px; height: 600px; border: 1px solid rgba(181, 154, 98, 0.15); border-radius: 50%; left: -200px; top: -200px; animation: float 20s ease-in-out infinite; }
-    .hero::after { content: ""; position: absolute; width: 480px; height: 480px; border: 1px solid rgba(181, 154, 98, 0.18); border-radius: 50%; right: -140px; bottom: -150px; animation: float 25s ease-in-out infinite reverse; }
-    @keyframes float { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(20px, -20px); } }
-    .hero-content { max-width: 850px; position: relative; z-index: 2; padding-top: 60px; }
+    .hero::before {
+      content: ""; position: absolute; width: 620px; height: 620px;
+      border: 1px solid rgba(181, 154, 98, 0.16); border-radius: 50%;
+      left: -260px; top: -220px; pointer-events: none;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1.02fr; gap: 56px; align-items: center; position: relative; z-index: 2; }
     .eyebrow {
-      display: inline-flex; align-items: center; gap: 14px; margin-bottom: 30px;
+      display: inline-flex; align-items: center; gap: 12px; margin-bottom: 26px;
       font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-dark);
-      padding: 8px 20px; background: rgba(255, 255, 255, 0.5); border-radius: 999px;
-      border: 1px solid rgba(181, 154, 98, 0.15); backdrop-filter: blur(8px);
+      padding: 8px 18px; background: rgba(255, 255, 255, 0.55); border-radius: 999px;
+      border: 1px solid rgba(181, 154, 98, 0.18);
     }
     .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
-    .hero h1 { font-size: clamp(52px, 9vw, 100px); letter-spacing: -0.03em; max-width: 900px; margin: 0 auto; }
-    .hero-description { max-width: 620px; margin: 34px auto 0; font-size: 17px; color: var(--gray); }
-    .hero-meta { display: flex; justify-content: center; gap: 28px; margin-top: 42px; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; }
-    .hero-meta span { display: flex; align-items: center; gap: 9px; }
-    .hero-meta span::before { content: "✦"; color: var(--gold); font-size: 8px; }
-    .cta {
-      display: inline-flex; align-items: center; justify-content: center; gap: 12px;
-      margin-top: 42px; padding: 16px 32px; background: var(--black); color: var(--white);
-      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; border-radius: 999px;
-      transition: all var(--transition);
-    }
-    .cta:hover { background: var(--gold); color: var(--black); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(181, 154, 98, 0.25); }
-    .cta-arrow { font-size: 16px; transition: transform var(--transition); }
-    .cta:hover .cta-arrow { transform: translateX(4px); }
+    .hero h1 { font-size: clamp(42px, 5.4vw, 74px); letter-spacing: -0.02em; max-width: 660px; }
+    .hero h1 em { font-style: italic; color: var(--gold-dark); }
+    .hero-copy { margin-top: 28px; max-width: 560px; color: var(--gray); font-size: 16.5px; }
+    .hero-copy p + p { margin-top: 16px; }
+    .hero-copy strong { color: var(--black); font-weight: 500; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
 
-    /* SECTIONS */
+    .hero-visual { position: relative; justify-self: end; width: 100%; max-width: 520px; }
+    .hero-ring {
+      position: absolute; inset: -40px -34px auto auto; width: 230px; height: 230px;
+      border: 1px solid rgba(181, 154, 98, 0.28); border-radius: 50%; pointer-events: none;
+    }
+    .hero-frame {
+      position: relative; padding: 10px;
+      background: linear-gradient(180deg, rgba(255, 253, 248, 0.95), rgba(240, 232, 216, 0.9));
+      border: 1px solid rgba(181, 154, 98, 0.38);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 30px 70px -32px rgba(23, 23, 20, 0.45);
+    }
+    .hero-frame img {
+      display: block; width: 100%; height: auto; aspect-ratio: 1400 / 788;
+      object-fit: cover;
+      border-radius: calc(var(--radius-lg) - 10px);
+    }
+    .hero-medallion {
+      position: absolute; bottom: -24px; left: -24px;
+      width: 104px; height: 104px; border-radius: 50%;
+      border: 1px solid var(--gold); background: var(--white); padding: 8px;
+      box-shadow: var(--shadow-soft);
+    }
+    .hero-chip {
+      position: absolute; top: 24px; right: -18px;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 16px; border-radius: 999px;
+      background: var(--white); border: 1px solid var(--line);
+      font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-dark);
+      box-shadow: var(--shadow-card); white-space: nowrap;
+    }
+    .hero-chip::before { content: "✦"; font-size: 10px; }
+
+    /* SECCIONES */
     section { padding: 100px 0; }
-    .section-label { display: inline-flex; align-items: center; gap: 10px; font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 26px; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold-dark); margin-bottom: 24px;
+    }
     .section-label::before { content: ""; width: 24px; height: 1px; background: var(--gold); }
-    h2 { font-size: clamp(42px, 5vw, 68px); }
-    .lead { font-size: 19px; color: var(--gray); max-width: 650px; }
+    h2 { font-size: clamp(38px, 4.6vw, 62px); }
+    .lead { font-size: 18px; color: var(--gray); max-width: 640px; margin-top: 20px; }
+
+    /* TRES PUERTAS */
+    .doors { background: var(--cream-light); border-top: 1px solid var(--line); }
+    .doors h2 { max-width: 760px; }
+    .doors-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 48px; }
+    .door {
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; gap: 16px;
+      background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg);
+      padding: 36px 30px 32px;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .door::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--gold), rgba(181, 154, 98, 0));
+    }
+    .door:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
+    .door-symbol {
+      width: 46px; height: 46px; border-radius: 50%;
+      display: grid; place-items: center;
+      border: 1px solid rgba(181, 154, 98, 0.45); color: var(--gold-dark); font-size: 16px;
+    }
+    .door-label { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-dark); }
+    .door h3 { font-size: clamp(27px, 2.8vw, 35px); }
+    .door p { color: var(--gray); font-size: 15.5px; line-height: 1.75; }
+    .door .btn { margin-top: auto; align-self: flex-start; padding: 12px 22px; font-size: 10px; }
+    .door.is-featured {
+      background: linear-gradient(165deg, #2a1a45, #171026 70%);
+      border-color: rgba(217, 178, 100, 0.45); color: var(--cream);
+    }
+    .door.is-featured .door-label { color: var(--gold-light); }
+    .door.is-featured .door-symbol { border-color: rgba(217, 178, 100, 0.6); color: var(--gold-light); background: rgba(217, 178, 100, 0.08); }
+    .door.is-featured h3 { color: var(--white); }
+    .door.is-featured p { color: rgba(246, 242, 233, 0.72); }
+    .door.is-featured .btn-line { border-color: rgba(217, 178, 100, 0.7); color: var(--gold-light); }
+    .door.is-featured .btn-line:hover { background: var(--gold); border-color: var(--gold); color: #1b1230; }
+
+    /* SERVICES */
+    .services { background: var(--cream-light); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px; margin-top: 52px; }
+    .service-card {
+      position: relative;
+      background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg);
+      padding: 30px 28px 32px; display: flex; flex-direction: column; gap: 14px;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
+    .service-card .tag { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-dark); }
+    .service-card h3 { font-size: clamp(26px, 2.6vw, 34px); margin-top: 2px; }
+    .service-img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-md); box-shadow: var(--shadow-card); }
+    .service-card p { color: var(--gray); font-size: 15.5px; line-height: 1.75; }
+    .service-includes { font-size: 14px !important; color: #7c796f !important; }
+    .service-note {
+      font-size: 13px !important; line-height: 1.6 !important; color: #85827a !important;
+      border-left: 2px solid var(--gold-light); padding-left: 12px; font-style: italic;
+    }
+    .service-card .btn { margin-top: auto; padding: 12px 24px; font-size: 10px; justify-self: start; align-self: flex-start; }
+    .service-card.is-soon { background: transparent; border-style: dashed; }
+    .service-card.is-soon:hover { transform: none; box-shadow: none; }
+    .service-card.is-soon .service-img { filter: grayscale(0.4) opacity(0.72); }
+    .service-card.is-soon h3 { color: #55534c; }
+    .tag-soon {
+      display: inline-flex; align-items: center; gap: 7px; align-self: start;
+      font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #6f6c63;
+      background: rgba(23, 23, 20, 0.05); border: 1px solid var(--line);
+      border-radius: 999px; padding: 5px 12px;
+    }
+    .tag-soon::before { content: "◷"; font-size: 11px; }
+    .service-card .btn[disabled] {
+      opacity: 0.45; cursor: not-allowed; background: transparent; color: var(--gray);
+      border: 1px solid var(--line);
+    }
+    .service-followup { margin-top: 40px; font-size: 14px; color: var(--gray); }
+    .service-followup a { border-bottom: 1px solid rgba(181, 154, 98, 0.6); color: var(--gold-dark); }
+    .service-followup a:hover { border-bottom-color: var(--gold-dark); }
+
+    /* ABOUT */
+    .about { background: var(--cream); }
+    .about-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 72px; align-items: start; }
+    .about-media { position: relative; }
+    .about-media::after {
+      content: ""; position: absolute; inset: 18px -18px -18px 18px;
+      border: 1px solid rgba(181, 154, 98, 0.4); border-radius: var(--radius-lg); z-index: 0;
+    }
+    .portrait {
+      position: relative; z-index: 1;
+      width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-soft);
+    }
+    .about h2 { font-size: clamp(38px, 4.4vw, 58px); }
+    .about-copy { margin-top: 26px; color: var(--gray); font-size: 16.5px; line-height: 1.8; }
+    .about-copy p + p { margin-top: 16px; }
+    .about-closing {
+      margin-top: 26px; font-family: "Cormorant Garamond", serif;
+      font-size: clamp(22px, 2.4vw, 28px); line-height: 1.35; color: var(--black);
+    }
+    .about-closing em { color: var(--gold-dark); }
+    .about .btn { margin-top: 32px; }
 
     /* CÍRCULO SISTÉMICO */
-    .circulo { background: var(--cream); }
-    .circulo-inner {
-      display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
-      gap: 60px; align-items: center;
-    }
+    .circulo { background: var(--cream-warm); }
+    .circulo-inner { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 60px; align-items: center; }
     .circulo-visual { display: grid; place-items: center; }
     .circulo-logo {
       width: 220px; height: 220px; object-fit: cover;
       border-radius: 50%; border: 2px solid var(--gold);
-      box-shadow: var(--shadow-soft);
+      box-shadow: var(--shadow-soft); background: var(--white); padding: 6px;
     }
-    .circulo-copy h2 { font-size: clamp(42px, 5vw, 64px); margin-bottom: 16px; }
-    .circulo-copy .lead { margin-bottom: 28px; }
-    @media (max-width: 800px) {
-      .circulo-inner { grid-template-columns: 1fr; gap: 36px; text-align: center; }
-      .circulo-visual { justify-self: center; }
-      .circulo-logo { width: 180px; height: 180px; }
-    }
+    .circulo-copy h2 { font-size: clamp(36px, 4.2vw, 58px); margin-bottom: 18px; }
+    .circulo-copy .lead { margin-top: 0; margin-bottom: 18px; }
+    .circulo-copy p { color: var(--gray); font-size: 16.5px; max-width: 620px; }
+    .circulo-copy .btn { margin-top: 30px; }
 
     /* MASTERCLASS */
-    .masterclass { background: var(--cream-warm); }
-    .masterclass .lead { margin-top: 18px; }
+    .masterclass { background: var(--cream-light); }
     .masterclass-grid {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 32px; margin-top: 56px; max-width: 980px; margin-inline: auto;
+      gap: 32px; margin-top: 52px; max-width: 980px; margin-inline: auto;
     }
     .masterclass-card {
       display: flex; flex-direction: column; background: var(--white);
@@ -173,81 +370,133 @@
     .masterclass-card:hover .masterclass-play { background: var(--gold); border-color: var(--gold); transform: scale(1.06); }
     .masterclass-body { padding: 24px 26px 28px; display: grid; gap: 10px; }
     .masterclass-tag { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold-dark); }
-    .masterclass-body h3 { font-size: clamp(24px, 2.6vw, 30px); }
-    .masterclass-link {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray);
+    .masterclass-body h3 { font-size: clamp(24px, 2.4vw, 30px); }
+    .masterclass-body p { color: var(--gray); font-size: 14.5px; line-height: 1.7; }
+    .masterclass-btn {
+      justify-self: start; display: inline-flex; align-items: center; gap: 10px;
+      margin-top: 4px; padding: 11px 22px; border-radius: 999px;
+      border: 1px solid rgba(23, 23, 20, 0.2);
+      font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+      transition: all var(--transition);
     }
-    .masterclass-card:hover .masterclass-link { color: var(--gold-dark); }
+    .masterclass-card:hover .masterclass-btn { background: var(--black); border-color: var(--black); color: var(--white); }
 
-    /* SERVICES */
-    .services { background: var(--cream-light); }
-    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; margin-top: 60px; }
-    .service-card {
+    /* FAQ */
+    .faq { background: var(--cream); }
+    .faq-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 60px; align-items: start; }
+    .faq h2 { font-size: clamp(38px, 4.4vw, 58px); }
+    .faq-intro { margin-top: 20px; color: var(--gray); font-size: 16px; max-width: 360px; }
+    .faq-list details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+    .faq-list details:first-child { border-top: 1px solid var(--line); }
+    .faq-list summary {
+      cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 18px;
+      font-family: "Cormorant Garamond", serif; font-size: 21px; line-height: 1.3; color: var(--black);
+    }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after { content: "+"; font-family: "Inter", sans-serif; font-size: 18px; color: var(--gold-dark); transition: transform var(--transition); }
+    .faq-list details[open] summary::after { content: "–"; }
+    .faq-list details p { margin-top: 12px; color: var(--gray); font-size: 15.5px; line-height: 1.75; max-width: 560px; }
+
+    /* TESTIMONIOS — componente preparado, no publicado */
+    .testimonials { background: var(--cream-light); }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 26px; margin-top: 48px; }
+    .testimonial {
       background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg);
-      padding: 40px 32px; display: grid; gap: 16px; align-content: start;
-      transition: transform var(--transition), box-shadow var(--transition);
+      padding: 32px 28px; display: grid; gap: 14px;
     }
-    .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
-    .service-card .tag { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold-dark); }
-    .service-card h3 { font-size: clamp(28px, 3.5vw, 38px); }
-    .service-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-md); margin: 4px 0; box-shadow: var(--shadow-card); }
-    .service-card p { color: var(--gray); font-size: 16px; line-height: 1.7; }
-    .service-card .cta { margin-top: 8px; padding: 12px 24px; font-size: 10px; }
-
-    /* ABOUT */
-    .about { background: var(--cream); }
-    .about-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; align-items: center; }
-    .about h2 { font-size: clamp(42px, 5vw, 64px); }
-    .about-copy { margin-top: 24px; color: var(--gray); font-size: 17px; line-height: 1.8; }
-    .about-copy p + p { margin-top: 18px; }
-    .portrait { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); }
+    .testimonial blockquote { font-family: "Cormorant Garamond", serif; font-size: 22px; line-height: 1.45; color: var(--black); }
+    .testimonial figcaption { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-dark); }
 
     /* CONTACT */
-    .contact { background: var(--cream-light); }
-    .contact-inner { max-width: 720px; margin: 0 auto; text-align: center; }
-    .contact h2 { font-size: clamp(42px, 5vw, 64px); }
-    .contact p { color: var(--gray); font-size: 17px; margin: 24px auto 40px; max-width: 560px; }
-    .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+    .contact { background: var(--black); color: var(--cream); }
+    .contact .section-label { color: var(--gold-light); }
+    .contact .section-label::before { background: var(--gold-light); }
+    .contact-inner { max-width: 760px; margin: 0 auto; text-align: center; }
+    .contact h2 { font-size: clamp(38px, 4.8vw, 62px); color: var(--white); }
+    .contact p { color: rgba(255, 255, 255, 0.66); font-size: 17px; margin: 24px auto 40px; max-width: 600px; }
+    .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
     .contact-link {
-      display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px;
-      border: 1px solid var(--line); border-radius: 999px; font-size: 11px;
-      letter-spacing: 0.16em; text-transform: uppercase; transition: all var(--transition);
+      display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px;
+      border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 999px;
+      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+      transition: all var(--transition);
     }
-    .contact-link:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+    .contact-link:hover { background: var(--white); color: var(--black); border-color: var(--white); }
+    .contact-link.is-primary { background: var(--gold); border-color: var(--gold); color: #1d1710; }
+    .contact-link.is-primary:hover { background: var(--gold-light); border-color: var(--gold-light); color: #1d1710; }
+    .contact-note { margin-top: 26px; font-size: 12px; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.4) !important; }
 
     /* FOOTER */
-    footer { padding: 40px 0; background: var(--black); color: rgba(255, 255, 255, 0.5); font-size: 11px; letter-spacing: 0.08em; }
-    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-    .footer-logo { height: 36px; width: 36px; object-fit: cover; border-radius: 50%; opacity: 0.85; }
+    footer { padding: 44px 0; background: #0d0d0b; color: rgba(255, 255, 255, 0.5); font-size: 11px; letter-spacing: 0.06em; }
+    .footer-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; }
+    .footer-brand { display: flex; align-items: center; gap: 12px; }
+    .footer-logo { height: 38px; width: 38px; object-fit: cover; border-radius: 50%; opacity: 0.9; }
+    .footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+    .footer-nav a { color: rgba(255, 255, 255, 0.6); transition: color var(--transition); }
+    .footer-nav a:hover { color: var(--gold-light); }
+    .footer-meta { text-align: right; }
+    .footer-meta a { color: var(--gold-light); }
 
     /* WHATSAPP FLOAT */
-    .whatsapp { position: fixed; z-index: 50; right: 25px; bottom: 25px; width: 58px; height: 58px; border-radius: 50%; background: #25D366; color: white; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 30px rgba(37, 211, 102, 0.3); transition: all var(--transition); text-decoration: none; }
+    .whatsapp { position: fixed; z-index: 50; right: 24px; bottom: 24px; width: 56px; height: 56px; border-radius: 50%; background: #25D366; color: white; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 30px rgba(37, 211, 102, 0.3); transition: all var(--transition); text-decoration: none; opacity: 0; pointer-events: none; transform: translateY(10px) scale(0.96); }
+    .whatsapp.is-visible { opacity: 1; pointer-events: auto; transform: none; }
+    .whatsapp:focus-visible { opacity: 1; pointer-events: auto; transform: none; }
     .whatsapp:hover { transform: scale(1.08); box-shadow: 0 12px 40px rgba(37, 211, 102, 0.4); }
-    .whatsapp svg { width: 27px; height: 27px; fill: currentColor; }
+    .whatsapp svg { width: 26px; height: 26px; fill: currentColor; }
 
+    @media (max-width: 1000px) {
+      .hero { padding: 48px 0 100px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 56px; }
+      .hero-visual { justify-self: center; max-width: 460px; }
+      .doors-grid { grid-template-columns: 1fr; }
+      .about-grid { gap: 52px; }
+      .faq-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
     @media (max-width: 800px) {
       .container { width: min(100% - 32px, 1120px); }
       section { padding: 70px 0; }
-      .about-grid { grid-template-columns: 1fr; gap: 40px; }
-      .hero h1 { font-size: clamp(40px, 12vw, 70px); }
-      .brand img { height: 110px; width: 110px; }
+      header { padding: 20px 0 0; }
+      .hero { padding: 40px 0 80px; }
+      .about-grid { grid-template-columns: 1fr; gap: 44px; }
+      .about-media { max-width: 420px; }
+      .about-media::after { inset: 14px -14px -14px 14px; }
+      .hero h1 { font-size: clamp(38px, 10vw, 60px); }
+      .brand img { height: 112px; width: 112px; }
+      .circulo-inner { grid-template-columns: 1fr; gap: 36px; text-align: center; }
+      .circulo-visual { justify-self: center; }
+      .circulo-logo { width: 176px; height: 176px; }
+      .circulo-copy p { margin-inline: auto; }
       .masterclass-grid { grid-template-columns: 1fr; gap: 24px; }
+      .footer-inner { grid-template-columns: 1fr; text-align: center; }
+      .footer-brand, .footer-nav { justify-content: center; }
+      .footer-meta { text-align: center; }
+      .whatsapp { right: 14px; bottom: 14px; width: 48px; height: 48px; }
+      .whatsapp svg { width: 22px; height: 22px; }
     }
     @media (max-width: 480px) {
-      .hero h1 { font-size: clamp(34px, 10vw, 52px); }
-      .brand img { height: 90px; width: 90px; }
+      .hero h1 { font-size: clamp(32px, 9.6vw, 46px); }
+      .brand img { height: 92px; width: 92px; }
+      .hero-actions .btn { width: 100%; }
+      .door, .service-card { padding: 26px 22px 28px; }
+      .hero-medallion { width: 70px; height: 70px; left: -8px; bottom: -12px; }
+      .hero-chip { top: 14px; right: -8px; font-size: 8.5px; padding: 8px 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
 
-  <a href="#main-content" class="skip-link" style="position:absolute;top:-100%;left:16px;z-index:100;padding:12px 24px;background:var(--black);color:var(--white);font-size:14px;border-radius:var(--radius-sm);transition:top var(--transition);">Saltar al contenido principal</a>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
   <header>
     <nav class="container nav" aria-label="Navegación principal">
       <div class="brand">
-        <img src="assets/logo-campo-sagrado.png" alt="Orden Creativo · Fernando Matias Acri Gorbalan" width="80" height="80" />
+        <a href="index.html" aria-label="Orden Creativo — inicio">
+          <img src="assets/logo-campo-sagrado.webp" alt="Orden Creativo, identidad visual de Fernando Matías Acri" width="148" height="148" />
+        </a>
       </div>
       <div class="nav-links">
         <a href="#servicios" class="nav-link">Servicios</a>
@@ -260,103 +509,244 @@
   <main id="main-content">
 
     <!-- HERO -->
-    <section class="hero">
+    <section class="hero" id="inicio">
       <div class="container">
-        <div style="max-width:850px;margin:0 auto;position:relative;z-index:2;padding-top:120px;">
-          <h1>Un universo<br><em>que crece con vos.</em></h1>
-          <p class="hero-description">
-            Un espacio de acompañamiento sistémico, creativo y simbólico.
-            Constelaciones del Dinero, Áurea — Oráculo Sistémico de 22 Arcanos,
-            y procesos de transformación personal.
-          </p>
-          <div class="hero-meta">
-            <span>Acompañamiento 1:1</span>
-            <span>Online</span>
-            <span>Presencial</span>
+        <div class="hero-grid">
+          <div class="hero-copy-wrap">
+            <p class="eyebrow">Universo Orden Creativo</p>
+            <h1>Mirar tu historia<br><em>puede abrir nuevas posibilidades.</em></h1>
+            <div class="hero-copy">
+              <p>Un espacio donde se encuentran la creatividad, los símbolos y la mirada sistémica para explorar tu historia, reconocer patrones, comprender tus vínculos y abrir nuevas formas de relacionarte con tu mundo.</p>
+              <p><strong>Soy Fernando Matías Acri, creador de Orden Creativo.</strong> Integro arte, herramientas simbólicas y procesos de exploración personal en experiencias diseñadas para acompañarte en tu propio camino.</p>
+            </div>
+            <div class="hero-actions">
+              <a class="btn btn-solid" href="aurea/">Explorar ÁUREA <span class="btn-arrow">→</span></a>
+              <a class="btn btn-line" href="#servicios">Conocer los acompañamientos</a>
+            </div>
           </div>
-          <a class="cta" href="#servicios">
-            Conocé los servicios <span class="cta-arrow">→</span>
-          </a>
+
+          <div class="hero-visual">
+            <div class="hero-ring" aria-hidden="true"></div>
+            <div class="hero-frame">
+              <img
+                src="assets/hero-orden-creativo.webp"
+                alt="Composición de Orden Creativo: una persona camina hacia el atardecer y la frase Constelar es mirar, reconocer, comprender y abrir posibilidades"
+                width="1400" height="788"
+              />
+            </div>
+            <img class="hero-medallion" src="assets/logo-campo-sagrado.webp" alt="Emblema de Orden Creativo" width="104" height="104" />
+            <span class="hero-chip">Arte · Alma · Sistema</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRES PUERTAS -->
+    <section class="doors" id="puertas">
+      <div class="container">
+        <div class="section-label">Tres puertas de entrada</div>
+        <h2>¿Por dónde querés empezar?</h2>
+        <p class="lead">Tres formas de acercarte al universo de Orden Creativo, según el momento que estés atravesando.</p>
+
+        <div class="doors-grid">
+
+          <article class="door is-featured">
+            <span class="door-symbol" aria-hidden="true">✦</span>
+            <span class="door-label">Herramientas simbólicas</span>
+            <h3>ÁUREA</h3>
+            <p>Un oráculo sistémico de 22 arcanos para explorar tu historia familiar, observar patrones y descubrir nuevas preguntas a través del lenguaje de los símbolos.</p>
+            <a class="btn btn-line" href="aurea/">Explorar ÁUREA <span class="btn-arrow">→</span></a>
+          </article>
+
+          <article class="door">
+            <span class="door-symbol" aria-hidden="true">◇</span>
+            <span class="door-label">Acompañamientos individuales</span>
+            <h3>Un espacio para mirar tu historia.</h3>
+            <p>Procesos personalizados de exploración sistémica y simbólica para trabajar vínculos, experiencias personales y la relación con el dinero.</p>
+            <a class="btn btn-line" href="#servicios">Conocer los acompañamientos <span class="btn-arrow">→</span></a>
+          </article>
+
+          <article class="door">
+            <span class="door-symbol" aria-hidden="true">∞</span>
+            <span class="door-label">Comunidad y experiencias</span>
+            <h3>Círculo Sistémico</h3>
+            <p>Un espacio de encuentro, aprendizaje y reflexión compartida para quienes desean profundizar en su camino de autoconocimiento.</p>
+            <a class="btn btn-line" href="https://chat.whatsapp.com/CmaMx3aVfW32Vi1pyuILjE" target="_blank" rel="noopener noreferrer">Unirme a la comunidad <span class="btn-arrow">→</span></a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="services" id="servicios">
+      <div class="container">
+        <div class="section-label">Servicios y proyectos</div>
+        <h2>Acompañamientos y herramientas.</h2>
+        <p class="lead">Propuestas para mirar, ordenar y transformar: desde una experiencia digital hasta procesos individuales de exploración sistémica.</p>
+
+        <div class="services-grid">
+
+          <article class="service-card">
+            <span class="tag">Herramienta simbólica · Digital</span>
+            <img src="assets/aurea-oraculo.webp" alt="ÁUREA, oráculo sistémico de 22 arcanos" class="service-img" width="1400" height="789" loading="lazy" decoding="async" />
+            <h3>ÁUREA — Oráculo Sistémico de 22 Arcanos</h3>
+            <p>Una herramienta simbólica que integra arte, arquetipos y mirada sistémica para explorar vínculos, patrones familiares y nuevas perspectivas sobre tu historia.</p>
+            <p class="service-includes">Incluye una experiencia digital interactiva, consulta gratuita, carta del día, tirada de tres cartas y biblioteca de los 22 arcanos.</p>
+            <a class="btn btn-solid" href="aurea/">Descubrir ÁUREA <span class="btn-arrow">→</span></a>
+          </article>
+
+          <article class="service-card">
+            <span class="tag">Proceso individual · 6 sesiones</span>
+            <img src="assets/constelaciones-dinero.webp" alt="Constelaciones del Dinero, proceso de seis encuentros" class="service-img" width="1200" height="675" loading="lazy" decoding="async" />
+            <h3>Constelaciones del Dinero</h3>
+            <p>Un proceso individual de seis encuentros para explorar tu relación con el dinero, los aprendizajes familiares, las creencias sobre el merecimiento y los patrones que pueden influir en tu manera de recibir, administrar y tomar decisiones.</p>
+            <p>Un recorrido de exploración sistémica y personal para desarrollar una mirada diferente sobre tu historia económica.</p>
+            <a class="btn btn-solid" href="constelaciones/">Conocer el proceso <span class="btn-arrow">→</span></a>
+          </article>
+
+          <article class="service-card">
+            <span class="tag">Sesión individual</span>
+            <img src="assets/registros-akashicos.webp" alt="Registros Akáshicos, sesión individual de exploración simbólica" class="service-img" width="1200" height="675" loading="lazy" decoding="async" />
+            <h3>Registros Akáshicos</h3>
+            <p>Sesiones individuales de exploración espiritual y simbólica para conectar con preguntas personales, reflexionar sobre tu historia y explorar nuevas perspectivas sobre tus experiencias y propósito.</p>
+            <a class="btn btn-solid" href="https://wa.me/541131404044?text=Hola%20Fernando%2C%20quisiera%20recibir%20informaci%C3%B3n%20sobre%20las%20sesiones%20de%20Registros%20Ak%C3%A1shicos." target="_blank" rel="noopener noreferrer">Consultar una sesión <span class="btn-arrow">→</span></a>
+          </article>
+
+          <article class="service-card">
+            <span class="tag">Sesión individual</span>
+            <img src="assets/biodecodificacion.webp" alt="Biodecodificación, espacio de exploración emocional y simbólica" class="service-img" width="1200" height="676" loading="lazy" decoding="async" />
+            <h3>Biodecodificación</h3>
+            <p>Un espacio de exploración emocional y simbólica para reflexionar sobre experiencias personales, emociones y significados que atribuimos a nuestra historia.</p>
+            <p class="service-note">Esta propuesta no reemplaza la atención médica ni psicológica.</p>
+            <a class="btn btn-solid" href="https://wa.me/541131404044?text=Hola%20Fernando%2C%20quisiera%20conocer%20la%20propuesta%20de%20exploraci%C3%B3n%20personal%20de%20Biodecodificaci%C3%B3n." target="_blank" rel="noopener noreferrer">Consultar <span class="btn-arrow">→</span></a>
+          </article>
+
+          <article class="service-card is-soon">
+            <span class="tag-soon">Próximamente</span>
+            <img src="assets/mindfulness.webp" alt="Entrenamiento de Mindfulness, próximamente" class="service-img" width="1200" height="676" loading="lazy" decoding="async" />
+            <h3>Entrenamiento de Mindfulness</h3>
+            <p>Una experiencia para desarrollar presencia, atención plena y prácticas de conexión con el momento presente.</p>
+            <button class="btn" type="button" disabled>Próximamente</button>
+          </article>
+
+          <article class="service-card is-soon">
+            <span class="tag-soon">Próximamente</span>
+            <img src="assets/ikigai.webp" alt="Entrenamiento de IKIGAI para emprendedores, próximamente" class="service-img" width="1200" height="675" loading="lazy" decoding="async" />
+            <h3>Entrenamiento de IKIGAI para emprendedores</h3>
+            <p>Un recorrido para explorar propósito, motivaciones y dirección profesional, integrando creatividad y desarrollo personal.</p>
+            <button class="btn" type="button" disabled>Próximamente</button>
+          </article>
+
+        </div>
+
+        <p class="service-followup">
+          Si todavía no sabés por dónde empezar, podés <a href="#masterclass">ver las masterclass gratuitas</a> o <a href="#contacto">escribirme</a> y lo vemos juntos.
+        </p>
+      </div>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-media">
+            <img src="assets/retrato-fernando.webp" alt="Retrato de Fernando Matías Acri, diseñador gráfico y creador de Orden Creativo" class="portrait" width="1000" height="1000" loading="lazy" decoding="async" />
+          </div>
+          <div>
+            <div class="section-label">Sobre mí</div>
+            <h2>Detrás de Orden Creativo hay una historia.</h2>
+            <div class="about-copy">
+              <p>Soy Fernando Matías Acri, diseñador gráfico formado en la Universidad de Buenos Aires y creador de Orden Creativo.</p>
+              <p>Cuento con más de 17 años de experiencia profesional en diseño, comunicación visual, identidad de marca y dirección de arte.</p>
+              <p>A lo largo de mi recorrido fui explorando también el universo de los símbolos, las herramientas de autoconocimiento y la mirada sistémica.</p>
+              <p>De ese encuentro entre dos mundos nace Orden Creativo: un espacio donde el pensamiento visual, la creatividad y la exploración de nuestra historia se integran para dar forma a experiencias y herramientas originales.</p>
+              <p>Creo en el poder de las imágenes, los símbolos y las preguntas para abrir nuevas perspectivas.</p>
+              <p>No se trata de encontrar respuestas hechas, sino de construir una mirada propia.</p>
+            </div>
+            <p class="about-closing"><em>Orden Creativo</em> es el universo que reúne mis proyectos, herramientas y acompañamientos.</p>
+            <a class="btn btn-line" href="#servicios">Conocer mi universo creativo <span class="btn-arrow">→</span></a>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- CÍRCULO SISTÉMICO -->
-
     <section class="circulo" id="circulo">
       <div class="container">
         <div class="circulo-inner">
           <div class="circulo-visual">
-            <img src="assets/circulo-sistemico.png" alt="Círculo Sistémico" class="circulo-logo" />
+            <img src="assets/circulo-sistemico.webp" alt="Emblema del Círculo Sistémico de Orden Creativo" class="circulo-logo" width="632" height="626" loading="lazy" decoding="async" />
           </div>
           <div class="circulo-copy">
             <div class="section-label">Comunidad</div>
-            <h2>Círculo Sistémico</h2>
-            <p class="lead">Un espacio de encuentro para compartir, preguntar y crecer juntos en el camino sistémico.</p>
-            <a class="cta" href="https://chat.whatsapp.com/CmaMx3aVfW32Vi1pyuILjE" target="_blank" rel="noopener noreferrer">
-              Unirme al Círculo Sistémico <span class="cta-arrow">→</span>
-            </a>
+            <h2>No tenés que recorrer este camino en soledad.</h2>
+            <p class="lead">El Círculo Sistémico es una comunidad para compartir experiencias, aprender, reflexionar y explorar nuevas miradas sobre nuestra historia y nuestros vínculos.</p>
+            <p>Un espacio de encuentro donde cada pregunta puede abrir una nueva posibilidad.</p>
+            <a class="btn btn-solid" href="https://chat.whatsapp.com/CmaMx3aVfW32Vi1pyuILjE" target="_blank" rel="noopener noreferrer">Quiero formar parte <span class="btn-arrow">→</span></a>
           </div>
         </div>
       </div>
     </section>
 
-
     <!-- MASTERCLASS -->
-
     <section class="masterclass" id="masterclass">
       <div class="container">
         <div class="section-label">Formación gratuita</div>
-        <h2>Masterclass gratuitas.</h2>
-        <p class="lead">Cuatro encuentros para empezar a mirar tu historia y tus vínculos desde otra perspectiva.</p>
+        <h2>Empezá explorando.</h2>
+        <p class="lead">Accedé a encuentros gratuitos donde comparto herramientas y perspectivas sobre patrones familiares, merecimiento, dinero, vínculos y exploración simbólica.</p>
 
         <div class="masterclass-grid">
 
           <a class="masterclass-card" href="https://youtu.be/bx0QldiSXt8" target="_blank" rel="noopener noreferrer">
             <div class="masterclass-thumb">
-              <img src="https://i.ytimg.com/vi/bx0QldiSXt8/hqdefault.jpg" alt="Merecimiento y Abundancia" loading="lazy" />
+              <img src="assets/masterclass-merecimiento.webp" alt="Miniatura de la masterclass Merecimiento y Abundancia" width="640" height="360" loading="lazy" decoding="async" />
               <span class="masterclass-play" aria-hidden="true">▶</span>
             </div>
             <div class="masterclass-body">
               <span class="masterclass-tag">Masterclass gratuita</span>
               <h3>Merecimiento y Abundancia</h3>
-              <span class="masterclass-link">Ver masterclass <span class="cta-arrow">→</span></span>
+              <p>Una mirada sistémica sobre el vínculo con el merecimiento y la abundancia.</p>
+              <span class="masterclass-btn">Ver masterclass <span class="btn-arrow">→</span></span>
             </div>
           </a>
 
           <a class="masterclass-card" href="https://youtu.be/lkHkl_jbo_E" target="_blank" rel="noopener noreferrer">
             <div class="masterclass-thumb">
-              <img src="https://i.ytimg.com/vi/lkHkl_jbo_E/hqdefault.jpg" alt="Dinero y lealtades familiares" loading="lazy" />
+              <img src="assets/masterclass-lealtades.webp" alt="Miniatura de la masterclass Dinero y lealtades familiares" width="640" height="360" loading="lazy" decoding="async" />
               <span class="masterclass-play" aria-hidden="true">▶</span>
             </div>
             <div class="masterclass-body">
               <span class="masterclass-tag">Masterclass gratuita</span>
               <h3>Dinero y lealtades familiares</h3>
-              <span class="masterclass-link">Ver masterclass <span class="cta-arrow">→</span></span>
+              <p>Cómo las lealtades familiares pueden influir en nuestra relación con el dinero.</p>
+              <span class="masterclass-btn">Ver masterclass <span class="btn-arrow">→</span></span>
             </div>
           </a>
 
           <a class="masterclass-card" href="https://youtu.be/4Jlj6bHNUUQ" target="_blank" rel="noopener noreferrer">
             <div class="masterclass-thumb">
-              <img src="https://i.ytimg.com/vi/4Jlj6bHNUUQ/hqdefault.jpg" alt="Registros akáshicos y patrones ancestrales" loading="lazy" />
+              <img src="assets/masterclass-registros.webp" alt="Miniatura de la masterclass Registros akáshicos y patrones ancestrales" width="640" height="360" loading="lazy" decoding="async" />
               <span class="masterclass-play" aria-hidden="true">▶</span>
             </div>
             <div class="masterclass-body">
               <span class="masterclass-tag">Masterclass gratuita</span>
               <h3>Registros akáshicos y patrones ancestrales</h3>
-              <span class="masterclass-link">Ver masterclass <span class="cta-arrow">→</span></span>
+              <p>Una introducción a los registros akáshicos y los patrones que se repiten en la familia.</p>
+              <span class="masterclass-btn">Ver masterclass <span class="btn-arrow">→</span></span>
             </div>
           </a>
 
           <a class="masterclass-card" href="https://youtu.be/smK9QUo-9qw" target="_blank" rel="noopener noreferrer">
             <div class="masterclass-thumb">
-              <img src="https://i.ytimg.com/vi/smK9QUo-9qw/hqdefault.jpg" alt="Presentación de Áurea" loading="lazy" />
+              <img src="assets/masterclass-aurea.webp" alt="Miniatura de la masterclass Presentación de ÁUREA" width="640" height="360" loading="lazy" decoding="async" />
               <span class="masterclass-play" aria-hidden="true">▶</span>
             </div>
             <div class="masterclass-body">
               <span class="masterclass-tag">Masterclass gratuita</span>
-              <h3>Presentación de Áurea</h3>
-              <span class="masterclass-link">Ver masterclass <span class="cta-arrow">→</span></span>
+              <h3>Presentación de ÁUREA</h3>
+              <p>Un recorrido por el oráculo sistémico de 22 arcanos y su experiencia digital.</p>
+              <span class="masterclass-btn">Ver masterclass <span class="btn-arrow">→</span></span>
             </div>
           </a>
 
@@ -364,111 +754,82 @@
       </div>
     </section>
 
-
-    <!-- SERVICIOS -->
-
-    <section class="services" id="servicios">
+    <!-- FAQ -->
+    <section class="faq" id="faq">
       <div class="container">
-        <div class="section-label">Servicios y proyectos</div>
-        <h2>Mis servicios y proyectos.</h2>
-        <p class="lead" style="margin-top:18px;">Acompañamientos y herramientas para mirar, ordenar y transformar.</p>
-
-        <div class="services-grid">
-
-          <article class="service-card">
-            <span class="tag">Plataforma digital</span>
-            <img src="assets/aurea-oraculo.png" alt="Áurea" class="service-img" loading="lazy" />
-            <h3>Áurea</h3>
-            <p>Oráculo Sistémico de 22 Arcanos. Herramienta simbólica para explorar tu historia familiar, vínculos y patrones. Consulta del día, tirada de 3 cartas, biblioteca y más.</p>
-            <a class="cta" href="aurea/">
-              Entrar a Áurea <span class="cta-arrow">→</span>
-            </a>
-          </article>
-
-          <article class="service-card">
-            <span class="tag">Sesiones online 1:1</span>
-            <img src="assets/constelaciones-dinero.png" alt="Constelaciones del Dinero" class="service-img" loading="lazy" />
-            <h3>Constelaciones del Dinero</h3>
-            <p>Un recorrido de 6 sesiones para mirar tu historia con el dinero desde la raíz sistémica hasta una nueva forma de recibir y avanzar.</p>
-            <a class="cta" href="constelaciones/#proceso">
-              Conocer el proceso <span class="cta-arrow">→</span>
-            </a>
-          </article>
-
-          <article class="service-card">
-            <span class="tag">Sesiones online 1:1</span>
-            <img src="assets/registros-akashicos.png" alt="Registros Akáshicos" class="service-img" loading="lazy" />
-            <h3>Registros Akáshicos</h3>
-            <p>Sesiones individuales para acceder a la memoria del alma y recibir información que ordena, sana y abre camino.</p>
-            <a class="cta" href="https://wa.me/541131404044?text=Hola%20Fernando%2C%20quiero%20conocer%20las%20sesiones%20de%20Registros%20Ak%C3%A1shicos." target="_blank" rel="noopener noreferrer">
-              Consultar <span class="cta-arrow">→</span>
-            </a>
-          </article>
-
-          <article class="service-card">
-            <span class="tag">Sesiones online 1:1</span>
-            <img src="assets/biodecodificacion.png" alt="Biodecodificación" class="service-img" loading="lazy" />
-            <h3>Biodecodificación</h3>
-            <p>Sesiones para decodificar síntomas, fobias y patologías físicas desde la mirada biológica y sistémica.</p>
-            <a class="cta" href="https://wa.me/541131404044?text=Hola%20Fernando%2C%20quiero%20conocer%20la%20Biodecodificaci%C3%B3n." target="_blank" rel="noopener noreferrer">
-              Consultar <span class="cta-arrow">→</span>
-            </a>
-          </article>
-
-          <article class="service-card">
-            <span class="tag">Próximamente</span>
-            <img src="assets/mindfulness.png" alt="Entrenamiento de Mindfulness" class="service-img" loading="lazy" />
-            <h3>Entrenamiento de Mindfulness</h3>
-            <p>Entrenamiento para cultivar presencia, calma y claridad en la vida cotidiana. Próximamente.</p>
-            <button class="cta" type="button" disabled style="opacity:0.5;cursor:not-allowed;">Próximamente</button>
-          </article>
-
-          <article class="service-card">
-            <span class="tag">Próximamente</span>
-            <img src="assets/ikigai.png" alt="Entrenamiento de IKIGAI" class="service-img" loading="lazy" />
-            <h3>Entrenamiento de IKIGAI para emprendedores</h3>
-            <p>Un proceso para encontrar tu propósito, alinear tu negocio con lo que amás y generar valor sostenible. Próximamente.</p>
-            <button class="cta" type="button" disabled style="opacity:0.5;cursor:not-allowed;">Próximamente</button>
-          </article>
-
-        </div>        </div>
-      </div>
-    </section>
-
-
-    <!-- SOBRE -->
-    <section class="about">
-      <div class="container">
-        <div class="about-grid">
-          <img src="assets/ChatGPT Image 10 sept 2026, 04_56_59 p.m.png" alt="Fernando Matias Acri Gorbalan" class="portrait" width="400" height="500" loading="lazy" />
+        <div class="faq-grid">
           <div>
-            <div class="section-label">Sobre mí</div>
-            <h2>Soy Fernando Matias Acri Gorbalan.</h2>
-            <div class="about-copy">
-              <p>Soy diseñador gráfico y creador de Orden Creativo.</p>
-              <p>Desde hace años integro creatividad, símbolos, trabajo sistémico y procesos de transformación para crear espacios donde las personas puedan reconocerse y abrir nuevas posibilidades.</p>
-              <p>Orden Creativo es el paraguas que sostiene Constelaciones del Dinero, Áurea y los acompañamientos individuales.</p>
-            </div>
+            <div class="section-label">Preguntas</div>
+            <h2>¿Tenés alguna pregunta?</h2>
+            <p class="faq-intro">Algunas respuestas para empezar. Si te queda algo pendiente, escribime y lo conversamos.</p>
+          </div>
+          <div class="faq-list">
+
+            <details>
+              <summary>¿Qué es Orden Creativo?</summary>
+              <p>Es un universo de experiencias, herramientas simbólicas y acompañamientos que integra creatividad y mirada sistémica para explorar nuestra historia y abrir nuevas perspectivas.</p>
+            </details>
+
+            <details>
+              <summary>¿Necesito experiencia previa para participar?</summary>
+              <p>No. Cada propuesta tiene su propia modalidad y está pensada para que puedas comenzar desde tu experiencia y tus inquietudes actuales.</p>
+            </details>
+
+            <details>
+              <summary>¿Los acompañamientos son online o presenciales?</summary>
+              <p>Las modalidades disponibles se coordinan según el servicio. Consultame por WhatsApp para conocer las opciones actuales.</p>
+            </details>
+
+            <details>
+              <summary>¿Cómo puedo acceder a ÁUREA?</summary>
+              <p>Podés probar una consulta gratuita desde la página del oráculo y conocer las opciones disponibles para acceder a la experiencia completa.</p>
+            </details>
+
+            <details>
+              <summary>¿Cómo puedo contratar un servicio?</summary>
+              <p>Podés ingresar a la página del servicio que te interesa y escribirme directamente por WhatsApp para recibir información.</p>
+            </details>
+
           </div>
         </div>
       </div>
     </section>
+
+    <!--
+      TESTIMONIOS — componente preparado, sin publicar.
+      Publicar únicamente con testimonios reales, autorizados y verificables.
+      Estructura sugerida:
+
+      <section class="testimonials" id="testimonios">
+        <div class="container">
+          <div class="section-label">Experiencias</div>
+          <h2>Lo que cuentan quienes pasaron por acá.</h2>
+          <div class="testimonials-grid">
+            <figure class="testimonial">
+              <blockquote>“Texto real del testimonio.”</blockquote>
+              <figcaption>Nombre · Servicio</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    -->
 
     <!-- CONTACTO -->
     <section class="contact" id="contacto">
       <div class="container">
         <div class="contact-inner">
           <div class="section-label" style="justify-content:center;">Contacto</div>
-          <h2>Hablemos.</h2>
-          <p>Escribime y coordinamos una conversación sin compromiso.</p>
+          <h2>Todo empieza con una pregunta.</h2>
+          <p>Si algo de este universo resonó con vos, te invito a dar el primer paso. Contame qué estás buscando y encontremos juntos la propuesta que mejor se adapte a tu momento.</p>
           <div class="contact-links">
-            <a class="contact-link" href="https://wa.me/541131404044?text=Hola%20Fernando%2C%20quiero%20conocer%20Orden%20Creativo." target="_blank" rel="noopener noreferrer">
-              WhatsApp
+            <a class="contact-link is-primary" href="https://wa.me/541131404044?text=Hola%20Fernando%2C%20estuve%20explorando%20Orden%20Creativo%20y%20quisiera%20hacerte%20una%20consulta." target="_blank" rel="noopener noreferrer">
+              Hablemos por WhatsApp
             </a>
             <a class="contact-link" href="mailto:ingu.studio@gmail.com">
-              Email
+              ingu.studio@gmail.com
             </a>
           </div>
+          <p class="contact-note">Respondo personalmente cada mensaje. Sin compromiso.</p>
         </div>
       </div>
     </section>
@@ -477,17 +838,38 @@
 
   <footer>
     <div class="container footer-inner">
-      <div>
-        <img src="assets/logo-campo-sagrado.png" alt="Orden Creativo" class="footer-logo" width="120" height="24" loading="lazy" />
+      <div class="footer-brand">
+        <img src="assets/logo-campo-sagrado.webp" alt="Orden Creativo" class="footer-logo" width="38" height="38" loading="lazy" />
+        <span>Orden Creativo</span>
       </div>
-      <div>Orden Creativo · Fernando Matias Acri Gorbalan</div>
-      <div>© 2026</div>
+      <nav class="footer-nav" aria-label="Enlaces del sitio">
+        <a href="aurea/">ÁUREA</a>
+        <a href="constelaciones/">Constelaciones</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#masterclass">Masterclass</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="footer-meta">
+        © 2026 · Fernando Matías Acri
+      </div>
     </div>
   </footer>
 
-  <a class="whatsapp" href="https://wa.me/541131404044?text=Hola%20Fernando%2C%20quiero%20conocer%20Orden%20Creativo." target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
-    <svg viewBox="0 0 24 24"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L.2 24l6.5-1.7a11.8 11.8 0 0 0 5.4 1.3h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.3-6.1-3.5-8.3ZM12.2 21.6c-1.7 0-3.4-.5-4.8-1.3l-.3-.2-3.8 1 1-3.7-.2-.4a9.7 9.7 0 1 1 8.1 4.6Zm5.3-7.3c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.8-2.1-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.4 4.7.8.3 1.4.5 1.9.7.8.3 1.5.3 2.1.2.7-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"/></svg>
+  <a class="whatsapp" href="https://wa.me/541131404044?text=Hola%20Fernando%2C%20estuve%20explorando%20Orden%20Creativo%20y%20quisiera%20hacerte%20una%20consulta." target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L.2 24l6.5-1.7a11.8 11.8 0 0 0 5.4 1.3h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.3-6.1-3.5-8.3ZM12.2 21.6c-1.7 0-3.4-.5-4.8-1.3l-.3-.2-3.8 1 1-3.7-.2-.4a9.7 9.7 0 1 1 8.1 4.6Zm5.3-7.3c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.8-2.1-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.4 4.7.8.3 1.4.5 1.9.7.8.3 1.5.3 2.1.2.7-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"/></svg>
   </a>
+
+  <script>
+    (function () {
+      var wa = document.querySelector(".whatsapp");
+      if (!wa) return;
+      var toggle = function () {
+        wa.classList.toggle("is-visible", window.scrollY > 520);
+      };
+      toggle();
+      window.addEventListener("scroll", toggle, { passive: true });
+    })();
+  </script>
 
 </body>
 </html>

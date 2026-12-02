@@ -4,14 +4,43 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Constelaciones del Dinero — Fernando Matias Acri Gorbalan</title>
+  <title>Constelaciones del Dinero | Orden Creativo — Fernando Acri</title>
 
   <meta
     name="description"
-    content="Constelaciones del Dinero. Un proceso de 6 sesiones para destrabar tu relación con el dinero desde una mirada sistémica, simbólica y creativa."
+    content="Un proceso individual de seis encuentros para explorar tu relación con el dinero desde una mirada sistémica y simbólica. Conocé cómo comenzar."
   />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#f6f2e9" />
+  <link rel="canonical" href="https://ingustudio-ai.github.io/oc-orden-creativo/constelaciones/" />
 
-  <link rel="icon" href="../assets/logo-campo-sagrado.png" type="image/png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Orden Creativo" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:url" content="https://ingustudio-ai.github.io/oc-orden-creativo/constelaciones/" />
+  <meta property="og:title" content="Constelaciones del Dinero | Orden Creativo" />
+  <meta property="og:description" content="El dinero también tiene historia. Un proceso de seis encuentros para explorar tu relación con el dinero desde una mirada sistémica." />
+  <meta property="og:image" content="https://ingustudio-ai.github.io/oc-orden-creativo/assets/og-constelaciones.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Constelaciones del Dinero | Orden Creativo" />
+  <meta name="twitter:description" content="El dinero también tiene historia. Un proceso de seis encuentros desde una mirada sistémica." />
+  <meta name="twitter:image" content="https://ingustudio-ai.github.io/oc-orden-creativo/assets/og-constelaciones.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Constelaciones del Dinero",
+    "serviceType": "Proceso individual de exploración sistémica",
+    "provider": { "@type": "Organization", "name": "Orden Creativo" },
+    "areaServed": "Online",
+    "url": "https://ingustudio-ai.github.io/oc-orden-creativo/constelaciones/"
+  }
+  </script>
+
+  <link rel="icon" href="../assets/favicon-circulo.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -134,8 +163,13 @@
     }
 
     .brand img {
-      height: 312px;
-      width: auto;
+      height: 92px;
+      width: 92px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1px solid rgba(181, 154, 98, 0.55);
+      background: var(--white);
+      padding: 4px;
       transition: opacity var(--transition);
     }
 
@@ -696,6 +730,61 @@
       box-shadow: 0 12px 32px rgba(181, 154, 98, 0.3);
     }
 
+    /* CÓMO COMENZAMOS */
+    .how {
+      background: var(--cream-light);
+    }
+
+    .how-inner {
+      max-width: 940px;
+      margin: 0 auto;
+    }
+
+    .how h2 {
+      font-size: clamp(44px, 5vw, 66px);
+    }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+      margin: 46px 0 44px;
+    }
+
+    .how-step {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 26px 22px;
+    }
+
+    .how-step-number {
+      font-family: "Inter", sans-serif;
+      font-weight: 400;
+      font-size: 30px;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      color: var(--gold);
+    }
+
+    .how-step p {
+      margin-top: 10px;
+      color: var(--gray);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .disclaimer {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 13px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.5);
+      max-width: 640px;
+      margin-inline: auto;
+    }
+
     /* FAQ */
     .faq {
       background: var(--cream);
@@ -879,88 +968,6 @@
       }
     }
 
-    /* SURVEY */
-    .survey {
-      padding: 0 0 80px;
-      text-align: center;
-    }
-
-    .survey-card {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 48px 40px;
-      background: rgba(255, 255, 255, 0.55);
-      border: 1px solid rgba(181, 154, 98, 0.18);
-      border-radius: var(--radius-lg);
-      backdrop-filter: blur(10px);
-      box-shadow: var(--shadow-soft);
-    }
-
-    .survey-card .eyebrow {
-      justify-content: center;
-    }
-
-    .survey-card h2 {
-      font-size: clamp(28px, 4vw, 42px);
-      margin-bottom: 12px;
-    }
-
-    .survey-card > p {
-      color: var(--gray);
-      font-size: 16px;
-      margin-bottom: 32px;
-    }
-
-    .survey-options {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .survey-btn {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      width: 100%;
-      padding: 16px 22px;
-      background: var(--cream-light);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      font-family: "Inter", sans-serif;
-      font-size: 15px;
-      color: var(--black);
-      cursor: pointer;
-      transition: all var(--transition);
-      text-align: left;
-    }
-
-    .survey-btn:hover {
-      background: var(--black);
-      color: var(--white);
-      border-color: var(--black);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-card);
-    }
-
-    .survey-btn .survey-icon {
-      width: 36px;
-      height: 36px;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--cream);
-      border: 1px solid var(--line);
-      font-size: 16px;
-      transition: all var(--transition);
-    }
-
-    .survey-btn:hover .survey-icon {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: var(--black);
-    }
-
     /* MOBILE */
     @media (max-width: 800px) {
 
@@ -973,7 +980,8 @@
       }
 
       .brand img {
-        height: 160px;
+        height: 76px;
+        width: 76px;
       }
 
       .nav-link {
@@ -1039,33 +1047,21 @@
         padding: 25px;
       }
 
+      .how-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
       .footer-inner {
         flex-direction: column;
         gap: 16px;
         text-align: center;
       }
-
-      .survey-card h2 {
-        font-size: clamp(24px, 6vw, 36px);
-      }
-
-      .survey-btn {
-        padding: 14px 18px;
-        font-size: 14px;
-      }
-
-      .survey {
-        padding: 0 0 60px;
-      }
-
-      .survey-card {
-        padding: 32px 24px;
-      }
     }
 
     @media (max-width: 480px) {
       .brand img {
-        height: 120px;
+        height: 64px;
+        width: 64px;
       }
 
       .hero h1 {
@@ -1097,6 +1093,11 @@
       .portrait {
         max-width: 280px;
       }
+
+      .how-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
     }
 
       .eyebrow {
@@ -1119,7 +1120,9 @@
   <header>
     <nav class="container nav" aria-label="Navegación principal">
       <div class="brand">
-        <img src="../assets/logo-campo-sagrado.png" alt="Fernando Matias Acri Gorbalan · Orden Creativo" width="120" height="32" />
+        <a href="../" aria-label="Volver a Orden Creativo">
+          <img src="../assets/logo-campo-sagrado.webp" alt="Orden Creativo, identidad visual de Fernando Matías Acri" width="92" height="92" />
+        </a>
       </div>
 
       <a href="#proceso" class="nav-link">
@@ -1147,9 +1150,9 @@
           </h1>
 
           <p class="hero-description">
-            Un proceso de 6 sesiones para recorrer paso a paso aquello que
-            obstaculiza tu relación con el dinero —desde la raíz sistémica
-            hasta una nueva forma de recibir, elegir y avanzar.
+            Un proceso de 6 sesiones para explorar paso a paso tu relación con
+            el dinero —desde la raíz sistémica hasta una nueva forma de recibir,
+            elegir y avanzar.
           </p>
 
           <div class="hero-meta">
@@ -1167,49 +1170,6 @@
             Quiero conocer el proceso
             <span class="cta-arrow">→</span>
           </a>
-
-        </div>
-      </div>
-    </section>
-
-
-    <!-- SURVEY -->
-
-    <section class="survey">
-      <div class="container">
-        <div class="survey-card">
-
-          <div class="eyebrow">
-            Tu opinión importa
-          </div>
-
-          <h2>¿Cómo sentiste la masterclass?</h2>
-
-          <p>Elegí la opción que mejor represente lo que viviste</p>
-
-          <div class="survey-options">
-
-            <button class="survey-btn" onclick="sendSurvey('Me encantó, quiero seguir profundizando')">
-              <span class="survey-icon">✦</span>
-              <span>Me encantó, quiero seguir profundizando</span>
-            </button>
-
-            <button class="survey-btn" onclick="sendSurvey('Me gustó pero tengo dudas')">
-              <span class="survey-icon">✦</span>
-              <span>Me gustó pero tengo dudas</span>
-            </button>
-
-            <button class="survey-btn" onclick="sendSurvey('No fue lo que esperaba')">
-              <span class="survey-icon">✦</span>
-              <span>No fue lo que esperaba</span>
-            </button>
-
-            <button class="survey-btn" onclick="sendSurvey('Quiero hablar con vos antes de decidir')">
-              <span class="survey-icon">✦</span>
-              <span>Quiero hablar con vos antes de decidir</span>
-            </button>
-
-          </div>
 
         </div>
       </div>
@@ -1235,11 +1195,13 @@
 
             <p>
               Antes de aprender a ganar, ya habíamos aprendido —o no— a recibir.
-              Y lo aprendimos en el vínculo más temprano: con nuestra madre.
+              Muchas veces ese aprendizaje se gestó en el vínculo más temprano:
+              con nuestra madre.
             </p>
             <p>
-              Desde ahí se construye todo lo demás: cómo llega el dinero,
-              cómo lo guardamos, cómo lo gastamos, cómo lo merecemos.
+              Desde ahí exploramos cómo se fue construyendo todo lo demás: cómo
+              llega el dinero, cómo lo guardamos, cómo lo gastamos, cómo nos
+              sentimos con lo que merecemos.
             </p>
             <p>
               Constelaciones del Dinero es un recorrido de 6 sesiones
@@ -1384,9 +1346,9 @@
 
           <div class="process-item">
             <div class="process-number">01</div>
-            <div class="process-title">
+            <h3 class="process-title">
               El vínculo con lo recibido
-            </div>
+            </h3>
             <div class="process-description">
               Miramos cómo fue tu relación con recibir de tu madre.
               El primer acto de recibir es la raíz de todo lo que
@@ -1396,9 +1358,9 @@
 
           <div class="process-item">
             <div class="process-number">02</div>
-            <div class="process-title">
+            <h3 class="process-title">
               El merecimiento y la culpa
-            </div>
+            </h3>
             <div class="process-description">
               Exploramos aquello que te impide sentirte merecedor.
               Las lealtades invisibles, las frases heredadas y
@@ -1408,9 +1370,9 @@
 
           <div class="process-item">
             <div class="process-number">03</div>
-            <div class="process-title">
+            <h3 class="process-title">
               El dinero como espejo
-            </div>
+            </h3>
             <div class="process-description">
               El dinero no es solo dinero: refleja vínculos,
               pertenencias y órdenes familiares. Reconocemos
@@ -1420,33 +1382,32 @@
 
           <div class="process-item">
             <div class="process-number">04</div>
-            <div class="process-title">
-              Soltar lo que no es tuyo
-            </div>
+            <h3 class="process-title">
+              Reconocer cargas y lealtades
+            </h3>
             <div class="process-description">
-              Deudas, culpas, deudas simbólicas y lealtades
-              familiares. Devolvemos a cada quien lo que le
-              pertenece y liberamos lo que estás cargando.
+              Exploramos deudas, culpas y lealtades familiares que podemos
+              estar sosteniendo sin darnos cuenta. Miramos qué lugar ocupa
+              cada historia y qué podemos empezar a soltar.
             </div>
           </div>
 
           <div class="process-item">
             <div class="process-number">05</div>
-            <div class="process-title">
-              Recibir desde tu lugar
-            </div>
+            <h3 class="process-title">
+              Recibir desde el propio lugar
+            </h3>
             <div class="process-description">
-              Ocupás el lugar del que recibe sin culpa,
-              sin pedir permiso, sin compensar. Recibir
-              se convierte en un acto de vida, no de deuda.
+              Exploramos qué significa recibir sin culpa, sin pedir permiso
+              y sin compensar. Recibir como un acto de vida, no de deuda.
             </div>
           </div>
 
           <div class="process-item">
             <div class="process-number">06</div>
-            <div class="process-title">
+            <h3 class="process-title">
               Crear desde la nueva posición
-            </div>
+            </h3>
             <div class="process-description">
               Integrás lo mirado y elegís una nueva forma
               de relacionarte con el dinero. Decisiones
@@ -1466,7 +1427,7 @@
       <div class="container">
         <div class="about-grid">
 
-          <img src="../assets/ChatGPT Image 10 sept 2026, 04_56_59 p.m.png" alt="Fernando Matias Acri Gorbalan" class="portrait" width="400" height="500" loading="lazy" />
+          <img src="../assets/retrato-fernando.webp" alt="Retrato de Fernando Matías Acri, creador de Orden Creativo" class="portrait" width="1000" height="1000" loading="lazy" decoding="async" />
 
           <div>
 
@@ -1532,6 +1493,60 @@
               <li>Material de integración entre sesiones</li>
               <li>Acompañamiento cercano y personalizado</li>
             </ul>
+          </div>
+
+          <a
+            class="cta"
+            href="https://wa.me/541131404044?text=Hola%20Fernando%2C%20quiero%20conocer%20el%20proceso%20de%20Constelaciones%20del%20Dinero."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Quiero conocer el proceso
+            <span class="cta-arrow">→</span>
+          </a>
+
+          <p class="disclaimer">
+            Este acompañamiento es un espacio de exploración personal desde la
+            mirada sistémica. No reemplaza psicoterapia, tratamiento médico ni
+            atención profesional de salud, y no promete resultados financieros.
+          </p>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- CÓMO COMENZAMOS -->
+
+    <section class="how" id="comenzar">
+      <div class="container">
+        <div class="how-inner">
+
+          <div class="section-label">
+            ¿Cómo comenzamos?
+          </div>
+
+          <h2>
+            Un primer paso, sin apuro.
+          </h2>
+
+          <div class="how-grid">
+            <div class="how-step">
+              <div class="how-step-number">01</div>
+              <p>Me escribís por WhatsApp.</p>
+            </div>
+            <div class="how-step">
+              <div class="how-step-number">02</div>
+              <p>Conversamos sobre lo que querés explorar.</p>
+            </div>
+            <div class="how-step">
+              <div class="how-step-number">03</div>
+              <p>Te explico la modalidad y la inversión.</p>
+            </div>
+            <div class="how-step">
+              <div class="how-step-number">04</div>
+              <p>Si sentís que es adecuado para vos, coordinamos el primer encuentro.</p>
+            </div>
           </div>
 
           <a
@@ -1684,15 +1699,15 @@
     <div class="container footer-inner">
 
       <div>
-        <img src="../assets/logo-campo-sagrado.png" alt="Fernando Matias Acri Gorbalan · Orden Creativo" class="footer-logo" width="120" height="24" loading="lazy" />
+        <img src="../assets/logo-campo-sagrado.webp" alt="Orden Creativo" class="footer-logo" width="38" height="38" loading="lazy" />
       </div>
 
       <div>
-        Constelaciones del Dinero
+        <a href="../">Orden Creativo</a> · <a href="../aurea/">ÁUREA</a> · Constelaciones del Dinero
       </div>
 
       <div>
-        Fernando Matias Acri Gorbalan
+        Fernando Matías Acri · © 2026
       </div>
 
     </div>
@@ -1714,10 +1729,7 @@
   </a>
 
   <script>
-    function sendSurvey(answer) {
-      var text = encodeURIComponent('Mi respuesta sobre la masterclass: ' + answer);
-      window.open('https://wa.me/541131404044?text=' + text, '_blank');
-    }
+    /* Sin scripts adicionales: la página es estática y sus enlaces usan anclas nativas. */
   </script>
 
 </body>

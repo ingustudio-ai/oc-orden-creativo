@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ingustudio-ai.github.io/oc-orden-creativo/sitemap.xml

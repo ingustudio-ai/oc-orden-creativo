@@ -2288,8 +2288,36 @@ function bindGlobalEvents() {
   initFreeDraw();
 }
 
+/* ========================= PROMOCIÓN DE LANZAMIENTO ========================= */
+/*
+ * La promo del Kit (primeras 13 personas, $45.000 ARS) vence el 5/12/2026.
+ * Pasada esa fecha no se muestra una oferta vencida: se ocultan los textos
+ * promocionales y se deja visible únicamente el valor general.
+ */
+const LAUNCH_PROMO_END = new Date("2026-12-06T02:59:59Z"); // 5/12/2026 23:59 en Argentina
+
+function applyLaunchAvailability() {
+  const expired = Date.now() > LAUNCH_PROMO_END.getTime();
+  document.querySelectorAll("[data-promo-only]").forEach((el) => {
+    el.hidden = expired;
+  });
+  document.querySelectorAll("[data-general-only]").forEach((el) => {
+    el.hidden = !expired;
+  });
+  if (expired) {
+    const offerBtn = document.querySelector(".offer-btn");
+    if (offerBtn) {
+      offerBtn.textContent = "Consultar disponibilidad";
+      offerBtn.href = "https://wa.me/5491131404044?text=Hola%20Fernando%2C%20quiero%20consultar%20por%20el%20Kit%20%C3%81urea.";
+    }
+    const title = document.querySelector(".launch-title");
+    if (title) title.textContent = "Kit Áurea";
+  }
+}
+
 /* ========================= INICIO ========================= */
 document.addEventListener("DOMContentLoaded", () => {
+  applyLaunchAvailability();
   initSupabase();
   initStarfield();
   initReveal();
