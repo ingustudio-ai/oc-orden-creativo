@@ -2290,11 +2290,11 @@ function bindGlobalEvents() {
 
 /* ========================= PROMOCIÓN DE LANZAMIENTO ========================= */
 /*
- * La promo del Kit (primeras 13 personas, $45.000 ARS) vence el 5/12/2026.
+ * La promo del Kit (primeras 13 personas, $45.000 ARS) vence el 8/12/2026.
  * Pasada esa fecha no se muestra una oferta vencida: se ocultan los textos
  * promocionales y se deja visible únicamente el valor general.
  */
-const LAUNCH_PROMO_END = new Date("2026-12-06T02:59:59Z"); // 5/12/2026 23:59 en Argentina
+const LAUNCH_PROMO_END = new Date("2026-12-09T02:59:59Z"); // 8/12/2026 23:59 en Argentina
 
 function applyLaunchAvailability() {
   const expired = Date.now() > LAUNCH_PROMO_END.getTime();
