@@ -145,6 +145,41 @@
       .circulo-logo { width: 180px; height: 180px; }
     }
 
+    /* MASTERCLASS */
+    .masterclass { background: var(--cream-warm); }
+    .masterclass .lead { margin-top: 18px; }
+    .masterclass-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px; margin-top: 56px; max-width: 980px; margin-inline: auto;
+    }
+    .masterclass-card {
+      display: flex; flex-direction: column; background: var(--white);
+      border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .masterclass-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
+    .masterclass-thumb { position: relative; aspect-ratio: 16 / 9; background: #1a1a18; overflow: hidden; }
+    .masterclass-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--transition); }
+    .masterclass-card:hover .masterclass-thumb img { transform: scale(1.04); }
+    .masterclass-play {
+      position: absolute; inset: 0; margin: auto; width: 56px; height: 56px;
+      display: grid; place-items: center; border-radius: 50%;
+      background: rgba(23, 23, 20, 0.55); color: var(--white);
+      border: 1px solid rgba(255, 253, 248, 0.7);
+      font-size: 16px; padding-left: 4px;
+      backdrop-filter: blur(4px);
+      transition: all var(--transition);
+    }
+    .masterclass-card:hover .masterclass-play { background: var(--gold); border-color: var(--gold); transform: scale(1.06); }
+    .masterclass-body { padding: 24px 26px 28px; display: grid; gap: 10px; }
+    .masterclass-tag { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold-dark); }
+    .masterclass-body h3 { font-size: clamp(24px, 2.6vw, 30px); }
+    .masterclass-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray);
+    }
+    .masterclass-card:hover .masterclass-link { color: var(--gold-dark); }
+
     /* SERVICES */
     .services { background: var(--cream-light); }
     .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; margin-top: 60px; }
@@ -197,6 +232,7 @@
       .about-grid { grid-template-columns: 1fr; gap: 40px; }
       .hero h1 { font-size: clamp(40px, 12vw, 70px); }
       .brand img { height: 110px; width: 110px; }
+      .masterclass-grid { grid-template-columns: 1fr; gap: 24px; }
     }
     @media (max-width: 480px) {
       .hero h1 { font-size: clamp(34px, 10vw, 52px); }
@@ -261,6 +297,69 @@
               Unirme al Círculo Sistémico <span class="cta-arrow">→</span>
             </a>
           </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- MASTERCLASS -->
+
+    <section class="masterclass" id="masterclass">
+      <div class="container">
+        <div class="section-label">Formación gratuita</div>
+        <h2>Masterclass gratuitas.</h2>
+        <p class="lead">Cuatro encuentros para empezar a mirar tu historia y tus vínculos desde otra perspectiva.</p>
+
+        <div class="masterclass-grid">
+
+          <a class="masterclass-card" href="https://youtu.be/bx0QldiSXt8" target="_blank" rel="noopener noreferrer">
+            <div class="masterclass-thumb">
+              <img src="https://i.ytimg.com/vi/bx0QldiSXt8/hqdefault.jpg" alt="Merecimiento y Abundancia" loading="lazy" />
+              <span class="masterclass-play" aria-hidden="true">▶</span>
+            </div>
+            <div class="masterclass-body">
+              <span class="masterclass-tag">Masterclass gratuita</span>
+              <h3>Merecimiento y Abundancia</h3>
+              <span class="masterclass-link">Ver masterclass <span class="cta-arrow">→</span></span>
+            </div>
+          </a>
+
+          <a class="masterclass-card" href="https://youtu.be/lkHkl_jbo_E" target="_blank" rel="noopener noreferrer">
+            <div class="masterclass-thumb">
+              <img src="https://i.ytimg.com/vi/lkHkl_jbo_E/hqdefault.jpg" alt="Dinero y lealtades familiares" loading="lazy" />
+              <span class="masterclass-play" aria-hidden="true">▶</span>
+            </div>
+            <div class="masterclass-body">
+              <span class="masterclass-tag">Masterclass gratuita</span>
+              <h3>Dinero y lealtades familiares</h3>
+              <span class="masterclass-link">Ver masterclass <span class="cta-arrow">→</span></span>
+            </div>
+          </a>
+
+          <a class="masterclass-card" href="https://youtu.be/4Jlj6bHNUUQ" target="_blank" rel="noopener noreferrer">
+            <div class="masterclass-thumb">
+              <img src="https://i.ytimg.com/vi/4Jlj6bHNUUQ/hqdefault.jpg" alt="Registros akáshicos y patrones ancestrales" loading="lazy" />
+              <span class="masterclass-play" aria-hidden="true">▶</span>
+            </div>
+            <div class="masterclass-body">
+              <span class="masterclass-tag">Masterclass gratuita</span>
+              <h3>Registros akáshicos y patrones ancestrales</h3>
+              <span class="masterclass-link">Ver masterclass <span class="cta-arrow">→</span></span>
+            </div>
+          </a>
+
+          <a class="masterclass-card" href="https://youtu.be/smK9QUo-9qw" target="_blank" rel="noopener noreferrer">
+            <div class="masterclass-thumb">
+              <img src="https://i.ytimg.com/vi/smK9QUo-9qw/hqdefault.jpg" alt="Presentación de Áurea" loading="lazy" />
+              <span class="masterclass-play" aria-hidden="true">▶</span>
+            </div>
+            <div class="masterclass-body">
+              <span class="masterclass-tag">Masterclass gratuita</span>
+              <h3>Presentación de Áurea</h3>
+              <span class="masterclass-link">Ver masterclass <span class="cta-arrow">→</span></span>
+            </div>
+          </a>
+
         </div>
       </div>
     </section>
