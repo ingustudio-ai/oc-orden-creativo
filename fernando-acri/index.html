@@ -457,6 +457,29 @@
 
     .art-letter span {
       color: var(--accent);
+      display: inline-block;
+      transform-origin: 50% 80%;
+      animation: dotPulse 3s ease-in-out infinite;
+      will-change: transform, filter;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 0 rgba(207, 248, 75, 0));
+      }
+      45% {
+        transform: scale(1.16);
+        filter: drop-shadow(0 0 14px rgba(207, 248, 75, 0.6));
+      }
+      65% {
+        transform: scale(1.06);
+        filter: drop-shadow(0 0 8px rgba(207, 248, 75, 0.35));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .art-letter span { animation: none; }
     }
 
     .art-cross {
@@ -1143,7 +1166,7 @@
         <div class="art-orbit orbit-one"></div>
         <div class="art-orbit orbit-two"></div>
         <div class="art-disc"></div>
-        <div class="art-letter">A<span>.</span></div>
+        <div class="art-letter">FA<span>.</span></div>
         <div class="art-cross cross-one">+</div>
         <div class="art-cross cross-two">+</div>
         <div class="art-caption caption-top">CREATIVE THINKING<br>VISUAL SYSTEMS</div>
@@ -1166,49 +1189,53 @@
       </div>
 
       <div class="project-grid">
+        <a class="project-card project-feature" href="https://www.behance.net/gallery/258962003/ANDROMACO-Experiencia-de-marca" target="_blank" rel="noopener noreferrer">
+          <div class="project-image"><img src="https://mir-s3-cdn-cf.behance.net/projects/max_808/55e5ff258962003.Y3JvcCwzNTc5LDI4MDAsMzEwLDA.jpg" alt="Entrada del evento por los 100 años de Andrómaco" loading="lazy"><span class="project-arrow">↗</span></div>
+          <div class="project-info"><div><h3 data-es="Andrómaco · 100 años" data-en="Andrómaco · 100 Years">Andrómaco · 100 años</h3><p data-es="Experiencia de marca · Diseño de evento" data-en="Brand experience · Event design">Experiencia de marca · Diseño de evento</p></div><span class="project-number">01</span></div>
+        </a>
         <a class="project-card project-feature" href="https://www.behance.net/gallery/199333623/GSK-ANNUAL-MEETING" target="_blank" rel="noopener noreferrer">
           <div class="project-image"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/51a7bd199333623.Y3JvcCw1NzYsNDUxLDE3NCw4OQ.jpg" alt="Pantalla de escenario para GSK Annual Innovation Meeting" loading="lazy"><span class="project-arrow">↗</span></div>
-          <div class="project-info"><div><h3>GSK Annual Meeting</h3><p data-es="Dirección de arte · Comunicación de evento" data-en="Art direction · Event communication">Dirección de arte · Comunicación de evento</p></div><span class="project-number">01</span></div>
+          <div class="project-info"><div><h3>GSK Annual Meeting</h3><p data-es="Dirección de arte · Comunicación de evento" data-en="Art direction · Event communication">Dirección de arte · Comunicación de evento</p></div><span class="project-number">02</span></div>
         </a>
         <a class="project-card" href="https://www.behance.net/gallery/251969067/Identidad-Congreso-Mundial-de-Sindrome-de-Down" target="_blank" rel="noopener noreferrer">
           <div class="project-image"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/12ce09251969067.Y3JvcCw3NzIsNjA0LDE3NCwxOTE.png" alt="Sistema de identidad del Congreso Mundial de Síndrome de Down" loading="lazy"><span class="project-arrow">↗</span></div>
-          <div class="project-info"><div><h3 data-es="Congreso Mundial de Síndrome de Down" data-en="World Down Syndrome Congress">Congreso Mundial de Síndrome de Down</h3><p data-es="Identidad visual · Sistema gráfico" data-en="Visual identity · Graphic system">Identidad visual · Sistema gráfico</p></div><span class="project-number">02</span></div>
+          <div class="project-info"><div><h3 data-es="Congreso Mundial de Síndrome de Down" data-en="World Down Syndrome Congress">Congreso Mundial de Síndrome de Down</h3><p data-es="Identidad visual · Sistema gráfico" data-en="Visual identity · Graphic system">Identidad visual · Sistema gráfico</p></div><span class="project-number">03</span></div>
         </a>
         <a class="project-card" href="https://www.behance.net/gallery/251967797/Diseno-de-Identidad-Congreso-CAN-2026-Nefrologia" target="_blank" rel="noopener noreferrer">
           <div class="project-image"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/ef7118251967797.Y3JvcCw2MTcsNDgyLDk0LDQ2OQ.png" alt="Identidad digital del Congreso Argentino de Nefrología CAN 2026" loading="lazy"><span class="project-arrow">↗</span></div>
-          <div class="project-info"><div><h3 data-es="Congreso CAN 2026" data-en="CAN 2026 Congress">Congreso CAN 2026</h3><p data-es="Identidad · Diseño digital" data-en="Identity · Digital design">Identidad · Diseño digital</p></div><span class="project-number">03</span></div>
+          <div class="project-info"><div><h3 data-es="Congreso CAN 2026" data-en="CAN 2026 Congress">Congreso CAN 2026</h3><p data-es="Identidad · Diseño digital" data-en="Identity · Digital design">Identidad · Diseño digital</p></div><span class="project-number">04</span></div>
         </a>
         <a class="project-card" href="https://www.behance.net/gallery/251720569/Propuesta-STAND-GSK" target="_blank" rel="noopener noreferrer">
           <div class="project-image"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/498d67251720569.Y3JvcCw2MjgsNDkxLDEzMywxNTA.jpg" alt="Propuesta de stand para GSK" loading="lazy"><span class="project-arrow">↗</span></div>
-          <div class="project-info"><div><h3 data-es="GSK · Diseño de stand" data-en="GSK · Booth Design">GSK · Diseño de stand</h3><p data-es="Diseño espacial · Experiencia de marca" data-en="Spatial design · Brand experience">Diseño espacial · Experiencia de marca</p></div><span class="project-number">04</span></div>
+          <div class="project-info"><div><h3 data-es="GSK · Diseño de stand" data-en="GSK · Booth Design">GSK · Diseño de stand</h3><p data-es="Diseño espacial · Experiencia de marca" data-en="Spatial design · Brand experience">Diseño espacial · Experiencia de marca</p></div><span class="project-number">05</span></div>
         </a>
         <a class="project-card" href="https://www.behance.net/gallery/175871017/Abbott-Sciece-Fest" target="_blank" rel="noopener noreferrer">
           <div class="project-image"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/55d07a175871017.Y3JvcCwyMDM4LDE1OTQsNTU1LDIzOTc.jpg" alt="Pieza gráfica de Abbott Pediatric Science Fest" loading="lazy"><span class="project-arrow">↗</span></div>
-          <div class="project-info"><div><h3>Abbott Science Fest</h3><p data-es="Key visual · Comunicación de evento" data-en="Key visual · Event communication">Key visual · Comunicación de evento</p></div><span class="project-number">05</span></div>
+          <div class="project-info"><div><h3>Abbott Science Fest</h3><p data-es="Key visual · Comunicación de evento" data-en="Key visual · Event communication">Key visual · Comunicación de evento</p></div><span class="project-number">06</span></div>
         </a>
         <a class="project-card" href="https://www.behance.net/gallery/24342601/Diseno-Institucional-Subte" target="_blank" rel="noopener noreferrer">
           <div class="project-image"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/12d7c824342601.Y3JvcCwyMjQ5LDE3NjAsMTE2LDA.jpg" alt="Rediseño de identidad institucional de Subte" loading="lazy"><span class="project-arrow">↗</span></div>
-          <div class="project-info"><div><h3 data-es="Subte · Identidad institucional" data-en="Subte · Institutional Identity">Subte · Identidad institucional</h3><p data-es="Branding · Comunicación institucional" data-en="Branding · Institutional communication">Branding · Comunicación institucional</p></div><span class="project-number">06</span></div>
+          <div class="project-info"><div><h3 data-es="Subte · Identidad institucional" data-en="Subte · Institutional Identity">Subte · Identidad institucional</h3><p data-es="Branding · Comunicación institucional" data-en="Branding · Institutional communication">Branding · Comunicación institucional</p></div><span class="project-number">07</span></div>
         </a>
         <a class="project-card" href="https://www.behance.net/gallery/66106509/Brandbook-Subte" target="_blank" rel="noopener noreferrer">
           <div class="project-image"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/4535fc66106509.Y3JvcCwyMDUwLDE2MDUsMjI3LDA.jpg" alt="Brandbook de Subte" loading="lazy"><span class="project-arrow">↗</span></div>
-          <div class="project-info"><div><h3>Subte · Brandbook</h3><p data-es="Sistema de marca · Manual de identidad" data-en="Brand system · Identity guidelines">Sistema de marca · Manual de identidad</p></div><span class="project-number">07</span></div>
+          <div class="project-info"><div><h3>Subte · Brandbook</h3><p data-es="Sistema de marca · Manual de identidad" data-en="Brand system · Identity guidelines">Sistema de marca · Manual de identidad</p></div><span class="project-number">08</span></div>
         </a>
         <a class="project-card" href="https://www.behance.net/gallery/66132033/Colorshop" target="_blank" rel="noopener noreferrer">
           <div class="project-image"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/3785d266132033.Y3JvcCw0OTUsMzg3LDQyNSwyODk.jpg" alt="Campaña de temporada para Colorshop" loading="lazy"><span class="project-arrow">↗</span></div>
-          <div class="project-info"><div><h3>Colorshop</h3><p data-es="Campaña · Comunicación visual" data-en="Campaign · Visual communication">Campaña · Comunicación visual</p></div><span class="project-number">08</span></div>
+          <div class="project-info"><div><h3>Colorshop</h3><p data-es="Campaña · Comunicación visual" data-en="Campaign · Visual communication">Campaña · Comunicación visual</p></div><span class="project-number">09</span></div>
         </a>
         <a class="project-card" href="https://www.behance.net/gallery/175873817/Sinergia-MERCK" target="_blank" rel="noopener noreferrer">
           <div class="project-image"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/495a45175873817.Y3JvcCwxNTA4LDExNzksMjksMjQ3NQ.jpg" alt="Identidad visual de Sinergia 2023 para Merck" loading="lazy"><span class="project-arrow">↗</span></div>
-          <div class="project-info"><div><h3>Sinergia · Merck</h3><p data-es="Identidad de evento · Key visual" data-en="Event identity · Key visual">Identidad de evento · Key visual</p></div><span class="project-number">09</span></div>
+          <div class="project-info"><div><h3>Sinergia · Merck</h3><p data-es="Identidad de evento · Key visual" data-en="Event identity · Key visual">Identidad de evento · Key visual</p></div><span class="project-number">10</span></div>
         </a>
         <a class="project-card" href="https://www.behance.net/gallery/177316405/DISENO-WEB" target="_blank" rel="noopener noreferrer">
           <div class="project-image"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/e52ceb177316405.Y3JvcCwzNDUxLDI3MDAsMjk5LDA.jpg" alt="Diseño de sitio web presentado en mockup de notebook" loading="lazy"><span class="project-arrow">↗</span></div>
-          <div class="project-info"><div><h3 data-es="Diseño web" data-en="Web Design">Diseño web</h3><p data-es="Diseño de interfaz · Experiencia digital" data-en="Interface design · Digital experience">Diseño de interfaz · Experiencia digital</p></div><span class="project-number">10</span></div>
+          <div class="project-info"><div><h3 data-es="Diseño web" data-en="Web Design">Diseño web</h3><p data-es="Diseño de interfaz · Experiencia digital" data-en="Interface design · Digital experience">Diseño de interfaz · Experiencia digital</p></div><span class="project-number">11</span></div>
         </a>
         <a class="project-card" href="https://www.behance.net/gallery/210461481/VIDEOS" target="_blank" rel="noopener noreferrer">
           <div class="project-image"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/51a92e210461481.Y3JvcCw5MDAsNzAzLDAsMjAy.jpg" alt="Fotograma de pieza audiovisual sobre sostenibilidad y agua" loading="lazy"><span class="project-arrow">↗</span></div>
-          <div class="project-info"><div><h3>Video & Motion</h3><p data-es="Contenido audiovisual · Motion graphics" data-en="Audiovisual content · Motion graphics">Contenido audiovisual · Motion graphics</p></div><span class="project-number">11</span></div>
+          <div class="project-info"><div><h3>Video & Motion</h3><p data-es="Contenido audiovisual · Motion graphics" data-en="Audiovisual content · Motion graphics">Contenido audiovisual · Motion graphics</p></div><span class="project-number">12</span></div>
         </a>
       </div>
       <div class="all-work"><a class="text-link" href="https://www.behance.net/fernandoacri" target="_blank" rel="noopener noreferrer" data-es="Ver portfolio completo en Behance ↗" data-en="View full portfolio on Behance ↗">Ver portfolio completo en Behance ↗</a></div>
