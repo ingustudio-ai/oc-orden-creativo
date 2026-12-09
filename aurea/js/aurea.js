@@ -16,14 +16,14 @@ const AUREA_RESOURCES = {
   manual: "assets/AUREA_Manual_Completo_Oraculo_del_Linaje.pdf",
   biblio: "PEGAR_AQUI_URL_BIBLIOGRAFIA",
   printable: "assets/AUREA_Kit_Imprimible_22_Arcanos.pdf",
-  spreads: "PEGAR_AQUI_URL_GUIA_DE_TIRADAS",
+  spreads: "manual-tiradas.html",
   bonus: "PEGAR_AQUI_URL_MATERIAL_COMPLEMENTARIO",
 };
 
 const RESOURCE_META = [
   { key: "manual", icon: "📘", title: "Manual de uso", text: "Guía completa para empezar: consulta del día, tirada de tres, los 22 arcanos, biblioteca e historial.", cta: "Abrir PDF" },
   { key: "biblio", icon: "📚", title: "Bibliografía", text: "Libros digitales sobre Constelaciones Familiares, Árbol Genealógico y lo Transgeneracional.", cta: "Abrir" },
-  { key: "spreads", icon: "✦", title: "Guía de tiradas", text: "Tres cartas, una carta, diario de linaje: cómo abrir una consulta con orden.", cta: "Abrir" },
+  { key: "spreads", icon: "✦", title: "Guía de tiradas", text: "Carta del día, tirada de tres y Lienzo ÁUREA de cinco: posiciones, lectura y ejemplos.", cta: "Abrir guía" },
   { key: "bonus", icon: "◇", title: "Material complementario", text: "Fichas, ejercicios y lecturas para acompañar tu práctica con Áurea.", cta: "Abrir" },
 ];
 

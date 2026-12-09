@@ -406,6 +406,7 @@ main, .site-header, .modal, .toast, .config-banner { position: relative; z-index
 .checklist { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; gap: 0.7rem; }
 .checklist li { display: flex; gap: 0.75rem; align-items: baseline; color: var(--crema); }
 .checklist span { color: var(--dorado); }
+.system-manual { margin-top: 1.8rem; }
 
 /* Historia detrás de ÁureA */
 .story-prose { max-width: 72ch; margin-inline: auto; }
@@ -1774,6 +1775,13 @@ button.modal-card:focus-visible { outline: 2px solid var(--dorado); outline-offs
   .public-nav .nav-home-link { display: none; }
   .public-nav { gap: 1rem; }
   .public-nav a { font-size: 0.68rem; }
+}
+
+@media (max-width: 960px) {
+  .brand-sub { display: none; }
+  .brand { gap: 0.55rem; }
+  .public-nav { gap: 0.8rem; }
+  .public-nav a { font-size: 0.64rem; letter-spacing: 0.14em; }
 }
 
 @media (max-width: 860px) {
