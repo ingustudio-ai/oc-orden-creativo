@@ -14,17 +14,20 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 /* Recursos de la Biblioteca Áurea (URLs configurables) */
 const AUREA_RESOURCES = {
   manual: "assets/AUREA_Manual_Completo_Oraculo_del_Linaje.pdf",
-  biblio: "PEGAR_AQUI_URL_BIBLIOGRAFIA",
-  printable: "assets/AUREA_Kit_Imprimible_22_Arcanos.pdf",
   spreads: "manual-tiradas.html",
-  bonus: "PEGAR_AQUI_URL_MATERIAL_COMPLEMENTARIO",
+  atlas: "atlas-arcanos.html",
+  diario: "diario-linaje.html",
+  biblio: "bibliografia.html",
+  printable: "assets/AUREA_Kit_Imprimible_22_Arcanos.pdf",
 };
 
 const RESOURCE_META = [
   { key: "manual", icon: "📘", title: "Manual de uso", text: "Guía completa para empezar: consulta del día, tirada de tres, los 22 arcanos, biblioteca e historial.", cta: "Abrir PDF" },
-  { key: "biblio", icon: "📚", title: "Bibliografía", text: "Libros digitales sobre Constelaciones Familiares, Árbol Genealógico y lo Transgeneracional.", cta: "Abrir" },
   { key: "spreads", icon: "✦", title: "Guía de tiradas", text: "Carta del día, tirada de tres y Lienzo ÁUREA de cinco: posiciones, lectura y ejemplos.", cta: "Abrir guía" },
-  { key: "bonus", icon: "◇", title: "Material complementario", text: "Fichas, ejercicios y lecturas para acompañar tu práctica con Áurea.", cta: "Abrir" },
+  { key: "atlas", icon: "✧", title: "Atlas de los 22 arcanos", text: "Cada arcano, uno por uno: símbolo, mirada sistémica, correspondencia con el tarot y pregunta de integración.", cta: "Abrir atlas" },
+  { key: "diario", icon: "✎", title: "Diario de linaje", text: "Cuaderno imprimible con tres plantillas, siete días de escritura y una revisión semanal.", cta: "Abrir diario" },
+  { key: "biblio", icon: "📚", title: "Bibliografía comentada", text: "Nueve libros sobre constelaciones, transgeneracional, trauma y símbolo, con orientación de lectura.", cta: "Abrir bibliografía" },
+  { key: "printable", icon: "🖨", title: "Kit imprimible", text: "El mazo de 22 arcanos listo para imprimir, con instrucciones de armado y medidas.", cta: "Abrir PDF" },
 ];
 
 /* ========================= DATOS · 22 ARCANOS ========================= */
@@ -178,7 +181,7 @@ const CARDS = [
     description: "El cierre de un ciclo y la posibilidad de dejar morir una forma antigua de pertenecer.\n\nNo habla de muerte literal. Habla de aquello que terminó y necesita dejar de ser sostenido para permitir el nacimiento de algo nuevo.",
     question: "¿Qué forma antigua de mí necesita terminar?",
     systemic: "«Honro lo que fue. Permito que esta etapa termine. Doy lugar a lo nuevo.»",
-    theory: "La semilla que rompe contiene el muerte de la forma y el nacimiento del ser. Transformar no es mejorar: es cambiar de estado. El símbolo recuerda que sin disolución no hay continuidad: el abono del ciclo viejo alimenta la siguiente siembra.",
+    theory: "La semilla que rompe contiene la muerte de la forma y el nacimiento del ser. Transformar no es mejorar: es cambiar de estado. El símbolo recuerda que sin disolución no hay continuidad: el abono del ciclo viejo alimenta la siguiente siembra.",
     vsTarot: "La Muerte del tarot es corte, final y crisis. El Cambio de ÁureA insiste en la semilla: no solo lo que muere, sino lo que se prepara a nacer. El énfasis no es el fin en sí, sino la forma que puede venir después.",
     hellinger: "Aceptar la realidad —lo que fue, es y no puede deshacerse— es uno de los movimientos más profundos de Hellinger. El duelo es el arte de dejar ir sin negar. Cuando un ciclo familiar termina con verdad, el sistema recupera energía para la vida.",
     healing: "Dejo morir lo que ya cumplió su propósito y doy lugar a lo nuevo.",
