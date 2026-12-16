@@ -21,13 +21,49 @@ const AUREA_RESOURCES = {
   printable: "assets/AUREA_Kit_Imprimible_22_Arcanos.pdf",
 };
 
+const RESOURCE_GROUPS = [
+  { id: "empezar", title: "Para empezar", sub: "Lo esencial para comprender el sistema y tirar las cartas." },
+  { id: "profundizar", title: "Para profundizar", sub: "El mapa completo de los arcanos y las lecturas de referencia." },
+  { id: "imprimir", title: "Para imprimir", sub: "Cuadernos y mazos listos para llevar al papel." },
+];
+
 const RESOURCE_META = [
-  { key: "manual", icon: "📘", title: "Manual de uso", text: "Guía completa para empezar: consulta del día, tirada de tres, los 22 arcanos, biblioteca e historial.", cta: "Abrir PDF" },
-  { key: "spreads", icon: "✦", title: "Guía de tiradas", text: "Carta del día, tirada de tres y Lienzo ÁUREA de cinco: posiciones, lectura y ejemplos.", cta: "Abrir guía" },
-  { key: "atlas", icon: "✧", title: "Atlas de los 22 arcanos", text: "Cada arcano, uno por uno: símbolo, mirada sistémica, correspondencia con el tarot y pregunta de integración.", cta: "Abrir atlas" },
-  { key: "diario", icon: "✎", title: "Diario de linaje", text: "Cuaderno imprimible con tres plantillas, siete días de escritura y una revisión semanal.", cta: "Abrir diario" },
-  { key: "biblio", icon: "📚", title: "Bibliografía comentada", text: "Nueve libros sobre constelaciones, transgeneracional, trauma y símbolo, con orientación de lectura.", cta: "Abrir bibliografía" },
-  { key: "printable", icon: "🖨", title: "Kit imprimible", text: "El mazo de 22 arcanos listo para imprimir, con instrucciones de armado y medidas.", cta: "Abrir PDF" },
+  {
+    key: "manual", icon: "book", group: "empezar", type: "PDF",
+    meta: ["Manual completo"], title: "Manual de uso",
+    text: "Guía completa para empezar: consulta del día, tirada de tres, los 22 arcanos, biblioteca e historial.",
+    cta: "Descargar PDF", download: true, alt: true,
+  },
+  {
+    key: "spreads", icon: "cards", group: "empezar", type: "Web",
+    meta: ["Guía de tiradas"], title: "Guía de tiradas",
+    text: "Carta del día, tirada de tres y Lienzo ÁUREA de cinco: posiciones, lectura y ejemplos.",
+    cta: "Abrir guía",
+  },
+  {
+    key: "atlas", icon: "compass", group: "profundizar", type: "Web",
+    meta: ["22 arcanos"], title: "Atlas de los 22 arcanos",
+    text: "Cada arcano, uno por uno: símbolo, mirada sistémica, correspondencia con el tarot y pregunta de integración.",
+    cta: "Abrir atlas", pdf: "assets/AUREA_Atlas_de_los_22_Arcanos.pdf", pdfMeta: "PDF · 24 págs",
+  },
+  {
+    key: "biblio", icon: "book", group: "profundizar", type: "Web",
+    meta: ["9 libros"], title: "Bibliografía comentada",
+    text: "Nueve libros sobre constelaciones, transgeneracional, trauma y símbolo, con orientación de lectura.",
+    cta: "Abrir bibliografía", pdf: "assets/AUREA_Bibliografia_Comentada.pdf", pdfMeta: "PDF · 5 págs",
+  },
+  {
+    key: "diario", icon: "pen", group: "imprimir", type: "Web",
+    meta: ["7 días de escritura"], title: "Diario de linaje",
+    text: "Cuaderno imprimible con tres plantillas, siete días de escritura y una revisión semanal.",
+    cta: "Abrir diario", pdf: "assets/AUREA_Diario_de_Linaje.pdf", pdfMeta: "PDF · 11 págs",
+  },
+  {
+    key: "printable", icon: "printer", group: "imprimir", type: "PDF",
+    meta: ["3 pliegos A3"], title: "Kit imprimible",
+    text: "El mazo de 22 arcanos listo para imprimir, con instrucciones de armado y medidas.",
+    cta: "Descargar PDF", download: true,
+  },
 ];
 
 /* ========================= DATOS · 22 ARCANOS ========================= */
@@ -322,6 +358,46 @@ function escapeHtml(value) {
     .replace(/'/g, "&#39;");
 }
 
+/* ========================= ICONOS SVG ========================= */
+const ICON_PATHS = {
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/>',
+  cards: '<rect x="3" y="6" width="11" height="15" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v13"/>',
+  canvas: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/>',
+  printer: '<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 17h10v4H7z"/>',
+  bookmark: '<path d="M6 3h12v18l-6-4-6 4z"/>',
+  infinity: '<path d="M18.18 8c5.1 0 5.1 8 0 8-5.1 0-7.13-8-12.74-8-4.58 0-4.58 8 0 8 5.6 0 7.64-8 12.74-8z"/>',
+  users: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 15c2.5 0 4 1.5 4 4"/>',
+  pen: '<path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M13 6l3 3"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  share: '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.5M8.2 13.2l7.6 4.5"/>',
+  copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+  download: '<path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/>',
+  external: '<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  present: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 8l5 3-5 3z"/><path d="M8 21h8"/>',
+  trash: '<path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/>',
+  orbit: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>',
+  sparkle: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+};
+
+function iconSvg(name) {
+  const body = ICON_PATHS[name] || ICON_PATHS.sparkle;
+  return (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + body + "</svg>"
+  );
+}
+
+function paintIcons(root = document) {
+  $$("[data-icon]", root).forEach((el) => {
+    if (el.dataset.iconPainted === "1") return;
+    el.innerHTML = iconSvg(el.dataset.icon);
+    el.dataset.iconPainted = "1";
+  });
+}
+
 function cardByNumber(n) {
   return CARDS.find((c) => c.n === Number(n));
 }
@@ -347,6 +423,51 @@ function toast(text) {
   el.hidden = false;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { el.hidden = true; }, 4200);
+}
+
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (e) { /* sigue con el fallback */ }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    return ok;
+  } catch (e) {
+    return false;
+  }
+}
+
+async function shareContent(title, text) {
+  const coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  const mobileUA = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+  if (navigator.share && (coarse || mobileUA)) {
+    try {
+      await navigator.share({ title: title, text: text });
+      return "shared";
+    } catch (e) {
+      if (e && e.name === "AbortError") return "cancelled";
+    }
+  }
+  const ok = await copyText(text);
+  if (ok) toast("Texto copiado para compartir.");
+  else toast("No se pudo compartir. Copiá el texto manualmente.");
+  return ok ? "copied" : "error";
+}
+
+function dayKey(date) {
+  const d = date instanceof Date ? date : new Date(date);
+  return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
 }
 
 function formatDate(iso) {
@@ -454,6 +575,9 @@ const state = {
   workSpread: null,
   workSize: 3,
   pendingReset: false,
+  arcanQuery: "",
+  arcanStage: "all",
+  present: null,
 };
 
 let sbClient = null;
@@ -710,13 +834,9 @@ function initSlideDrag() {
 let zoomCardNumber = null;
 let zoomLastFocused = null;
 
-function openCardZoom(n) {
-  const card = cardByNumber(n);
-  const zoom = $("#zoom");
-  if (!card || !zoom) return;
-  zoomCardNumber = card.n;
-  zoomLastFocused = document.activeElement;
-
+function renderZoomCard() {
+  const card = cardByNumber(zoomCardNumber);
+  if (!card) return;
   const img = $("#zoom-img");
   const fallback = $("#zoom-fallback");
   const src = getCardImage(card.n);
@@ -727,6 +847,9 @@ function openCardZoom(n) {
       img.alt = card.name;
       img.hidden = false;
       fallback.hidden = true;
+      img.style.animation = "none";
+      void img.offsetWidth;
+      img.style.animation = "presentIn 0.28s ease both";
     } else {
       img.hidden = true;
       img.removeAttribute("src");
@@ -742,6 +865,17 @@ function openCardZoom(n) {
   set("#zoom-label", "Arcano " + card.roman);
   set("#zoom-name", card.name);
   set("#zoom-keyword", card.keyword);
+  const index = CARDS.findIndex((c) => c.n === card.n);
+  set("#zoom-counter", (index + 1) + " / " + CARDS.length);
+}
+
+function openCardZoom(n) {
+  const card = cardByNumber(n);
+  const zoom = $("#zoom");
+  if (!card || !zoom) return;
+  zoomCardNumber = card.n;
+  zoomLastFocused = document.activeElement;
+  renderZoomCard();
 
   zoom.hidden = false;
   document.body.style.overflow = "hidden";
@@ -750,6 +884,15 @@ function openCardZoom(n) {
     const closeBtn = $(".zoom-close", zoom);
     if (closeBtn) closeBtn.focus({ preventScroll: true });
   });
+}
+
+function zoomStep(delta) {
+  if (zoomCardNumber === null) return;
+  const index = CARDS.findIndex((c) => c.n === Number(zoomCardNumber));
+  if (index < 0) return;
+  const next = (index + delta + CARDS.length) % CARDS.length;
+  zoomCardNumber = CARDS[next].n;
+  renderZoomCard();
 }
 
 function closeCardZoom(restoreFocus = true) {
@@ -806,15 +949,15 @@ function arcanoSlideHTML(card) {
     "</div>" +
     '<div class="slide-deep">' +
       '<div class="slide-deep-block">' +
-        '<p class="slide-deep-label"><span aria-hidden="true">📖</span> Lectura simbólica</p>' +
+        '<p class="slide-deep-label"><span class="chip-icon" aria-hidden="true">' + iconSvg("book") + '</span> Lectura simbólica</p>' +
         "<p>" + escapeHtml(card.theory) + "</p>" +
       "</div>" +
       '<div class="slide-deep-block">' +
-        '<p class="slide-deep-label"><span aria-hidden="true">🃏</span> En el tarot: ' + escapeHtml(card.tarot) + "</p>" +
+        '<p class="slide-deep-label"><span class="chip-icon" aria-hidden="true">' + iconSvg("cards") + '</span> En el tarot: ' + escapeHtml(card.tarot) + "</p>" +
         "<p>" + escapeHtml(card.vsTarot) + "</p>" +
       "</div>" +
       '<div class="slide-deep-block slide-deep-hellinger">' +
-        '<p class="slide-deep-label"><span aria-hidden="true">🌀</span> Mirada sistémica · Bert Hellinger</p>' +
+        '<p class="slide-deep-label"><span class="chip-icon" aria-hidden="true">' + iconSvg("orbit") + '</span> Mirada sistémica · Bert Hellinger</p>' +
         "<p>" + escapeHtml(card.hellinger) + "</p>" +
       "</div>" +
     "</div>" +
@@ -834,7 +977,20 @@ const AUTH_ROUTES = {
   "#/activar": "activar",
 };
 
-const PANELS = ["carta", "tirada", "trabajo", "comunidad", "arcanos", "biblioteca", "kit", "lecturas", "sobre"];
+const PANELS = ["carta", "tirada", "trabajo", "comunidad", "arcanos", "biblioteca", "kit", "lecturas", "diario", "sobre"];
+
+const PANEL_LABELS = {
+  carta: "Carta del día",
+  tirada: "Tirada de 3 cartas",
+  trabajo: "Lienzo Áurea",
+  comunidad: "Comunidad Áurea",
+  arcanos: "Los 22 Arcanos",
+  biblioteca: "Biblioteca Áurea",
+  kit: "Kit imprimible",
+  lecturas: "Mis lecturas",
+  diario: "Mi diario",
+  sobre: "Sobre Áurea",
+};
 
 function showView(name) {
   $$(".view").forEach((v) => { v.hidden = v.dataset.view !== name; });
@@ -845,9 +1001,16 @@ function showView(name) {
   const logoutBtn = $("#btn-logout");
   if (loginBtn) loginBtn.hidden = !!state.user || !isLanding;
   if (logoutBtn) logoutBtn.hidden = !state.user;
+  document.body.classList.toggle("is-app", name === "app");
   if (name === "app") {
     updateGreeting();
     initDailyCard();
+    initOnboarding();
+    renderMoreMenu();
+    paintIcons();
+  } else {
+    closePresentation();
+    closeMoreMenu();
   }
 }
 
@@ -858,15 +1021,48 @@ function showAuthForm(key) {
   initTurnstile();
 }
 
-function showPanel(key) {
+function showPanel(key, opts) {
   const panel = PANELS.includes(key) ? key : "carta";
-  $$(".menu-chip").forEach((c) => c.classList.toggle("is-active", c.dataset.panel === panel));
+  const target = $('[data-panel-view="' + panel + '"]');
+  $$(".menu-chip").forEach((c) => {
+    const active = c.dataset.panel === panel;
+    c.classList.toggle("is-active", active);
+    if (active) c.setAttribute("aria-current", "page");
+    else c.removeAttribute("aria-current");
+  });
+  $$(".tabbar-btn[data-panel]").forEach((b) => {
+    const active = b.dataset.panel === panel;
+    b.classList.toggle("is-active", active);
+    if (active) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
+  });
+  $$(".more-item").forEach((b) => {
+    const active = b.dataset.panel === panel;
+    b.classList.toggle("is-active", active);
+    if (active) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
+  });
   $$("[data-panel-view]").forEach((p) => { p.hidden = p.dataset.panelView !== panel; });
+
+  if (target) {
+    target.classList.remove("is-entering");
+    void target.offsetWidth;
+    target.classList.add("is-entering");
+  }
+
   if (panel === "lecturas") loadReadings();
   if (panel === "biblioteca") renderLibrary();
   if (panel === "arcanos") renderArcans();
+  if (panel === "diario") renderDiary();
   if (panel === "trabajo") initWork();
   if (panel === "comunidad") initComunidad();
+
+  const announcer = $("#panel-announcer");
+  if (announcer) announcer.textContent = PANEL_LABELS[panel] || panel;
+
+  if (opts && opts.scroll && target) {
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 }
 
 function go(hash) {
@@ -1222,7 +1418,7 @@ function cardFaceHTML(card, altPrefix) {
   }
   return (
     '<img class="card-art" data-card="' + card.n + '" src="' + img + '" alt="' +
-    escapeHtml((altPrefix || "") + " " + card.name) + '">'
+    escapeHtml((altPrefix || "") + " " + card.name) + '" width="720" height="1246" loading="lazy" decoding="async">'
   );
 }
 
@@ -1260,14 +1456,18 @@ function initDailyCard() {
   const inner = $("#daily-inner");
   if (inner && !inner.dataset.bound) {
     inner.dataset.bound = "1";
+    inner.setAttribute("aria-expanded", "false");
     inner.addEventListener("click", () => {
       if (!state.daily) return;
       const revealed = flip.classList.toggle("is-flipped");
+      inner.setAttribute("aria-expanded", String(revealed));
       const infoEl = $("#daily-info");
       if (revealed) {
         fillDailyInfo(state.daily);
         if (infoEl) infoEl.hidden = false;
         bindCardImages($("#daily-front"));
+      } else if (infoEl) {
+        infoEl.hidden = true;
       }
     });
   }
@@ -1287,6 +1487,49 @@ function initDailyCard() {
       if (state.daily) openCardZoom(state.daily.n);
     });
   }
+
+  const saveBtn = $("#btn-daily-save");
+  if (saveBtn && !saveBtn.dataset.bound) {
+    saveBtn.dataset.bound = "1";
+    saveBtn.addEventListener("click", saveDailyToDiary);
+  }
+
+  const shareBtn = $("#btn-daily-share");
+  if (shareBtn && !shareBtn.dataset.bound) {
+    shareBtn.dataset.bound = "1";
+    shareBtn.addEventListener("click", shareDailyCard);
+  }
+}
+
+function saveDailyToDiary() {
+  const card = state.daily || (state.user ? CARDS[dailyIndexFor(new Date(), dailySeed())] : null);
+  if (!card) return;
+  const today = dayKey(new Date());
+  const existing = readDiary().find((e) => e.dayKey === today && e.type === "Carta del día" && e.cardN === card.n);
+  if (existing) {
+    toast("Ya guardaste la carta de hoy en tu diario.");
+    return;
+  }
+  saveDiaryEntry({
+    type: "Carta del día",
+    title: card.name + " · " + card.keyword,
+    question: card.question,
+    cardN: card.n,
+    cards: [{ n: card.n, name: card.name, keyword: card.keyword }],
+  });
+}
+
+function shareDailyCard() {
+  const card = state.daily;
+  if (!card) return;
+  const url = location.href.split("#")[0];
+  const text =
+    "ÁUREA · Carta del día\n" +
+    card.name + " — " + card.keyword + "\n\n" +
+    card.systemic + "\n\n" +
+    "Pregunta de integración: " + card.question + "\n\n" +
+    card.healing + "\n\n" + url;
+  shareContent("ÁUREA · " + card.name, text);
 }
 
 function fillDailyInfo(card) {
@@ -1357,7 +1600,8 @@ function renderSpread(picked) {
         "<div><dt>Correspondencia al tarot: " + escapeHtml(card.tarot) + "</dt><dd>" + escapeHtml(card.vsTarot) + "</dd></div>" +
         "<div><dt>Mirada de Hellinger</dt><dd>" + escapeHtml(card.hellinger) + "</dd></div>" +
         "<div><dt>Pregunta de integración</dt><dd>" + escapeHtml(card.question) + "</dd></div>" +
-      "</dl>";
+      "</dl>" +
+      '<div class="slot-actions"><button class="btn btn-ghost btn-sm" type="button" data-open-card="' + card.n + '">Ver arcano completo</button></div>';
 
     setTimeout(() => {
       flip.classList.add("is-flipped");
@@ -1444,6 +1688,40 @@ const stageHTML = `
     <div class="slot-info" data-slot-info hidden></div>
   </article>`;
 
+function buildSpreadSummaryText() {
+  const sp = state.spread;
+  if (!sp) return "";
+  const lines = ["ÁUREA · Tirada de 3 cartas"];
+  if (sp.question) lines.push("Pregunta: " + sp.question);
+  sp.cards.forEach((c, i) => {
+    lines.push((i + 1) + ". " + POSITIONS[i].label + ": " + c.name + " (" + c.keyword + ")");
+  });
+  lines.push("", "Síntesis sistémica:", buildSynthesis(sp.question, sp.cards));
+  return lines.join("\n");
+}
+
+async function copySpreadSynthesis() {
+  const text = buildSpreadSummaryText();
+  if (!text) return;
+  const status = $("#spread-status");
+  const ok = await copyText(text);
+  if (status) setMsg(status, ok ? "Síntesis copiada al portapapeles." : "No se pudo copiar.", ok ? "ok" : "error");
+  if (status) setTimeout(() => setMsg(status, "", null), 3500);
+}
+
+function saveSpreadToDiary() {
+  const sp = state.spread;
+  if (!sp) return;
+  saveDiaryEntry({
+    type: "Tirada de 3",
+    title: sp.cards.map((c) => c.name).join(" · "),
+    question: sp.question || "Sin pregunta",
+    synthesis: buildSynthesis(sp.question, sp.cards),
+    cardN: sp.cards[0].n,
+    cards: sp.cards.map((c) => ({ n: c.n, name: c.name, keyword: c.keyword })),
+  });
+}
+
 /* ========================= LIENZO ÁUREA ========================= */
 const WORK_LABELS = {
   1: ["La carta"],
@@ -1505,7 +1783,8 @@ function renderWorkSpread(picked, count) {
         "<div><dt>Correspondencia al tarot: " + escapeHtml(card.tarot) + "</dt><dd>" + escapeHtml(card.vsTarot) + "</dd></div>" +
         "<div><dt>Mirada de Hellinger</dt><dd>" + escapeHtml(card.hellinger) + "</dd></div>" +
         "<div><dt>Pregunta de integración</dt><dd>" + escapeHtml(card.question) + "</dd></div>" +
-      "</dl>";
+      "</dl>" +
+      '<div class="slot-actions"><button class="btn btn-ghost btn-sm" type="button" data-open-card="' + card.n + '">Ver arcano completo</button></div>';
 
     setTimeout(() => {
       flip.classList.add("is-flipped");
@@ -1533,7 +1812,7 @@ function buildWorkSynthesis(question, picked) {
     ? "Sobre «" + question + "», Áurea no predice: ordena la mirada. Llevate la pregunta y observá qué se mueve en los próximos días."
     : "Áurea no predice: ordena la mirada. Llevate la pregunta y observá qué se mueve en los próximos días.";
   lines.push(close);
-  return lines.join("\\n\\n");
+  return lines.join("\n\n");
 }
 
 function shuffleWorkDeck() {
@@ -1595,7 +1874,7 @@ async function copyWorkSummary() {
   });
   lines.push("");
   lines.push(buildWorkSynthesis(spread.question, spread.cards));
-  const text = lines.join("\\n");
+  const text = lines.join("\n");
   const msg = $("#work-status");
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(text);
@@ -1641,6 +1920,183 @@ function initWork() {
     copy.dataset.bound = "1";
     copy.addEventListener("click", copyWorkSummary);
   }
+  const present = $("#btn-work-present");
+  if (present && !present.dataset.bound) {
+    present.dataset.bound = "1";
+    present.addEventListener("click", presentFromWork);
+  }
+  const save = $("#btn-work-save");
+  if (save && !save.dataset.bound) {
+    save.dataset.bound = "1";
+    save.addEventListener("click", saveWorkToDiary);
+  }
+}
+
+function saveWorkToDiary() {
+  const sp = state.workSpread;
+  if (!sp) return;
+  const labels = WORK_LABELS[sp.count] || WORK_LABELS[3];
+  saveDiaryEntry({
+    type: sp.count === 1 ? "Lienzo · 1 carta" : "Lienzo · " + sp.count + " cartas",
+    title: (sp.client ? sp.client + " · " : "") + sp.cards.map((c) => c.name).join(" · "),
+    question: sp.question || "Sin pregunta",
+    synthesis: buildWorkSynthesis(sp.question, sp.cards),
+    cardN: sp.cards[0].n,
+    cards: sp.cards.map((c, i) => ({ n: c.n, name: c.name, keyword: c.keyword, label: labels[i] })),
+  });
+}
+
+/* ========================= MODO PRESENTACIÓN ========================= */
+function openPresentation(source) {
+  if (!source || !Array.isArray(source.cards) || !source.cards.length) return;
+  const cards = source.cards.map((c) => cardByNumber(c.n)).filter(Boolean);
+  if (!cards.length) return;
+  state.present = {
+    kind: source.kind || "Lienzo Áurea",
+    title: source.title || "",
+    cards: cards,
+    labels: source.labels || [],
+    index: 0,
+  };
+  const present = $("#present");
+  if (!present) return;
+  present.hidden = false;
+  document.body.style.overflow = "hidden";
+  renderPresentation();
+  requestAnimationFrame(() => {
+    const btn = $(".present-bar [data-present-close]", present);
+    if (btn) btn.focus({ preventScroll: true });
+  });
+}
+
+function closePresentation() {
+  const present = $("#present");
+  if (!present || present.hidden) return;
+  present.hidden = true;
+  state.present = null;
+  const slideOpen = $("#slide") && !$("#slide").hidden;
+  const zoomOpen = $("#zoom") && !$("#zoom").hidden;
+  const modalOpen = $("#modal") && !$("#modal").hidden;
+  if (!slideOpen && !zoomOpen && !modalOpen) document.body.style.overflow = "";
+}
+
+function renderPresentation() {
+  const p = state.present;
+  if (!p) return;
+  const card = p.cards[p.index];
+  if (!card) return;
+  const set = (sel, text) => { const el = $(sel); if (el) el.textContent = text; };
+  set("#present-eyebrow", p.kind);
+  set("#present-title", p.title || "Recorrido de cartas");
+  set("#present-label", p.labels[p.index] || ("Carta " + (p.index + 1)));
+  set("#present-name", card.name);
+  set("#present-keyword", card.keyword);
+  set("#present-question", card.question);
+  set("#present-counter", (p.index + 1) + " / " + p.cards.length);
+
+  const img = $("#present-img");
+  const fallback = $("#present-fallback");
+  const src = getCardImage(card.n);
+  if (img && fallback) {
+    if (src) {
+      img.src = src;
+      img.alt = card.name;
+      img.hidden = false;
+      fallback.hidden = true;
+      img.style.animation = "none";
+      void img.offsetWidth;
+      img.style.animation = "";
+    } else {
+      img.hidden = true;
+      img.removeAttribute("src");
+      fallback.hidden = false;
+      fallback.innerHTML =
+        '<span class="fb-num">' + escapeHtml(card.roman) + "</span>" +
+        '<span class="fb-name">' + escapeHtml(card.name) + "</span>" +
+        '<span class="fb-symbol">' + escapeHtml(card.symbol) + "</span>";
+    }
+  }
+
+  const prev = $("#present-prev");
+  const next = $("#present-next");
+  const single = p.cards.length <= 1;
+  if (prev) { prev.disabled = p.index === 0; prev.hidden = single; }
+  if (next) { next.disabled = p.index === p.cards.length - 1; next.hidden = single; }
+
+  const dots = $("#present-dots");
+  if (dots) {
+    dots.innerHTML = single ? "" : p.cards.map((_, i) =>
+      '<span class="present-dot' + (i === p.index ? " is-active" : "") + '"></span>'
+    ).join("");
+  }
+}
+
+function presentStep(delta) {
+  const p = state.present;
+  if (!p) return;
+  const next = p.index + delta;
+  if (next < 0 || next >= p.cards.length) return;
+  p.index = next;
+  renderPresentation();
+}
+
+function presentFromSpread() {
+  if (!state.spread) return;
+  openPresentation({
+    kind: "Tirada de 3 cartas",
+    title: state.spread.question || "Origen · Presente · Movimiento",
+    cards: state.spread.cards,
+    labels: POSITIONS.map((p) => p.label),
+  });
+}
+
+function presentFromWork() {
+  const sp = state.workSpread;
+  if (!sp) return;
+  const labels = WORK_LABELS[sp.count] || WORK_LABELS[3];
+  openPresentation({
+    kind: "Lienzo Áurea · " + sp.count + (sp.count === 1 ? " carta" : " cartas"),
+    title: [sp.client, sp.question].filter(Boolean).join(" · ") || "Tirada para consultante",
+    cards: sp.cards,
+    labels: labels,
+  });
+}
+
+let presentSwipeX = null;
+function initPresentSwipe() {
+  const fig = $("#present .present-stage");
+  if (!fig || fig.dataset.swipeBound) return;
+  fig.dataset.swipeBound = "1";
+  fig.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (e.target.closest("button")) return;
+    presentSwipeX = e.clientX;
+  });
+  fig.addEventListener("pointerup", (e) => {
+    if (presentSwipeX === null) return;
+    const dx = e.clientX - presentSwipeX;
+    presentSwipeX = null;
+    if (Math.abs(dx) > 45) presentStep(dx < 0 ? 1 : -1);
+  });
+  fig.addEventListener("pointercancel", () => { presentSwipeX = null; });
+}
+
+let zoomSwipeX = null;
+function initZoomSwipe() {
+  const fig = $("#zoom-figure");
+  if (!fig || fig.dataset.swipeBound) return;
+  fig.dataset.swipeBound = "1";
+  fig.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    zoomSwipeX = e.clientX;
+  });
+  fig.addEventListener("pointerup", (e) => {
+    if (zoomSwipeX === null) return;
+    const dx = e.clientX - zoomSwipeX;
+    zoomSwipeX = null;
+    if (Math.abs(dx) > 40) zoomStep(dx < 0 ? 1 : -1);
+  });
+  fig.addEventListener("pointercancel", () => { zoomSwipeX = null; });
 }
 
 const COMUNIDAD_WA_URL = "https://chat.whatsapp.com/ECg4FQINjZr4Z4tNKkcO37";
@@ -1901,17 +2357,162 @@ function initComunidad() {
 }
 
 
+/* ========================= MI DIARIO (LOCAL) ========================= */
+const DIARY_KEY = "aurea:diary";
+const DIARY_MAX = 80;
+
+function readDiary() {
+  try {
+    const raw = localStorage.getItem(DIARY_KEY);
+    if (!raw) return [];
+    const data = JSON.parse(raw);
+    return Array.isArray(data) ? data.filter((e) => e && typeof e === "object" && e.id) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function writeDiary(list) {
+  try {
+    localStorage.setItem(DIARY_KEY, JSON.stringify(list.slice(0, DIARY_MAX)));
+  } catch (e) { /* modo privado o cuota llena */ }
+}
+
+function saveDiaryEntry(entry) {
+  const list = readDiary();
+  const item = Object.assign({
+    id: "d" + Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+    created_at: new Date().toISOString(),
+    dayKey: dayKey(new Date()),
+    note: "",
+  }, entry);
+  list.unshift(item);
+  writeDiary(list);
+  toast("Guardado en tu diario.");
+  renderDiary();
+  return item;
+}
+
+function diaryDateLabel(iso) {
+  try {
+    return new Intl.DateTimeFormat("es-AR", {
+      day: "2-digit", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit",
+    }).format(new Date(iso));
+  } catch (e) {
+    return String(iso || "");
+  }
+}
+
+function renderDiary() {
+  const listEl = $("#diary-list");
+  const empty = $("#diary-empty");
+  const count = $("#diary-count");
+  if (!listEl) return;
+  const entries = readDiary();
+
+  if (count) {
+    count.textContent = entries.length
+      ? entries.length + (entries.length === 1 ? " entrada guardada" : " entradas guardadas")
+      : "";
+  }
+  if (!entries.length) {
+    listEl.innerHTML = "";
+    if (empty) empty.hidden = false;
+    return;
+  }
+  if (empty) empty.hidden = true;
+
+  listEl.innerHTML = entries.map((e, idx) => {
+    let cards = Array.isArray(e.cards) ? e.cards.slice() : [];
+    if (!cards.length && e.cardN != null) {
+      const c = cardByNumber(e.cardN);
+      if (c) cards = [{ n: c.n, name: c.name, keyword: c.keyword }];
+    }
+    const cardButtons = cards.map((c) =>
+      '<button class="btn btn-ghost btn-sm" type="button" data-open-card="' + escapeHtml(c.n) + '">' +
+      escapeHtml(c.name || "Ver arcano") + "</button>"
+    ).join("");
+    return (
+      '<article class="diary-entry" data-diary-id="' + escapeHtml(e.id) + '">' +
+        '<div class="diary-entry-head">' +
+          '<p class="diary-date">' + escapeHtml(diaryDateLabel(e.created_at)) + "</p>" +
+          '<span class="diary-type">' + escapeHtml(e.type || "Entrada") + "</span>" +
+        "</div>" +
+        "<h3>" + escapeHtml(e.title || "Sin título") + "</h3>" +
+        (e.question ? '<p class="diary-entry-q">' + escapeHtml(e.question) + "</p>" : "") +
+        (e.synthesis ? '<p class="diary-synthesis">' + escapeHtml(e.synthesis) + "</p>" : "") +
+        (cardButtons ? '<div class="diary-entry-actions">' + cardButtons + "</div>" : "") +
+        '<label class="sr-only" for="diary-note-' + idx + '">Tu nota</label>' +
+        '<textarea class="diary-note" id="diary-note-' + idx + '" data-note-id="' + escapeHtml(e.id) + '" placeholder="Escribí lo que resuena en vos…">' +
+          escapeHtml(e.note || "") +
+        "</textarea>" +
+        '<div class="diary-entry-actions">' +
+          '<button class="btn btn-ghost btn-sm btn-danger" type="button" data-diary-delete="' + escapeHtml(e.id) + '">Borrar</button>' +
+        "</div>" +
+      "</article>"
+    );
+  }).join("");
+
+  $$(".diary-note", listEl).forEach((ta) => {
+    ta.addEventListener("input", () => {
+      const arr = readDiary();
+      const item = arr.find((x) => x.id === ta.dataset.noteId);
+      if (item) { item.note = ta.value; writeDiary(arr); }
+    });
+  });
+
+  $$("[data-diary-delete]", listEl).forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!window.confirm("¿Borrar esta entrada del diario?")) return;
+      writeDiary(readDiary().filter((x) => x.id !== btn.dataset.diaryDelete));
+      renderDiary();
+      toast("Entrada eliminada.");
+    });
+  });
+}
+
+function buildDiaryText() {
+  const entries = readDiary();
+  return entries.map((e) => {
+    const lines = [
+      "[" + diaryDateLabel(e.created_at) + "] " + (e.type || "Entrada"),
+      e.title || "",
+    ];
+    if (e.question) lines.push("Pregunta: " + e.question);
+    if (e.synthesis) lines.push("", e.synthesis);
+    if (e.note) lines.push("", "Nota: " + e.note);
+    return lines.join("\n");
+  }).join("\n\n---\n\n");
+}
+
+async function exportDiary() {
+  const entries = readDiary();
+  if (!entries.length) { toast("Tu diario todavía está vacío."); return; }
+  const ok = await copyText(buildDiaryText());
+  toast(ok ? "Diario copiado al portapapeles." : "No se pudo copiar. Probá desde otro navegador.");
+}
+
+function clearDiary() {
+  const entries = readDiary();
+  if (!entries.length) { toast("Tu diario ya está vacío."); return; }
+  if (!window.confirm("¿Vaciar todo tu diario? Esta acción no se puede deshacer.")) return;
+  writeDiary([]);
+  renderDiary();
+  toast("Diario vaciado.");
+}
+
 /* ========================= MIS LECTURAS ========================= */
 async function loadReadings() {
   const list = $("#readings-list");
   const empty = $("#readings-empty");
   if (!list) return;
 
+  const emptyText = $("#readings-empty-text");
   if (!SUPABASE_READY || !sbClient || !state.user) {
     list.innerHTML = "";
     if (empty) {
       empty.hidden = false;
-      empty.textContent = "Supabase todavía no está configurado: tu historial no está disponible.";
+      if (emptyText) emptyText.textContent = "Supabase todavía no está configurado: tu historial no está disponible.";
     }
     return;
   }
@@ -1923,7 +2524,7 @@ async function loadReadings() {
 
   if (error) {
     list.innerHTML = "";
-    if (empty) { empty.hidden = false; empty.textContent = "No se pudo cargar tu historial."; }
+    if (empty) { empty.hidden = false; if (emptyText) emptyText.textContent = "No se pudo cargar tu historial."; }
     return;
   }
 
@@ -1932,7 +2533,7 @@ async function loadReadings() {
     list.innerHTML = "";
     if (empty) {
       empty.hidden = false;
-      empty.textContent = "Todavía no guardaste ninguna lectura. Hacé una tirada de tres cartas y va a aparecer acá.";
+      if (emptyText) emptyText.textContent = "Todavía no guardaste ninguna lectura. Hacé una tirada de tres cartas y va a aparecer acá.";
     }
     return;
   }
@@ -2003,15 +2604,69 @@ function openReadingModal(row) {
 }
 
 /* ========================= ARCANOS Y BIBLIOTECA ========================= */
-function renderArcans() {
-  const grid = $("#arcans-grid");
-  if (!grid || grid.dataset.bound === "1") return;
-  grid.dataset.bound = "1";
+function arcanStages() {
+  const seen = [];
+  CARDS.forEach((c) => { if (!seen.includes(c.stage)) seen.push(c.stage); });
+  return seen;
+}
 
-  grid.innerHTML = CARDS.map((card) => {
+function shortStage(stage) {
+  return String(stage || "").replace(/^[IVX]+\.\s*/, "");
+}
+
+function initArcansToolbar() {
+  const filters = $("#arcans-filters");
+  if (filters && !filters.dataset.bound) {
+    filters.dataset.bound = "1";
+    filters.innerHTML =
+      '<button class="filter-chip is-active" type="button" data-stage="all" aria-pressed="true">Todos</button>' +
+      arcanStages().map((s) =>
+        '<button class="filter-chip" type="button" data-stage="' + escapeHtml(s) + '" aria-pressed="false">' +
+        escapeHtml(shortStage(s)) + "</button>"
+      ).join("");
+    filters.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-stage]");
+      if (!btn) return;
+      state.arcanStage = btn.dataset.stage;
+      $$(".filter-chip", filters).forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      applyArcanFilter();
+    });
+  }
+
+  const search = $("#arcans-search");
+  if (search && !search.dataset.bound) {
+    search.dataset.bound = "1";
+    search.addEventListener("input", () => {
+      state.arcanQuery = search.value.trim().toLowerCase();
+      applyArcanFilter();
+    });
+  }
+}
+
+function cardMatchesArcan(card, query) {
+  if (!query) return true;
+  const hay = [card.name, card.keyword, card.symbol, card.tarot, card.stage, card.roman]
+    .join(" ").toLowerCase();
+  return query.split(/\s+/).every((token) => hay.includes(token));
+}
+
+function applyArcanFilter() {
+  const grid = $("#arcans-grid");
+  if (!grid) return;
+  const q = state.arcanQuery || "";
+  const stage = state.arcanStage || "all";
+  const list = CARDS.filter((card) =>
+    (stage === "all" || card.stage === stage) && cardMatchesArcan(card, q)
+  );
+
+  grid.innerHTML = list.map((card) => {
     const img = getCardImage(card.n);
     const media = img
-      ? '<img class="card-art" data-card="' + card.n + '" src="' + img + '" alt="' + escapeHtml(card.name) + '" loading="lazy">'
+      ? '<img class="card-art" data-card="' + card.n + '" src="' + img + '" alt="' + escapeHtml(card.name) + '" loading="lazy" decoding="async" width="720" height="1246">'
       : '<div class="card-fallback"><span class="fb-num">' + escapeHtml(card.roman) + '</span><span class="fb-name">' + escapeHtml(card.name) + "</span></div>";
     return (
       '<button class="arcano-card" type="button" data-arcano="' + card.n + '">' +
@@ -2029,6 +2684,16 @@ function renderArcans() {
     btn.addEventListener("click", () => openCardZoom(btn.dataset.arcano));
   });
   bindCardImages(grid);
+
+  const empty = $("#arcans-empty");
+  if (empty) empty.hidden = list.length > 0;
+  const count = $("#arcans-count");
+  if (count) count.textContent = list.length === CARDS.length ? "22 arcanos" : list.length + " de 22 arcanos";
+}
+
+function renderArcans() {
+  initArcansToolbar();
+  applyArcanFilter();
 }
 
 async function copySpecsText() {
@@ -2057,22 +2722,75 @@ async function copySpecsText() {
   if (msg) setTimeout(() => { msg.textContent = ""; }, 3500);
 }
 
+function resourceActionsHTML(r, url) {
+  const ready = isConfiguredUrl(url);
+  if (!ready) {
+    return '<button class="btn btn-ghost btn-sm" type="button" data-unconfigured="' + r.key + '">' + escapeHtml(r.cta) + "</button>";
+  }
+  const parts = [];
+  if (r.download) {
+    parts.push(
+      '<a class="btn btn-gold btn-sm" href="' + escapeHtml(url) + '" download>' +
+      '<span class="chip-icon" aria-hidden="true">' + iconSvg("download") + "</span> " + escapeHtml(r.cta) + "</a>"
+    );
+  } else {
+    parts.push(
+      '<a class="btn btn-gold btn-sm" href="' + escapeHtml(url) + '" target="_blank" rel="noopener">' +
+      '<span class="chip-icon" aria-hidden="true">' + iconSvg("external") + "</span> " + escapeHtml(r.cta) + "</a>"
+    );
+  }
+  if (r.alt) {
+    parts.push(
+      '<a class="btn btn-ghost btn-sm" href="' + escapeHtml(url) + '" target="_blank" rel="noopener">' +
+      "Abrir en el navegador</a>"
+    );
+  }
+  if (r.pdf && isConfiguredUrl(r.pdf)) {
+    parts.push(
+      '<a class="btn btn-ghost btn-sm" href="' + escapeHtml(r.pdf) + '" download>' +
+      '<span class="chip-icon" aria-hidden="true">' + iconSvg("download") + "</span> " +
+      escapeHtml(r.pdfMeta || "Descargar PDF") + "</a>"
+    );
+  }
+  return parts.join("");
+}
+
 function renderLibrary() {
   const grid = $("#library-grid");
   if (!grid) return;
 
-  grid.innerHTML = RESOURCE_META.map((r) => {
-    const url = AUREA_RESOURCES[r.key];
-    const ready = isConfiguredUrl(url);
+  grid.className = "library-groups";
+  grid.innerHTML = RESOURCE_GROUPS.map((group) => {
+    const items = RESOURCE_META.filter((r) => r.group === group.id);
+    if (!items.length) return "";
+    const cards = items.map((r) => {
+      const url = AUREA_RESOURCES[r.key];
+      const badges =
+        '<span class="resource-badge' + (r.type === "Web" ? " resource-badge--web" : "") + '">' + escapeHtml(r.type) + "</span>" +
+        (r.meta || []).map((m) => '<span class="resource-badge">' + escapeHtml(m) + "</span>").join("");
+      return (
+        '<article class="resource-card">' +
+          '<div class="resource-cover" aria-hidden="true">' +
+            '<span class="chip-icon">' + iconSvg(r.icon) + "</span>" +
+            '<span class="resource-cover-type">' + escapeHtml(r.type) + "</span>" +
+          "</div>" +
+          '<div class="resource-main">' +
+            '<div class="resource-meta">' + badges + "</div>" +
+            "<h3>" + escapeHtml(r.title) + "</h3>" +
+            "<p>" + escapeHtml(r.text) + "</p>" +
+            '<div class="resource-actions">' + resourceActionsHTML(r, url) + "</div>" +
+          "</div>" +
+        "</article>"
+      );
+    }).join("");
     return (
-      '<article class="resource-card">' +
-        '<span class="resource-icon" aria-hidden="true">' + r.icon + "</span>" +
-        "<h3>" + escapeHtml(r.title) + "</h3>" +
-        "<p>" + escapeHtml(r.text) + "</p>" +
-        (ready
-          ? '<a class="btn btn-ghost btn-sm" href="' + escapeHtml(url) + '" target="_blank" rel="noopener">' + escapeHtml(r.cta) + "</a>"
-          : '<button class="btn btn-ghost btn-sm" type="button" data-unconfigured="' + r.key + '">' + escapeHtml(r.cta) + "</button>") +
-      "</article>"
+      '<section class="library-group" aria-labelledby="lib-group-' + group.id + '">' +
+        '<header class="library-group-head">' +
+          '<h3 class="library-group-title" id="lib-group-' + group.id + '">' + escapeHtml(group.title) + "</h3>" +
+          '<p class="library-group-sub">' + escapeHtml(group.sub) + "</p>" +
+        "</header>" +
+        '<div class="library-grid">' + cards + "</div>" +
+      "</section>"
     );
   }).join("");
 
@@ -2144,8 +2862,10 @@ function renderFreeResult(data, opts) {
 
   if (inner && flip && !inner.dataset.bound) {
     inner.dataset.bound = "1";
+    inner.setAttribute("aria-expanded", "false");
     inner.addEventListener("click", () => {
       const revealed = flip.classList.toggle("is-flipped");
+      inner.setAttribute("aria-expanded", String(revealed));
       if (info) info.hidden = !revealed;
       if (revealed) {
         bindCardImages($("#free-front"));
@@ -2156,14 +2876,17 @@ function renderFreeResult(data, opts) {
   if (options.autoFlip) {
     if (flip) flip.classList.add("is-flipped");
     if (info) info.hidden = false;
+    if (inner) inner.setAttribute("aria-expanded", "true");
     bindCardImages($("#free-front"));
   } else {
     if (flip) flip.classList.remove("is-flipped");
     if (info) info.hidden = true;
+    if (inner) inner.setAttribute("aria-expanded", "false");
     if (options.animate) {
       setTimeout(() => {
         if (flip) flip.classList.add("is-flipped");
         if (info) info.hidden = false;
+        if (inner) inner.setAttribute("aria-expanded", "true");
         bindCardImages($("#free-front"));
       }, 700);
     }
@@ -2206,6 +2929,196 @@ function initFreeDraw() {
   if (existing) renderFreeResult(existing, { autoFlip: true });
 }
 
+/* ========================= ONBOARDING ========================= */
+const ONBOARDING_KEY = "aurea:onboarding_done";
+
+function onboardingDone() {
+  try { return localStorage.getItem(ONBOARDING_KEY) === "1"; } catch (e) { return false; }
+}
+
+function initOnboarding() {
+  const el = $("#app-onboarding");
+  if (!el) return;
+  el.hidden = onboardingDone();
+}
+
+function dismissOnboarding() {
+  try { localStorage.setItem(ONBOARDING_KEY, "1"); } catch (e) { /* modo privado */ }
+  const el = $("#app-onboarding");
+  if (el) el.hidden = true;
+}
+
+function showOnboardingAgain() {
+  try { localStorage.removeItem(ONBOARDING_KEY); } catch (e) { /* modo privado */ }
+  const el = $("#app-onboarding");
+  if (!el) return;
+  el.hidden = false;
+  el.scrollIntoView({ behavior: "smooth", block: "start" });
+  const first = $(".onboarding-step", el);
+  if (first) first.focus({ preventScroll: true });
+}
+
+/* ========================= MENÚ "MÁS" ========================= */
+const MORE_ITEMS = [
+  ["carta", "sun", "Carta del día"],
+  ["tirada", "cards", "Tirada de 3"],
+  ["trabajo", "canvas", "Lienzo Áurea"],
+  ["arcanos", "compass", "Los 22 Arcanos"],
+  ["biblioteca", "book", "Biblioteca"],
+  ["kit", "printer", "Kit imprimible"],
+  ["lecturas", "bookmark", "Mis lecturas"],
+  ["diario", "pen", "Mi diario"],
+  ["sobre", "infinity", "Sobre Áurea"],
+  ["comunidad", "users", "Comunidad"],
+];
+
+function renderMoreMenu() {
+  const list = $("#more-list");
+  if (!list) return;
+  const activeChip = $(".menu-chip.is-active");
+  const active = activeChip ? activeChip.dataset.panel : "carta";
+  list.innerHTML = MORE_ITEMS.map(([panel, icon, label]) =>
+    '<button class="more-item' + (panel === active ? " is-active" : "") + '" type="button" data-panel="' + panel + '">' +
+      '<span class="chip-icon" aria-hidden="true">' + iconSvg(icon) + "</span>" +
+      "<span>" + escapeHtml(label) + "</span>" +
+    "</button>"
+  ).join("");
+}
+
+function openMoreMenu() {
+  const menu = $("#more-menu");
+  const btn = $("#btn-more-menu");
+  if (!menu) return;
+  renderMoreMenu();
+  menu.hidden = false;
+  if (btn) btn.setAttribute("aria-expanded", "true");
+  requestAnimationFrame(() => {
+    const first = $(".more-item", menu);
+    if (first) first.focus({ preventScroll: true });
+  });
+}
+
+function closeMoreMenu() {
+  const menu = $("#more-menu");
+  const btn = $("#btn-more-menu");
+  if (!menu || menu.hidden) return;
+  menu.hidden = true;
+  if (btn) {
+    btn.setAttribute("aria-expanded", "false");
+    if (document.body.classList.contains("is-app")) btn.focus({ preventScroll: true });
+  }
+}
+
+/* ========================= CARRUSEL DE LA LANDING ========================= */
+function initArteCarousel() {
+  const rail = $("#arte-carousel");
+  if (!rail || rail.dataset.bound) return;
+  rail.dataset.bound = "1";
+
+  rail.innerHTML = CARDS.map((card) => {
+    const img = getCardImage(card.n);
+    const media = img
+      ? '<img class="card-art" data-card="' + card.n + '" src="' + img + '" alt="" loading="lazy" decoding="async" width="720" height="1246">'
+      : '<div class="card-fallback"><span class="fb-num">' + escapeHtml(card.roman) + '</span><span class="fb-name">' + escapeHtml(card.name) + "</span></div>";
+    return (
+      '<button class="rail-card" type="button" data-rail-card="' + card.n + '" aria-label="Arcano ' + escapeHtml(card.roman) + ": " + escapeHtml(card.name) + '">' +
+        '<span class="rail-media">' + media + "</span>" +
+        '<span class="rail-caption"><span>' + escapeHtml(card.name) + "</span><em>" + escapeHtml(card.keyword) + "</em></span>" +
+      "</button>"
+    );
+  }).join("");
+
+  rail.querySelectorAll("[data-rail-card]").forEach((btn) => {
+    btn.addEventListener("click", () => openCardZoom(Number(btn.dataset.railCard)));
+  });
+  bindCardImages(rail);
+
+  const prev = $("#rail-prev");
+  const next = $("#rail-next");
+  function railStep() {
+    const first = $(".rail-card", rail);
+    if (!first) return 220;
+    const styles = window.getComputedStyle(rail);
+    const gap = parseFloat(styles.columnGap || styles.gap || "14") || 14;
+    return first.getBoundingClientRect().width + gap;
+  }
+  function updateRailButtons() {
+    if (!prev || !next) return;
+    const max = rail.scrollWidth - rail.clientWidth - 2;
+    prev.disabled = rail.scrollLeft <= 2;
+    next.disabled = rail.scrollLeft >= max;
+  }
+  if (prev) prev.addEventListener("click", () => rail.scrollBy({ left: -railStep() * 2, behavior: "smooth" }));
+  if (next) next.addEventListener("click", () => rail.scrollBy({ left: railStep() * 2, behavior: "smooth" }));
+  rail.addEventListener("scroll", updateRailButtons, { passive: true });
+  window.addEventListener("resize", updateRailButtons);
+  updateRailButtons();
+}
+
+function initScrollSpy() {
+  const links = $$("#public-nav a").filter((a) => {
+    const href = a.getAttribute("href") || "";
+    return href.startsWith("#") && !href.startsWith("#/");
+  });
+  if (!links.length) return;
+  const map = new Map();
+  links.forEach((a) => {
+    const id = (a.getAttribute("href") || "").slice(1);
+    const sec = id ? document.getElementById(id) : null;
+    if (sec) map.set(sec, a);
+  });
+  if (!map.size) return;
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      links.forEach((l) => { l.classList.remove("is-active"); l.removeAttribute("aria-current"); });
+      const a = map.get(entry.target);
+      if (a) { a.classList.add("is-active"); a.setAttribute("aria-current", "location"); }
+    });
+  }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+  map.forEach((a, sec) => io.observe(sec));
+}
+
+/* ========================= FOCO EN OVERLAYS ========================= */
+function getFocusable(container) {
+  return $$('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])', container)
+    .filter((el) => !el.hidden && el.getAttribute("aria-hidden") !== "true" && (el.offsetWidth > 0 || el.offsetHeight > 0));
+}
+
+function activeOverlay() {
+  const present = $("#present");
+  if (present && !present.hidden) return $(".present-dialog", present);
+  const zoom = $("#zoom");
+  if (zoom && !zoom.hidden) return $(".zoom-dialog", zoom);
+  const slide = $("#slide");
+  if (slide && !slide.hidden) return $(".slide-panel", slide);
+  const modal = $("#modal");
+  if (modal && !modal.hidden) return $(".modal-dialog", modal);
+  const more = $("#more-menu");
+  if (more && !more.hidden) return $(".more-panel", more);
+  return null;
+}
+
+function trapFocus(event) {
+  const overlay = activeOverlay();
+  if (!overlay) return;
+  const items = getFocusable(overlay);
+  if (!items.length) { event.preventDefault(); return; }
+  const first = items[0];
+  const last = items[items.length - 1];
+  const active = document.activeElement;
+  if (event.shiftKey) {
+    if (active === first || !overlay.contains(active)) {
+      event.preventDefault();
+      last.focus();
+    }
+  } else if (active === last || !overlay.contains(active)) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
 /* ========================= EVENTOS GLOBALES ========================= */
 function bindGlobalEvents() {
   window.addEventListener("hashchange", renderRoute);
@@ -2213,6 +3126,12 @@ function bindGlobalEvents() {
   document.addEventListener("click", (event) => {
     const zoomCloser = event.target.closest("[data-zoom-close]");
     if (zoomCloser) { closeCardZoom(); return; }
+
+    const zoomPrev = event.target.closest("#zoom-prev");
+    if (zoomPrev) { zoomStep(-1); return; }
+
+    const zoomNext = event.target.closest("#zoom-next");
+    if (zoomNext) { zoomStep(1); return; }
 
     const zoomTrigger = event.target.closest("[data-zoom-card]");
     if (zoomTrigger) { openCardZoom(zoomTrigger.dataset.zoomCard); return; }
@@ -2226,6 +3145,41 @@ function bindGlobalEvents() {
     const slideCloser = event.target.closest("[data-slide-close]");
     if (slideCloser) { closeSlide(); return; }
 
+    const cardOpener = event.target.closest("[data-open-card]");
+    if (cardOpener) { openArcano(cardOpener.dataset.openCard); return; }
+
+    const presentCloser = event.target.closest("[data-present-close]");
+    if (presentCloser) { closePresentation(); return; }
+
+    const presentPrev = event.target.closest("#present-prev");
+    if (presentPrev) { presentStep(-1); return; }
+
+    const presentNext = event.target.closest("#present-next");
+    if (presentNext) { presentStep(1); return; }
+
+    const moreCloser = event.target.closest("[data-more-close]");
+    if (moreCloser) { closeMoreMenu(); return; }
+
+    const moreBtn = event.target.closest("#btn-more-menu");
+    if (moreBtn) {
+      const menu = $("#more-menu");
+      if (menu && !menu.hidden) closeMoreMenu();
+      else openMoreMenu();
+      return;
+    }
+
+    const onboardingDismiss = event.target.closest("[data-onboarding-dismiss]");
+    if (onboardingDismiss) { dismissOnboarding(); return; }
+
+    const showOnboarding = event.target.closest("#btn-show-onboarding");
+    if (showOnboarding) { showOnboardingAgain(); return; }
+
+    if (event.target.closest("#btn-spread-copy")) { copySpreadSynthesis(); return; }
+    if (event.target.closest("#btn-spread-save")) { saveSpreadToDiary(); return; }
+    if (event.target.closest("#btn-spread-present")) { presentFromSpread(); return; }
+    if (event.target.closest("#btn-diary-export")) { exportDiary(); return; }
+    if (event.target.closest("#btn-diary-clear")) { clearDiary(); return; }
+
     const authTrigger = event.target.closest("[data-auth]");
     if (authTrigger) {
       const key = authTrigger.dataset.auth;
@@ -2234,9 +3188,13 @@ function bindGlobalEvents() {
     }
 
     const panelTrigger = event.target.closest("[data-panel]");
-    if (panelTrigger && panelTrigger.classList.contains("menu-chip")) {
-      showPanel(panelTrigger.dataset.panel);
-      history.replaceState(null, "", "#/app/" + panelTrigger.dataset.panel);
+    if (panelTrigger) {
+      if (panelTrigger.closest("#app-onboarding")) dismissOnboarding();
+      closeMoreMenu();
+      showPanel(panelTrigger.dataset.panel, { scroll: true });
+      if (state.user || document.body.classList.contains("is-app")) {
+        history.replaceState(null, "", "#/app/" + panelTrigger.dataset.panel);
+      }
       return;
     }
 
@@ -2245,7 +3203,33 @@ function bindGlobalEvents() {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") { closeCardZoom(); closeModal(); closeSlide(); }
+    if (event.key === "Tab") { trapFocus(event); return; }
+
+    const present = $("#present");
+    const presentOpen = present && !present.hidden;
+    const zoom = $("#zoom");
+    const zoomOpen = zoom && !zoom.hidden;
+    const more = $("#more-menu");
+    const moreOpen = more && !more.hidden;
+
+    if (event.key === "Escape") {
+      if (presentOpen) { closePresentation(); return; }
+      if (moreOpen) { closeMoreMenu(); return; }
+      if (zoomOpen) { closeCardZoom(); return; }
+      closeModal();
+      closeSlide();
+      return;
+    }
+
+    if (presentOpen && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+      event.preventDefault();
+      presentStep(event.key === "ArrowLeft" ? -1 : 1);
+      return;
+    }
+    if (zoomOpen && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+      event.preventDefault();
+      zoomStep(event.key === "ArrowLeft" ? -1 : 1);
+    }
   });
 
   const menuBtn = $("#btn-menu");
@@ -2321,11 +3305,16 @@ function applyLaunchAvailability() {
 /* ========================= INICIO ========================= */
 document.addEventListener("DOMContentLoaded", () => {
   applyLaunchAvailability();
+  paintIcons();
   initSupabase();
   initStarfield();
   initReveal();
   initDailyCard();
   initSlideDrag();
+  initArteCarousel();
+  initScrollSpy();
+  initZoomSwipe();
+  initPresentSwipe();
   bindGlobalEvents();
   initAuth().then(() => {
     updateGreeting();

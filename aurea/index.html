@@ -166,7 +166,7 @@
               <div class="flip free-flip" id="free-flip">
                 <button class="flip-inner" id="free-inner" type="button" aria-label="Girar la carta">
                   <span class="face face-back">
-                    <img src="assets/cards/dorso.webp" alt="Reverso de la carta de ÁureA" class="card-art">
+                    <img src="assets/cards/dorso.webp" alt="Reverso de la carta de ÁureA" class="card-art" width="720" height="1246">
                     <span class="face-hint">Tocá para revelar</span>
                   </span>
                   <span class="face face-front">
@@ -248,7 +248,7 @@
         </div>
 
         <div class="launch-gift reveal" data-promo-only>
-          <p class="gift-title"><span aria-hidden="true">🎁</span> Un regalo para las primeras 13 personas</p>
+          <p class="gift-title"><span class="chip-icon" data-icon="sparkle" aria-hidden="true"></span> Un regalo para las primeras 13 personas</p>
           <div class="gift-grid">
             <div class="gift-item">
               <p class="gift-icon" aria-hidden="true">❖</p>
@@ -330,12 +330,22 @@
         </div>
       </div>
       <div class="shell">
-        <div class="mini-deck reveal" aria-hidden="true">
-          <img src="assets/cards/00-el-errante.webp" alt="" loading="lazy">
-          <img src="assets/cards/08-el-orden.webp" alt="" loading="lazy">
-          <img src="assets/cards/13-el-cambio.webp" alt="" loading="lazy">
-          <img src="assets/cards/17-la-estrella.webp" alt="" loading="lazy">
-          <img src="assets/cards/21-el-mundo.webp" alt="" loading="lazy">
+        <div class="arte-rail reveal">
+          <div class="arte-rail-head">
+            <div>
+              <p class="arte-rail-eyebrow">Recorrido visual</p>
+              <p class="arte-rail-title">Los 22 arcanos, uno por uno</p>
+            </div>
+            <div class="arte-rail-actions">
+              <a class="btn btn-ghost btn-sm" href="atlas-arcanos.html">Ver el Atlas</a>
+              <div class="rail-nav" aria-hidden="true">
+                <button class="rail-btn" type="button" id="rail-prev" tabindex="-1">‹</button>
+                <button class="rail-btn" type="button" id="rail-next" tabindex="-1">›</button>
+              </div>
+            </div>
+          </div>
+          <div id="arte-carousel" class="card-rail" tabindex="0" role="region" aria-label="Recorrido por los 22 arcanos"></div>
+          <p class="arte-rail-hint">Tocá una carta para ver su significado · deslizá para recorrer</p>
         </div>
       </div>
     </section>
@@ -539,16 +549,72 @@
         <p class="app-sub">Elegí una dimensión de trabajo y permití que el símbolo te devuelva una mirada comprensiva.</p>
       </div>
 
+      <section id="app-onboarding" class="onboarding" hidden aria-labelledby="onboarding-title">
+        <button class="onboarding-close" type="button" data-onboarding-dismiss aria-label="Cerrar la guía">✕</button>
+        <p class="onboarding-eyebrow">Empezá acá</p>
+        <h2 class="onboarding-title" id="onboarding-title">Tres puertas para entrar en ÁUREA</h2>
+        <div class="onboarding-steps">
+          <button class="onboarding-step" type="button" data-panel="carta">
+            <span class="onboarding-num">1</span>
+            <strong>Carta del día</strong>
+            <span>Una imagen para mirar tu jornada y llevarte una pregunta.</span>
+          </button>
+          <button class="onboarding-step" type="button" data-panel="tirada">
+            <span class="onboarding-num">2</span>
+            <strong>Tirada de 3</strong>
+            <span>Origen, presente y movimiento para mirar un nudo.</span>
+          </button>
+          <button class="onboarding-step" type="button" data-panel="arcanos">
+            <span class="onboarding-num">3</span>
+            <strong>Los 22 arcanos</strong>
+            <span>Buscá, filtrá y profundizá en cada símbolo.</span>
+          </button>
+        </div>
+        <p class="onboarding-foot">Podés volver a ver esta guía desde <strong>Sobre Áurea</strong>.</p>
+      </section>
+
       <nav class="app-menu" aria-label="Menú del área privada">
-        <button class="menu-chip is-active" type="button" data-panel="carta"><span aria-hidden="true">✦</span> Carta del día</button>
-        <button class="menu-chip" type="button" data-panel="tirada"><span aria-hidden="true">◇</span> Tirada de 3 cartas</button>
-        <button class="menu-chip" type="button" data-panel="trabajo"><span aria-hidden="true">🃏</span> Lienzo Áurea</button>
-        <button class="menu-chip" type="button" data-panel="arcanos"><span aria-hidden="true">❖</span> Los 22 Arcanos</button>
-        <button class="menu-chip" type="button" data-panel="biblioteca"><span aria-hidden="true">📖</span> Biblioteca Áurea</button>
-        <button class="menu-chip" type="button" data-panel="kit"><span aria-hidden="true">🖨</span> Kit imprimible</button>
-        <button class="menu-chip" type="button" data-panel="lecturas"><span aria-hidden="true">✧</span> Mis lecturas</button>
-        <button class="menu-chip" type="button" data-panel="sobre"><span aria-hidden="true">∞</span> Sobre Áurea</button>
-        <button class="menu-chip" type="button" data-panel="comunidad"><span aria-hidden="true">✦</span> Comunidad Áurea</button>
+        <div class="menu-group" role="group" aria-label="Oráculo">
+          <button class="menu-chip is-active" type="button" data-panel="carta"><span class="chip-icon" data-icon="sun" aria-hidden="true"></span> Carta del día</button>
+          <button class="menu-chip" type="button" data-panel="tirada"><span class="chip-icon" data-icon="cards" aria-hidden="true"></span> Tirada de 3</button>
+          <button class="menu-chip" type="button" data-panel="trabajo"><span class="chip-icon" data-icon="canvas" aria-hidden="true"></span> Lienzo Áurea</button>
+        </div>
+        <div class="menu-group" role="group" aria-label="Biblioteca">
+          <button class="menu-chip" type="button" data-panel="arcanos"><span class="chip-icon" data-icon="compass" aria-hidden="true"></span> Los 22 Arcanos</button>
+          <button class="menu-chip" type="button" data-panel="biblioteca"><span class="chip-icon" data-icon="book" aria-hidden="true"></span> Biblioteca</button>
+          <button class="menu-chip" type="button" data-panel="kit"><span class="chip-icon" data-icon="printer" aria-hidden="true"></span> Kit imprimible</button>
+        </div>
+        <div class="menu-group" role="group" aria-label="Mi espacio">
+          <button class="menu-chip" type="button" data-panel="lecturas"><span class="chip-icon" data-icon="bookmark" aria-hidden="true"></span> Mis lecturas</button>
+          <button class="menu-chip" type="button" data-panel="diario"><span class="chip-icon" data-icon="pen" aria-hidden="true"></span> Mi diario</button>
+          <button class="menu-chip" type="button" data-panel="sobre"><span class="chip-icon" data-icon="infinity" aria-hidden="true"></span> Sobre Áurea</button>
+          <button class="menu-chip" type="button" data-panel="comunidad"><span class="chip-icon" data-icon="users" aria-hidden="true"></span> Comunidad</button>
+        </div>
+      </nav>
+
+      <p id="panel-announcer" class="sr-only" aria-live="polite"></p>
+
+      <nav id="app-tabbar" class="app-tabbar" aria-label="Acceso rápido">
+        <button class="tabbar-btn is-active" type="button" data-panel="carta">
+          <span class="chip-icon" data-icon="sun" aria-hidden="true"></span>
+          <span>Carta</span>
+        </button>
+        <button class="tabbar-btn" type="button" data-panel="tirada">
+          <span class="chip-icon" data-icon="cards" aria-hidden="true"></span>
+          <span>Tirada</span>
+        </button>
+        <button class="tabbar-btn" type="button" data-panel="arcanos">
+          <span class="chip-icon" data-icon="compass" aria-hidden="true"></span>
+          <span>Arcanos</span>
+        </button>
+        <button class="tabbar-btn" type="button" data-panel="biblioteca">
+          <span class="chip-icon" data-icon="book" aria-hidden="true"></span>
+          <span>Biblioteca</span>
+        </button>
+        <button class="tabbar-btn" type="button" id="btn-more-menu" aria-expanded="false" aria-controls="more-menu">
+          <span class="chip-icon" data-icon="menu" aria-hidden="true"></span>
+          <span>Más</span>
+        </button>
       </nav>
 
       <!-- Carta del día -->
@@ -562,7 +628,7 @@
           <div class="flip daily-flip" id="daily-flip">
             <button class="flip-inner" id="daily-inner" type="button" aria-label="Girar la carta">
               <span class="face face-back">
-                <img src="assets/cards/dorso.webp" alt="Reverso de la carta de Áurea" class="card-art">
+                <img src="assets/cards/dorso.webp" alt="Reverso de la carta de Áurea" class="card-art" width="720" height="1246">
                 <span class="face-hint">Tocá para revelar</span>
               </span>
               <span class="face face-front">
@@ -583,6 +649,8 @@
             </dl>
             <div class="daily-actions">
               <button class="btn btn-gold" type="button" id="btn-daily-deep">Profundizar en este arcano</button>
+              <button class="btn btn-ghost" type="button" id="btn-daily-save">Guardar en mi diario</button>
+              <button class="btn btn-ghost" type="button" id="btn-daily-share">Compartir</button>
               <button class="btn btn-ghost" type="button" id="btn-daily-zoom">Ver la carta en grande</button>
             </div>
           </div>
@@ -627,6 +695,9 @@
           <p id="synthesis-text"></p>
           <div class="synthesis-actions">
             <button class="btn btn-ghost" type="button" id="btn-new-spread">Nueva tirada</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="btn-spread-copy">Copiar síntesis</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="btn-spread-save">Guardar en mi diario</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="btn-spread-present">Presentar</button>
             <span id="spread-status" class="form-msg" role="status" aria-live="polite"></span>
           </div>
         </div>
@@ -642,11 +713,11 @@
         <div class="work-setup">
           <div class="work-deck" id="work-deck" aria-hidden="true">
             <div class="work-deck-stack">
-              <img src="assets/cards/dorso.webp" alt="" class="work-deck-card" style="--i:0">
-              <img src="assets/cards/dorso.webp" alt="" class="work-deck-card" style="--i:1">
-              <img src="assets/cards/dorso.webp" alt="" class="work-deck-card" style="--i:2">
-              <img src="assets/cards/dorso.webp" alt="" class="work-deck-card" style="--i:3">
-              <img src="assets/cards/dorso.webp" alt="" class="work-deck-card" style="--i:4">
+              <img src="assets/cards/dorso.webp" alt="" class="work-deck-card" style="--i:0" width="720" height="1246" loading="lazy" decoding="async">
+              <img src="assets/cards/dorso.webp" alt="" class="work-deck-card" style="--i:1" width="720" height="1246" loading="lazy" decoding="async">
+              <img src="assets/cards/dorso.webp" alt="" class="work-deck-card" style="--i:2" width="720" height="1246" loading="lazy" decoding="async">
+              <img src="assets/cards/dorso.webp" alt="" class="work-deck-card" style="--i:3" width="720" height="1246" loading="lazy" decoding="async">
+              <img src="assets/cards/dorso.webp" alt="" class="work-deck-card" style="--i:4" width="720" height="1246" loading="lazy" decoding="async">
             </div>
             <button class="btn btn-ghost btn-sm work-shuffle" type="button" id="btn-work-shuffle">Barajar el mazo</button>
           </div>
@@ -680,6 +751,8 @@
           <div class="synthesis-actions">
             <button class="btn btn-ghost" type="button" id="btn-work-new">Nueva tirada</button>
             <button class="btn btn-ghost btn-sm" type="button" id="btn-work-copy">Copiar resumen</button>
+            <button class="btn btn-gold btn-sm" type="button" id="btn-work-present">Modo presentación</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="btn-work-save">Guardar en mi diario</button>
             <span id="work-status" class="form-msg" role="status" aria-live="polite"></span>
           </div>
         </div>
@@ -687,8 +760,18 @@
       <section id="panel-arcanos" class="panel" data-panel-view="arcanos" hidden>
         <header class="panel-head">
           <h2>Los 22 Arcanos</h2>
-          <p class="panel-meta">Tocá una carta para leer su mensaje completo</p>
+          <p class="panel-meta">Buscá, filtrá y tocá una carta para leer su mensaje completo</p>
         </header>
+        <div class="arcans-toolbar">
+          <div class="search-field">
+            <span class="search-icon" data-icon="search" aria-hidden="true"></span>
+            <label class="sr-only" for="arcans-search">Buscar arcano</label>
+            <input id="arcans-search" type="search" placeholder="Buscar por nombre, palabra clave o símbolo" autocomplete="off">
+          </div>
+          <div id="arcans-filters" class="filter-chips" role="group" aria-label="Filtrar por etapa"></div>
+          <p id="arcans-count" class="arcans-count" aria-live="polite"></p>
+        </div>
+        <div id="arcans-empty" class="empty-state" hidden>No encontramos arcanos con esa búsqueda. Probá con otra palabra o quitá el filtro.</div>
         <div id="arcans-grid" class="arcans-grid"></div>
       </section>
 
@@ -710,7 +793,7 @@
 
         <div class="kit-hero">
           <div class="kit-hero-visual">
-            <img src="assets/cards/dorso.webp" alt="Dorso de las cartas de ÁureA">
+            <img src="assets/cards/dorso.webp" alt="Dorso de las cartas de ÁureA" width="720" height="1246" loading="lazy" decoding="async">
             <span class="kit-hero-badge">22 arcanos · 70 × 121 mm</span>
           </div>
           <div class="kit-hero-copy">
@@ -754,7 +837,30 @@
           <p class="panel-meta">Tu historial de tiradas, guardado en tu cuenta</p>
         </header>
         <div id="readings-list" class="readings-list"></div>
-        <p id="readings-empty" class="empty-state" hidden>Todavía no guardaste ninguna lectura. Hacé una tirada de tres cartas y va a aparecer acá.</p>
+        <div id="readings-empty" class="empty-state" hidden>
+          <p id="readings-empty-text">Todavía no guardaste ninguna lectura. Hacé una tirada de tres cartas y va a aparecer acá.</p>
+          <button class="btn btn-gold btn-sm" type="button" data-panel="tirada">Hacer una tirada</button>
+        </div>
+      </section>
+
+      <!-- Mi diario (local) -->
+      <section id="panel-diario" class="panel" data-panel-view="diario" hidden>
+        <header class="panel-head">
+          <h2>Mi diario</h2>
+          <p class="panel-meta">Tus cartas guardadas en este dispositivo · sin salir de tu navegador</p>
+        </header>
+        <div class="diary-toolbar">
+          <p id="diary-count" class="diary-count"></p>
+          <div class="diary-toolbar-actions">
+            <button class="btn btn-ghost btn-sm" type="button" id="btn-diary-export">Copiar todo</button>
+            <button class="btn btn-ghost btn-sm btn-danger" type="button" id="btn-diary-clear">Vaciar diario</button>
+          </div>
+        </div>
+        <div id="diary-list" class="diary-list"></div>
+        <div id="diary-empty" class="empty-state" hidden>
+          <p>Tu diario está vacío. Guardá la carta del día o una tirada para empezar a escribir tu recorrido.</p>
+          <button class="btn btn-gold btn-sm" type="button" data-panel="carta">Ir a la carta del día</button>
+        </div>
       </section>
 
       <!-- Sobre Áurea -->
@@ -772,6 +878,7 @@
             <div><dt>Autor</dt><dd>Fernando Matías Acri</dd></div>
             <div><dt>Marca</dt><dd>Orden Creativo</dd></div>
           </div>
+          <button class="btn btn-ghost btn-sm" type="button" id="btn-show-onboarding">Volver a ver la guía de inicio</button>
           <p class="footnote">Áurea es una herramienta simbólica de exploración personal. No constituye diagnóstico ni reemplaza psicoterapia o atención profesional.</p>
         </div>
       </section>
@@ -785,7 +892,7 @@
 
         <div class="com-hero">
           <div class="com-hero-visual" aria-hidden="true">
-            <img src="assets/comunidad-logo.png" alt="" class="com-hero-logo">
+            <img src="assets/comunidad-logo.png" alt="" class="com-hero-logo" width="647" height="628" loading="lazy" decoding="async">
           </div>
           <div class="com-hero-copy">
             <p class="com-eyebrow">Espacio privado · Miembros activos</p>
@@ -965,7 +1072,9 @@
   <div class="zoom-backdrop" data-zoom-close></div>
   <div class="zoom-dialog" role="dialog" aria-modal="true" aria-labelledby="zoom-name">
     <button class="zoom-close" type="button" data-zoom-close aria-label="Cerrar">✕</button>
-    <figure class="zoom-figure">
+    <button class="zoom-nav zoom-prev" type="button" id="zoom-prev" aria-label="Arcano anterior">‹</button>
+    <button class="zoom-nav zoom-next" type="button" id="zoom-next" aria-label="Arcano siguiente">›</button>
+    <figure class="zoom-figure" id="zoom-figure">
       <img id="zoom-img" class="zoom-img card-art" alt="">
       <div id="zoom-fallback" class="card-fallback" hidden></div>
     </figure>
@@ -973,9 +1082,57 @@
       <p class="zoom-label" id="zoom-label"></p>
       <h3 class="zoom-name" id="zoom-name"></h3>
       <p class="zoom-keyword" id="zoom-keyword"></p>
+      <p class="zoom-counter" id="zoom-counter"></p>
       <button class="btn btn-gold btn-block" type="button" id="zoom-deep">Ver significado completo</button>
     </div>
   </div>
+</div>
+
+<!-- ================= MENÚ "MÁS" · MOBILE ================= -->
+<div id="more-menu" class="more-menu" hidden>
+  <div class="more-backdrop" data-more-close></div>
+  <section class="more-panel" role="dialog" aria-modal="true" aria-labelledby="more-title">
+    <header class="more-bar">
+      <span class="slide-grabber" aria-hidden="true"></span>
+      <p class="more-title" id="more-title">Más espacios</p>
+      <button class="slide-close" type="button" data-more-close aria-label="Cerrar">✕</button>
+    </header>
+    <div id="more-list" class="more-list"></div>
+  </section>
+</div>
+
+<!-- ================= MODO PRESENTACIÓN ================= -->
+<div id="present" class="present" hidden>
+  <div class="present-backdrop" data-present-close></div>
+  <section class="present-dialog" role="dialog" aria-modal="true" aria-labelledby="present-title">
+    <header class="present-bar">
+      <div class="present-bar-text">
+        <p class="present-eyebrow" id="present-eyebrow">Lienzo Áurea</p>
+        <p class="present-title" id="present-title">Presentación</p>
+      </div>
+      <button class="btn btn-ghost btn-sm" type="button" data-present-close>Salir</button>
+    </header>
+    <div class="present-stage">
+      <button class="present-nav present-prev" type="button" id="present-prev" aria-label="Carta anterior">‹</button>
+      <figure class="present-figure">
+        <div class="present-card">
+          <img id="present-img" class="card-art" alt="">
+          <div id="present-fallback" class="card-fallback" hidden></div>
+        </div>
+        <figcaption class="present-info">
+          <p class="present-label" id="present-label"></p>
+          <h3 class="present-name" id="present-name"></h3>
+          <p class="present-keyword" id="present-keyword"></p>
+          <p class="present-question" id="present-question"></p>
+        </figcaption>
+      </figure>
+      <button class="present-nav present-next" type="button" id="present-next" aria-label="Carta siguiente">›</button>
+    </div>
+    <footer class="present-foot">
+      <p id="present-counter" class="present-counter"></p>
+      <div id="present-dots" class="present-dots" aria-hidden="true"></div>
+    </footer>
+  </section>
 </div>
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
