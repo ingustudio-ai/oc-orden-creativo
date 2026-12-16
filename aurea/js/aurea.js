@@ -14,10 +14,10 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 /* Recursos de la Biblioteca Áurea (URLs configurables) */
 const AUREA_RESOURCES = {
   manual: "assets/AUREA_Manual_Completo_Oraculo_del_Linaje.pdf",
-  spreads: "manual-tiradas.html",
-  atlas: "atlas-arcanos.html",
-  diario: "diario-linaje.html",
-  biblio: "bibliografia.html",
+  spreads: "assets/AUREA_Manual_de_Tiradas.pdf",
+  atlas: "assets/AUREA_Atlas_de_los_22_Arcanos.pdf",
+  diario: "assets/AUREA_Diario_de_Linaje.pdf",
+  biblio: "assets/AUREA_Bibliografia_Comentada.pdf",
   printable: "assets/AUREA_Kit_Imprimible_22_Arcanos.pdf",
 };
 
@@ -32,37 +32,43 @@ const RESOURCE_META = [
     key: "manual", icon: "book", group: "empezar", type: "PDF",
     meta: ["Manual completo"], title: "Manual de uso",
     text: "Guía completa para empezar: consulta del día, tirada de tres, los 22 arcanos, biblioteca e historial.",
-    cta: "Descargar PDF", download: true, alt: true,
+    cta: "Descargar PDF", download: true,
+    cover: "assets/cards/01-el-origen.webp",
   },
   {
-    key: "spreads", icon: "cards", group: "empezar", type: "Web",
-    meta: ["Guía de tiradas"], title: "Guía de tiradas",
+    key: "spreads", icon: "cards", group: "empezar", type: "PDF",
+    meta: ["Manual de tiradas"], title: "Guía de tiradas",
     text: "Carta del día, tirada de tres y Lienzo ÁUREA de cinco: posiciones, lectura y ejemplos.",
-    cta: "Abrir guía",
+    cta: "Descargar PDF", download: true,
+    cover: "assets/cards/06-los-amantes.webp",
   },
   {
-    key: "atlas", icon: "compass", group: "profundizar", type: "Web",
-    meta: ["22 arcanos"], title: "Atlas de los 22 arcanos",
+    key: "atlas", icon: "compass", group: "profundizar", type: "PDF",
+    meta: ["22 arcanos", "24 págs"], title: "Atlas de los 22 arcanos",
     text: "Cada arcano, uno por uno: símbolo, mirada sistémica, correspondencia con el tarot y pregunta de integración.",
-    cta: "Abrir atlas", pdf: "assets/AUREA_Atlas_de_los_22_Arcanos.pdf", pdfMeta: "PDF · 24 págs",
+    cta: "Descargar PDF", download: true,
+    cover: "assets/cards/00-el-errante.webp",
   },
   {
-    key: "biblio", icon: "book", group: "profundizar", type: "Web",
-    meta: ["9 libros"], title: "Bibliografía comentada",
+    key: "biblio", icon: "book", group: "profundizar", type: "PDF",
+    meta: ["9 libros", "5 págs"], title: "Bibliografía comentada",
     text: "Nueve libros sobre constelaciones, transgeneracional, trauma y símbolo, con orientación de lectura.",
-    cta: "Abrir bibliografía", pdf: "assets/AUREA_Bibliografia_Comentada.pdf", pdfMeta: "PDF · 5 págs",
+    cta: "Descargar PDF", download: true,
+    cover: "assets/cards/05-el-ancestro.webp",
   },
   {
-    key: "diario", icon: "pen", group: "imprimir", type: "Web",
-    meta: ["7 días de escritura"], title: "Diario de linaje",
+    key: "diario", icon: "pen", group: "imprimir", type: "PDF",
+    meta: ["7 días de escritura", "11 págs"], title: "Diario de linaje",
     text: "Cuaderno imprimible con tres plantillas, siete días de escritura y una revisión semanal.",
-    cta: "Abrir diario", pdf: "assets/AUREA_Diario_de_Linaje.pdf", pdfMeta: "PDF · 11 págs",
+    cta: "Descargar PDF", download: true,
+    cover: "assets/cards/14-la-alquimia.webp",
   },
   {
     key: "printable", icon: "printer", group: "imprimir", type: "PDF",
     meta: ["3 pliegos A3"], title: "Kit imprimible",
     text: "El mazo de 22 arcanos listo para imprimir, con instrucciones de armado y medidas.",
     cta: "Descargar PDF", download: true,
+    cover: "assets/cards/dorso.webp",
   },
 ];
 
@@ -360,6 +366,8 @@ function escapeHtml(value) {
 
 /* ========================= ICONOS SVG ========================= */
 const ICON_PATHS = {
+  home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  arrowLeft: '<path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/>',
   cards: '<rect x="3" y="6" width="11" height="15" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v13"/>',
   canvas: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
@@ -719,7 +727,7 @@ function bindCardImages(root = document) {
     if (img.dataset.bound === "1") return;
     img.dataset.bound = "1";
     img.addEventListener("error", () => {
-      const holder = img.closest(".face-front-inner, .card-media, .modal-card") || img.parentElement;
+      const holder = img.closest(".face-front-inner, .card-media, .modal-card, .home-daily-media") || img.parentElement;
       const card = cardByNumber(img.dataset.card);
       if (!holder || !card) { img.style.visibility = "hidden"; return; }
       holder.innerHTML =
@@ -977,9 +985,10 @@ const AUTH_ROUTES = {
   "#/activar": "activar",
 };
 
-const PANELS = ["carta", "tirada", "trabajo", "comunidad", "arcanos", "biblioteca", "kit", "lecturas", "diario", "sobre"];
+const PANELS = ["inicio", "carta", "tirada", "trabajo", "comunidad", "arcanos", "biblioteca", "kit", "lecturas", "diario", "sobre"];
 
 const PANEL_LABELS = {
+  inicio: "Inicio",
   carta: "Carta del día",
   tirada: "Tirada de 3 cartas",
   trabajo: "Lienzo Áurea",
@@ -1022,8 +1031,9 @@ function showAuthForm(key) {
 }
 
 function showPanel(key, opts) {
-  const panel = PANELS.includes(key) ? key : "carta";
+  const panel = PANELS.includes(key) ? key : "inicio";
   const target = $('[data-panel-view="' + panel + '"]');
+  const contextbar = $("#app-contextbar");
   $$(".menu-chip").forEach((c) => {
     const active = c.dataset.panel === panel;
     c.classList.toggle("is-active", active);
@@ -1044,12 +1054,19 @@ function showPanel(key, opts) {
   });
   $$("[data-panel-view]").forEach((p) => { p.hidden = p.dataset.panelView !== panel; });
 
+  if (contextbar) {
+    contextbar.hidden = panel === "inicio";
+    const ctxTitle = $("#context-title");
+    if (ctxTitle) ctxTitle.textContent = panel === "inicio" ? "" : (PANEL_LABELS[panel] || "");
+  }
+
   if (target) {
     target.classList.remove("is-entering");
     void target.offsetWidth;
     target.classList.add("is-entering");
   }
 
+  if (panel === "inicio") renderHomeDaily();
   if (panel === "lecturas") loadReadings();
   if (panel === "biblioteca") renderLibrary();
   if (panel === "arcanos") renderArcans();
@@ -1060,8 +1077,9 @@ function showPanel(key, opts) {
   const announcer = $("#panel-announcer");
   if (announcer) announcer.textContent = PANEL_LABELS[panel] || panel;
 
-  if (opts && opts.scroll && target) {
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (opts && opts.scroll) {
+    const anchor = (panel !== "inicio" && contextbar && !contextbar.hidden) ? contextbar : target;
+    if (anchor) anchor.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 }
 
@@ -1090,7 +1108,7 @@ function renderRoute() {
     if (!sbClient) { go("#/ingreso"); return; }
     if (!state.user) { go("#/ingreso"); return; }
     if (!state.profile || !state.profile.has_access) { go("#/activar"); return; }
-    const panel = path.split("/")[2] || "carta";
+    const panel = path.split("/")[2] || "inicio";
     showView("app");
     showPanel(panel);
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -1221,7 +1239,7 @@ async function handleRegister(event) {
         const okRetry = await redeemCode(code, msgEl);
         if (okRetry) {
           toast("Tu acceso a Áurea está activo.");
-          go("#/app/carta");
+          go("#/app/inicio");
           return;
         }
         setMsg(msgEl, (($("#reg-msg").textContent || "") + " Tu cuenta fue creada: usá el código desde «Activar acceso»."), "info");
@@ -1242,7 +1260,7 @@ async function handleRegister(event) {
   const ok = await redeemCode(code, msgEl);
   if (ok) {
     toast("Tu acceso a Áurea está activo.");
-    go("#/app/carta");
+    go("#/app/inicio");
   } else {
     setMsg(msgEl, (($("#reg-msg").textContent || "") + " Tu cuenta fue creada: usá el código desde «Activar acceso»."), "info");
     setTimeout(() => go("#/activar"), 2200);
@@ -1274,7 +1292,7 @@ async function handleLogin(event) {
 
   if (state.profile && state.profile.has_access) {
     setMsg(msgEl, "", null);
-    go("#/app/carta");
+    go("#/app/inicio");
   } else {
     setMsg(msgEl, "Tu cuenta existe pero todavía no tiene acceso activado.", "info");
     go("#/activar");
@@ -1313,7 +1331,7 @@ async function handleReset() {
   state.pendingReset = false;
   await loadProfile();
   setTimeout(() => {
-    if (state.profile && state.profile.has_access) go("#/app/carta");
+    if (state.profile && state.profile.has_access) go("#/app/inicio");
     else go("#/ingreso");
   }, 1200);
 }
@@ -1331,7 +1349,7 @@ async function handleActivate(event) {
   const ok = await redeemCode(code, msgEl);
   if (ok) {
     toast("Acceso activado. Bienvenido/a a Áurea.");
-    go("#/app/carta");
+    go("#/app/inicio");
   }
 }
 
@@ -1422,12 +1440,30 @@ function cardFaceHTML(card, altPrefix) {
   );
 }
 
+function renderHomeDaily(cardArg) {
+  const card = cardArg || state.daily || CARDS[dailyIndexFor(new Date(), dailySeed())];
+  if (!card) return;
+  const media = $("#home-daily-media");
+  if (media && media.dataset.card !== String(card.n)) {
+    media.innerHTML = cardFaceHTML(card, "Arcano del día:");
+    media.dataset.card = String(card.n);
+    bindCardImages(media);
+  }
+  const kicker = $("#home-daily-kicker");
+  if (kicker) kicker.textContent = "Arcano " + card.roman + " · " + card.stage;
+  const name = $("#home-daily-name");
+  if (name) name.textContent = card.name;
+  const keyword = $("#home-daily-keyword");
+  if (keyword) keyword.textContent = card.keyword;
+}
+
 function initDailyCard() {
   const now = new Date();
   const card = CARDS[dailyIndexFor(now, dailySeed())];
   const previous = state.daily;
   const changed = !previous || previous.n !== card.n;
   state.daily = card;
+  renderHomeDaily(card);
 
   const dateEl = $("#daily-date");
   if (dateEl) {
@@ -1572,6 +1608,23 @@ function buildSynthesis(question, picked) {
   return lines.join("\n\n");
 }
 
+function slotInfoHTML(card) {
+  return (
+    "<h4>" + escapeHtml(card.name) + "</h4>" +
+    '<p class="si-keyword">' + escapeHtml(card.keyword) + "</p>" +
+    '<p class="si-question">' + escapeHtml(card.question) + "</p>" +
+    '<details class="slot-details">' +
+      "<summary>Leer significado</summary>" +
+      "<dl>" +
+        "<div><dt>Significado</dt><dd>" + escapeHtml(card.description) + "</dd></div>" +
+        "<div><dt>Correspondencia al tarot: " + escapeHtml(card.tarot) + "</dt><dd>" + escapeHtml(card.vsTarot) + "</dd></div>" +
+        "<div><dt>Mirada de Hellinger</dt><dd>" + escapeHtml(card.hellinger) + "</dd></div>" +
+      "</dl>" +
+    "</details>" +
+    '<div class="slot-actions"><button class="btn btn-ghost btn-sm" type="button" data-open-card="' + card.n + '">Ver arcano completo</button></div>'
+  );
+}
+
 function renderSpread(picked) {
   const stage = $("#spread-stage");
   if (!stage) return;
@@ -1592,16 +1645,7 @@ function renderSpread(picked) {
       '<div class="face face-front">' + cardFaceHTML(card, position.label + ":") + "</div>";
 
     info.hidden = true;
-    info.innerHTML =
-      "<h4>" + escapeHtml(card.name) + "</h4>" +
-      '<p class="si-keyword">' + escapeHtml(card.keyword) + "</p>" +
-      "<dl>" +
-        "<div><dt>Significado</dt><dd>" + escapeHtml(card.description) + "</dd></div>" +
-        "<div><dt>Correspondencia al tarot: " + escapeHtml(card.tarot) + "</dt><dd>" + escapeHtml(card.vsTarot) + "</dd></div>" +
-        "<div><dt>Mirada de Hellinger</dt><dd>" + escapeHtml(card.hellinger) + "</dd></div>" +
-        "<div><dt>Pregunta de integración</dt><dd>" + escapeHtml(card.question) + "</dd></div>" +
-      "</dl>" +
-      '<div class="slot-actions"><button class="btn btn-ghost btn-sm" type="button" data-open-card="' + card.n + '">Ver arcano completo</button></div>';
+    info.innerHTML = slotInfoHTML(card);
 
     setTimeout(() => {
       flip.classList.add("is-flipped");
@@ -1775,16 +1819,7 @@ function renderWorkSpread(picked, count) {
       '<div class="face face-front">' + cardFaceHTML(card, label + ":") + "</div>";
 
     info.hidden = true;
-    info.innerHTML =
-      "<h4>" + escapeHtml(card.name) + "</h4>" +
-      '<p class="si-keyword">' + escapeHtml(card.keyword) + "</p>" +
-      "<dl>" +
-        "<div><dt>Significado</dt><dd>" + escapeHtml(card.description) + "</dd></div>" +
-        "<div><dt>Correspondencia al tarot: " + escapeHtml(card.tarot) + "</dt><dd>" + escapeHtml(card.vsTarot) + "</dd></div>" +
-        "<div><dt>Mirada de Hellinger</dt><dd>" + escapeHtml(card.hellinger) + "</dd></div>" +
-        "<div><dt>Pregunta de integración</dt><dd>" + escapeHtml(card.question) + "</dd></div>" +
-      "</dl>" +
-      '<div class="slot-actions"><button class="btn btn-ghost btn-sm" type="button" data-open-card="' + card.n + '">Ver arcano completo</button></div>';
+    info.innerHTML = slotInfoHTML(card);
 
     setTimeout(() => {
       flip.classList.add("is-flipped");
@@ -2428,20 +2463,33 @@ function renderDiary() {
       const c = cardByNumber(e.cardN);
       if (c) cards = [{ n: c.n, name: c.name, keyword: c.keyword }];
     }
-    const cardButtons = cards.map((c) =>
-      '<button class="btn btn-ghost btn-sm" type="button" data-open-card="' + escapeHtml(c.n) + '">' +
-      escapeHtml(c.name || "Ver arcano") + "</button>"
-    ).join("");
+    const thumbs = cards.map((c) => {
+      const img = getCardImage(c.n);
+      if (!img) {
+        return (
+          '<button class="diary-thumb diary-thumb--text" type="button" data-open-card="' + escapeHtml(c.n) + '">' +
+            escapeHtml(c.name || "Ver arcano") +
+          "</button>"
+        );
+      }
+      return (
+        '<button class="diary-thumb" type="button" data-open-card="' + escapeHtml(c.n) + '" aria-label="Abrir ' + escapeHtml(c.name || "arcano") + '">' +
+          '<img src="' + img + '" alt="" width="720" height="1246" loading="lazy" decoding="async">' +
+        "</button>"
+      );
+    }).join("");
     return (
       '<article class="diary-entry" data-diary-id="' + escapeHtml(e.id) + '">' +
         '<div class="diary-entry-head">' +
           '<p class="diary-date">' + escapeHtml(diaryDateLabel(e.created_at)) + "</p>" +
           '<span class="diary-type">' + escapeHtml(e.type || "Entrada") + "</span>" +
         "</div>" +
+        (thumbs ? '<div class="diary-thumbs">' + thumbs + "</div>" : "") +
         "<h3>" + escapeHtml(e.title || "Sin título") + "</h3>" +
         (e.question ? '<p class="diary-entry-q">' + escapeHtml(e.question) + "</p>" : "") +
-        (e.synthesis ? '<p class="diary-synthesis">' + escapeHtml(e.synthesis) + "</p>" : "") +
-        (cardButtons ? '<div class="diary-entry-actions">' + cardButtons + "</div>" : "") +
+        (e.synthesis
+          ? '<details class="diary-details"><summary>Ver síntesis</summary><p class="diary-synthesis">' + escapeHtml(e.synthesis) + "</p></details>"
+          : "") +
         '<label class="sr-only" for="diary-note-' + idx + '">Tu nota</label>' +
         '<textarea class="diary-note" id="diary-note-' + idx + '" data-note-id="' + escapeHtml(e.id) + '" placeholder="Escribí lo que resuena en vos…">' +
           escapeHtml(e.note || "") +
@@ -2727,32 +2775,10 @@ function resourceActionsHTML(r, url) {
   if (!ready) {
     return '<button class="btn btn-ghost btn-sm" type="button" data-unconfigured="' + r.key + '">' + escapeHtml(r.cta) + "</button>";
   }
-  const parts = [];
-  if (r.download) {
-    parts.push(
-      '<a class="btn btn-gold btn-sm" href="' + escapeHtml(url) + '" download>' +
-      '<span class="chip-icon" aria-hidden="true">' + iconSvg("download") + "</span> " + escapeHtml(r.cta) + "</a>"
-    );
-  } else {
-    parts.push(
-      '<a class="btn btn-gold btn-sm" href="' + escapeHtml(url) + '" target="_blank" rel="noopener">' +
-      '<span class="chip-icon" aria-hidden="true">' + iconSvg("external") + "</span> " + escapeHtml(r.cta) + "</a>"
-    );
-  }
-  if (r.alt) {
-    parts.push(
-      '<a class="btn btn-ghost btn-sm" href="' + escapeHtml(url) + '" target="_blank" rel="noopener">' +
-      "Abrir en el navegador</a>"
-    );
-  }
-  if (r.pdf && isConfiguredUrl(r.pdf)) {
-    parts.push(
-      '<a class="btn btn-ghost btn-sm" href="' + escapeHtml(r.pdf) + '" download>' +
-      '<span class="chip-icon" aria-hidden="true">' + iconSvg("download") + "</span> " +
-      escapeHtml(r.pdfMeta || "Descargar PDF") + "</a>"
-    );
-  }
-  return parts.join("");
+  return (
+    '<a class="btn btn-gold btn-sm" href="' + escapeHtml(url) + '" download>' +
+    '<span class="chip-icon" aria-hidden="true">' + iconSvg("download") + "</span> " + escapeHtml(r.cta) + "</a>"
+  );
 }
 
 function renderLibrary() {
@@ -2768,11 +2794,17 @@ function renderLibrary() {
       const badges =
         '<span class="resource-badge' + (r.type === "Web" ? " resource-badge--web" : "") + '">' + escapeHtml(r.type) + "</span>" +
         (r.meta || []).map((m) => '<span class="resource-badge">' + escapeHtml(m) + "</span>").join("");
+      const coverMedia = r.cover
+        ? '<img class="resource-cover-img" src="' + escapeHtml(r.cover) + '" alt="" width="720" height="1246" loading="lazy" decoding="async">'
+        : "";
       return (
         '<article class="resource-card">' +
           '<div class="resource-cover" aria-hidden="true">' +
-            '<span class="chip-icon">' + iconSvg(r.icon) + "</span>" +
-            '<span class="resource-cover-type">' + escapeHtml(r.type) + "</span>" +
+            coverMedia +
+            '<span class="resource-cover-top">' +
+              '<span class="resource-cover-icon">' + iconSvg(r.icon) + "</span>" +
+              '<span class="resource-cover-type">' + escapeHtml(r.type) + "</span>" +
+            "</span>" +
           "</div>" +
           '<div class="resource-main">' +
             '<div class="resource-meta">' + badges + "</div>" +
@@ -2950,6 +2982,8 @@ function dismissOnboarding() {
 
 function showOnboardingAgain() {
   try { localStorage.removeItem(ONBOARDING_KEY); } catch (e) { /* modo privado */ }
+  showPanel("inicio");
+  history.replaceState(null, "", "#/app/inicio");
   const el = $("#app-onboarding");
   if (!el) return;
   el.hidden = false;
@@ -2960,6 +2994,7 @@ function showOnboardingAgain() {
 
 /* ========================= MENÚ "MÁS" ========================= */
 const MORE_ITEMS = [
+  ["inicio", "home", "Inicio"],
   ["carta", "sun", "Carta del día"],
   ["tirada", "cards", "Tirada de 3"],
   ["trabajo", "canvas", "Lienzo Áurea"],
@@ -2976,7 +3011,7 @@ function renderMoreMenu() {
   const list = $("#more-list");
   if (!list) return;
   const activeChip = $(".menu-chip.is-active");
-  const active = activeChip ? activeChip.dataset.panel : "carta";
+  const active = activeChip ? activeChip.dataset.panel : "inicio";
   list.innerHTML = MORE_ITEMS.map(([panel, icon, label]) =>
     '<button class="more-item' + (panel === active ? " is-active" : "") + '" type="button" data-panel="' + panel + '">' +
       '<span class="chip-icon" aria-hidden="true">' + iconSvg(icon) + "</span>" +

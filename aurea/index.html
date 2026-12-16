@@ -543,39 +543,10 @@
   <section id="view-app" class="view" data-view="app" hidden>
     <div class="shell app-wrap">
 
-      <div class="app-head reveal">
-        <p class="eyebrow">Áurea</p>
-        <h1 class="app-title" id="app-greeting">Bienvenido/a</h1>
-        <p class="app-sub">Elegí una dimensión de trabajo y permití que el símbolo te devuelva una mirada comprensiva.</p>
-      </div>
-
-      <section id="app-onboarding" class="onboarding" hidden aria-labelledby="onboarding-title">
-        <button class="onboarding-close" type="button" data-onboarding-dismiss aria-label="Cerrar la guía">✕</button>
-        <p class="onboarding-eyebrow">Empezá acá</p>
-        <h2 class="onboarding-title" id="onboarding-title">Tres puertas para entrar en ÁUREA</h2>
-        <div class="onboarding-steps">
-          <button class="onboarding-step" type="button" data-panel="carta">
-            <span class="onboarding-num">1</span>
-            <strong>Carta del día</strong>
-            <span>Una imagen para mirar tu jornada y llevarte una pregunta.</span>
-          </button>
-          <button class="onboarding-step" type="button" data-panel="tirada">
-            <span class="onboarding-num">2</span>
-            <strong>Tirada de 3</strong>
-            <span>Origen, presente y movimiento para mirar un nudo.</span>
-          </button>
-          <button class="onboarding-step" type="button" data-panel="arcanos">
-            <span class="onboarding-num">3</span>
-            <strong>Los 22 arcanos</strong>
-            <span>Buscá, filtrá y profundizá en cada símbolo.</span>
-          </button>
-        </div>
-        <p class="onboarding-foot">Podés volver a ver esta guía desde <strong>Sobre Áurea</strong>.</p>
-      </section>
-
       <nav class="app-menu" aria-label="Menú del área privada">
-        <div class="menu-group" role="group" aria-label="Oráculo">
-          <button class="menu-chip is-active" type="button" data-panel="carta"><span class="chip-icon" data-icon="sun" aria-hidden="true"></span> Carta del día</button>
+        <div class="menu-group" role="group" aria-label="Inicio y oráculo">
+          <button class="menu-chip is-active" type="button" data-panel="inicio"><span class="chip-icon" data-icon="home" aria-hidden="true"></span> Inicio</button>
+          <button class="menu-chip" type="button" data-panel="carta"><span class="chip-icon" data-icon="sun" aria-hidden="true"></span> Carta del día</button>
           <button class="menu-chip" type="button" data-panel="tirada"><span class="chip-icon" data-icon="cards" aria-hidden="true"></span> Tirada de 3</button>
           <button class="menu-chip" type="button" data-panel="trabajo"><span class="chip-icon" data-icon="canvas" aria-hidden="true"></span> Lienzo Áurea</button>
         </div>
@@ -592,16 +563,24 @@
         </div>
       </nav>
 
+      <div id="app-contextbar" class="app-contextbar" hidden>
+        <button class="context-back" type="button" data-panel="inicio" aria-label="Volver al inicio de Áurea">
+          <span class="chip-icon" data-icon="arrowLeft" aria-hidden="true"></span>
+          <span>Volver al inicio</span>
+        </button>
+        <p class="context-title" id="context-title"></p>
+      </div>
+
       <p id="panel-announcer" class="sr-only" aria-live="polite"></p>
 
       <nav id="app-tabbar" class="app-tabbar" aria-label="Acceso rápido">
-        <button class="tabbar-btn is-active" type="button" data-panel="carta">
+        <button class="tabbar-btn is-active" type="button" data-panel="inicio">
+          <span class="chip-icon" data-icon="home" aria-hidden="true"></span>
+          <span>Inicio</span>
+        </button>
+        <button class="tabbar-btn" type="button" data-panel="carta">
           <span class="chip-icon" data-icon="sun" aria-hidden="true"></span>
           <span>Carta</span>
-        </button>
-        <button class="tabbar-btn" type="button" data-panel="tirada">
-          <span class="chip-icon" data-icon="cards" aria-hidden="true"></span>
-          <span>Tirada</span>
         </button>
         <button class="tabbar-btn" type="button" data-panel="arcanos">
           <span class="chip-icon" data-icon="compass" aria-hidden="true"></span>
@@ -616,6 +595,134 @@
           <span>Más</span>
         </button>
       </nav>
+
+      <!-- Inicio · dashboard visual -->
+      <section id="panel-inicio" class="panel home-panel" data-panel-view="inicio">
+        <div class="home-hero">
+          <div class="home-hero-copy">
+            <p class="eyebrow">Áurea · Tu espacio</p>
+            <h1 class="app-title" id="app-greeting">Bienvenido/a</h1>
+            <p class="home-hero-sub">Elegí una puerta y mirá lo que el símbolo te devuelve.</p>
+            <div class="home-hero-actions">
+              <button class="btn btn-gold" type="button" data-panel="carta">Carta del día</button>
+              <button class="btn btn-ghost" type="button" data-panel="tirada">Tirada de 3 cartas</button>
+            </div>
+          </div>
+          <button class="home-daily" type="button" data-panel="carta" aria-label="Abrir la carta del día">
+            <span class="home-daily-media" id="home-daily-media"></span>
+            <span class="home-daily-meta">
+              <span class="home-daily-kicker" id="home-daily-kicker">Carta de hoy</span>
+              <strong id="home-daily-name">—</strong>
+              <em id="home-daily-keyword"></em>
+            </span>
+          </button>
+        </div>
+
+        <section id="app-onboarding" class="onboarding" hidden aria-labelledby="onboarding-title">
+          <button class="onboarding-close" type="button" data-onboarding-dismiss aria-label="Cerrar la guía">✕</button>
+          <p class="onboarding-eyebrow">Empezá acá</p>
+          <h2 class="onboarding-title" id="onboarding-title">Tres puertas para entrar en ÁUREA</h2>
+          <div class="onboarding-steps">
+            <button class="onboarding-step" type="button" data-panel="carta">
+              <span class="onboarding-num">1</span>
+              <strong>Carta del día</strong>
+              <span>Una imagen para mirar tu jornada y llevarte una pregunta.</span>
+            </button>
+            <button class="onboarding-step" type="button" data-panel="tirada">
+              <span class="onboarding-num">2</span>
+              <strong>Tirada de 3</strong>
+              <span>Origen, presente y movimiento para mirar un nudo.</span>
+            </button>
+            <button class="onboarding-step" type="button" data-panel="arcanos">
+              <span class="onboarding-num">3</span>
+              <strong>Los 22 arcanos</strong>
+              <span>Buscá, filtrá y profundizá en cada símbolo.</span>
+            </button>
+          </div>
+          <p class="onboarding-foot">Podés volver a ver esta guía desde <strong>Sobre Áurea</strong>.</p>
+        </section>
+
+        <div class="home-section">
+          <header class="home-section-head">
+            <h2 class="home-section-title">Elegí tu recorrido</h2>
+            <p class="home-section-sub">Tocá una imagen para entrar.</p>
+          </header>
+          <div class="home-tiles">
+            <button class="home-tile" type="button" data-panel="tirada">
+              <img src="assets/cards/06-los-amantes.webp" alt="" width="720" height="1246" loading="lazy" decoding="async">
+              <span class="home-tile-body">
+                <span class="home-tile-icon" data-icon="cards" aria-hidden="true"></span>
+                <span class="home-tile-title">Tirada de 3</span>
+                <span class="home-tile-sub">Origen · Presente · Movimiento</span>
+              </span>
+            </button>
+            <button class="home-tile" type="button" data-panel="arcanos">
+              <img src="assets/cards/00-el-errante.webp" alt="" width="720" height="1246" loading="lazy" decoding="async">
+              <span class="home-tile-body">
+                <span class="home-tile-icon" data-icon="compass" aria-hidden="true"></span>
+                <span class="home-tile-title">Los 22 Arcanos</span>
+                <span class="home-tile-sub">Buscá, filtrá y ampliá</span>
+              </span>
+            </button>
+            <button class="home-tile" type="button" data-panel="trabajo">
+              <img src="assets/cards/20-el-llamado.webp" alt="" width="720" height="1246" loading="lazy" decoding="async">
+              <span class="home-tile-body">
+                <span class="home-tile-icon" data-icon="canvas" aria-hidden="true"></span>
+                <span class="home-tile-title">Lienzo Áurea</span>
+                <span class="home-tile-sub">1, 3 o 5 cartas</span>
+              </span>
+            </button>
+            <button class="home-tile" type="button" data-panel="biblioteca">
+              <img src="assets/cards/05-el-ancestro.webp" alt="" width="720" height="1246" loading="lazy" decoding="async">
+              <span class="home-tile-body">
+                <span class="home-tile-icon" data-icon="book" aria-hidden="true"></span>
+                <span class="home-tile-title">Biblioteca Áurea</span>
+                <span class="home-tile-sub">Guías y PDF para descargar</span>
+              </span>
+            </button>
+            <button class="home-tile" type="button" data-panel="diario">
+              <img src="assets/cards/14-la-alquimia.webp" alt="" width="720" height="1246" loading="lazy" decoding="async">
+              <span class="home-tile-body">
+                <span class="home-tile-icon" data-icon="pen" aria-hidden="true"></span>
+                <span class="home-tile-title">Mi diario</span>
+                <span class="home-tile-sub">Tus cartas guardadas</span>
+              </span>
+            </button>
+            <button class="home-tile" type="button" data-panel="lecturas">
+              <img src="assets/cards/17-la-estrella.webp" alt="" width="720" height="1246" loading="lazy" decoding="async">
+              <span class="home-tile-body">
+                <span class="home-tile-icon" data-icon="bookmark" aria-hidden="true"></span>
+                <span class="home-tile-title">Mis lecturas</span>
+                <span class="home-tile-sub">Tu historial de tiradas</span>
+              </span>
+            </button>
+            <button class="home-tile" type="button" data-panel="kit">
+              <img src="assets/cards/dorso.webp" alt="" width="720" height="1246" loading="lazy" decoding="async">
+              <span class="home-tile-body">
+                <span class="home-tile-icon" data-icon="printer" aria-hidden="true"></span>
+                <span class="home-tile-title">Kit imprimible</span>
+                <span class="home-tile-sub">Mazo listo para imprimir</span>
+              </span>
+            </button>
+            <button class="home-tile home-tile--contain" type="button" data-panel="comunidad">
+              <img src="assets/comunidad-logo.png" alt="" width="647" height="628" loading="lazy" decoding="async">
+              <span class="home-tile-body">
+                <span class="home-tile-icon" data-icon="users" aria-hidden="true"></span>
+                <span class="home-tile-title">Comunidad</span>
+                <span class="home-tile-sub">Espacio privado de encuentro</span>
+              </span>
+            </button>
+            <button class="home-tile" type="button" data-panel="sobre">
+              <img src="assets/cards/21-el-mundo.webp" alt="" width="720" height="1246" loading="lazy" decoding="async">
+              <span class="home-tile-body">
+                <span class="home-tile-icon" data-icon="infinity" aria-hidden="true"></span>
+                <span class="home-tile-title">Sobre Áurea</span>
+                <span class="home-tile-sub">El sistema y su origen</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
 
       <!-- Carta del día -->
       <section id="panel-carta" class="panel" data-panel-view="carta">
@@ -643,10 +750,13 @@
             <p class="arcano-keyword" id="daily-keyword"></p>
             <dl class="arcano-dl">
               <div><dt>Símbolo</dt><dd id="daily-symbol"></dd></div>
-              <div><dt>Significado</dt><dd id="daily-description"></dd></div>
               <div><dt>Frase sistémica</dt><dd id="daily-systemic"></dd></div>
               <div><dt>Pregunta de integración</dt><dd id="daily-question"></dd></div>
             </dl>
+            <details class="arcano-details">
+              <summary>Leer significado completo</summary>
+              <p id="daily-description"></p>
+            </details>
             <div class="daily-actions">
               <button class="btn btn-gold" type="button" id="btn-daily-deep">Profundizar en este arcano</button>
               <button class="btn btn-ghost" type="button" id="btn-daily-save">Guardar en mi diario</button>
@@ -865,22 +975,32 @@
 
       <!-- Sobre Áurea -->
       <section id="panel-sobre" class="panel" data-panel-view="sobre" hidden>
-        <header class="panel-head">
-          <h2>Sobre Áurea</h2>
-          <p class="panel-meta">Oráculo Sistémico de 22 Arcanos</p>
-        </header>
-        <div class="prose wide">
-          <p class="pull-quote">“Una imagen te muestra una parte. El sistema te revela el todo.”</p>
-          <p>Áurea es un espacio simbólico para explorar nuestra historia familiar, vínculos, patrones, lealtades, memoria y procesos de transformación. Un lenguaje arquetípico para mirar nuestra experiencia: no para predecirla.</p>
-          <p>Cada carta reúne un número, un símbolo, una palabra clave, un significado, una frase sistémica y una pregunta de integración. Tres niveles de trabajo —<strong>Mirar</strong>, <strong>Mover</strong>, <strong>Elegir</strong>— sostienen cualquier lectura.</p>
-          <p>El recorrido completo se lee como un movimiento: reconocer la pertenencia, observar los patrones, devolver las cargas y ocupar el propio lugar. La integración aparece cuando la memoria deja de ser una sentencia y se convierte en información para elegir.</p>
-          <div class="about-meta">
-            <div><dt>Autor</dt><dd>Fernando Matías Acri</dd></div>
-            <div><dt>Marca</dt><dd>Orden Creativo</dd></div>
+        <div class="about-hero">
+          <div class="about-hero-art" aria-hidden="true">
+            <img src="assets/cards/00-el-errante.webp" alt="" width="720" height="1246" loading="lazy" decoding="async">
+            <img src="assets/cards/14-la-alquimia.webp" alt="" width="720" height="1246" loading="lazy" decoding="async">
+            <img src="assets/cards/21-el-mundo.webp" alt="" width="720" height="1246" loading="lazy" decoding="async">
           </div>
-          <button class="btn btn-ghost btn-sm" type="button" id="btn-show-onboarding">Volver a ver la guía de inicio</button>
-          <p class="footnote">Áurea es una herramienta simbólica de exploración personal. No constituye diagnóstico ni reemplaza psicoterapia o atención profesional.</p>
+          <div class="about-hero-copy">
+            <p class="eyebrow">Sobre Áurea</p>
+            <h2>“Una imagen te muestra una parte. El sistema te revela el todo.”</h2>
+            <p class="about-lead">Oráculo Sistémico de 22 Arcanos. Un lenguaje arquetípico para mirar tu historia familiar, tus vínculos y tus procesos de transformación.</p>
+            <div class="about-meta">
+              <div><dt>Autor</dt><dd>Fernando Matías Acri</dd></div>
+              <div><dt>Marca</dt><dd>Orden Creativo</dd></div>
+            </div>
+            <button class="btn btn-ghost btn-sm" type="button" id="btn-show-onboarding">Volver a ver la guía de inicio</button>
+          </div>
         </div>
+        <details class="about-details">
+          <summary>Conocer el sistema completo</summary>
+          <div class="prose wide">
+            <p>Áurea es un espacio simbólico para explorar nuestra historia familiar, vínculos, patrones, lealtades, memoria y procesos de transformación. Un lenguaje arquetípico para mirar nuestra experiencia: no para predecirla.</p>
+            <p>Cada carta reúne un número, un símbolo, una palabra clave, un significado, una frase sistémica y una pregunta de integración. Tres niveles de trabajo —<strong>Mirar</strong>, <strong>Mover</strong>, <strong>Elegir</strong>— sostienen cualquier lectura.</p>
+            <p>El recorrido completo se lee como un movimiento: reconocer la pertenencia, observar los patrones, devolver las cargas y ocupar el propio lugar. La integración aparece cuando la memoria deja de ser una sentencia y se convierte en información para elegir.</p>
+            <p class="footnote">Áurea es una herramienta simbólica de exploración personal. No constituye diagnóstico ni reemplaza psicoterapia o atención profesional.</p>
+          </div>
+        </details>
       </section>
 
       <!-- Comunidad Áurea -->
