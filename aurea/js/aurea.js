@@ -1814,7 +1814,6 @@ function openPresentation(source) {
     title: source.title || "",
     cards: cards,
     labels: source.labels || [],
-    index: 0,
   };
   const present = $("#present");
   if (!present) return;
@@ -1838,64 +1837,45 @@ function closePresentation() {
   if (!slideOpen && !zoomOpen && !modalOpen) document.body.style.overflow = "";
 }
 
-function renderPresentation() {
-  const p = state.present;
-  if (!p) return;
-  const card = p.cards[p.index];
-  if (!card) return;
-  const set = (sel, text) => { const el = $(sel); if (el) el.textContent = text; };
-  set("#present-eyebrow", p.kind);
-  set("#present-title", p.title || "Recorrido de cartas");
-  set("#present-label", p.labels[p.index] || ("Carta " + (p.index + 1)));
-  set("#present-name", card.name);
-  set("#present-keyword", card.keyword);
-  set("#present-question", card.question);
-  set("#present-counter", (p.index + 1) + " / " + p.cards.length);
-
-  const img = $("#present-img");
-  const fallback = $("#present-fallback");
+function presentCardHTML(card, index, labels) {
+  const label = labels[index] || ("Carta " + (index + 1));
   const src = getCardImage(card.n);
-  if (img && fallback) {
-    if (src) {
-      img.src = src;
-      img.alt = card.name;
-      img.hidden = false;
-      fallback.hidden = true;
-      img.style.animation = "none";
-      void img.offsetWidth;
-      img.style.animation = "";
-    } else {
-      img.hidden = true;
-      img.removeAttribute("src");
-      fallback.hidden = false;
-      fallback.innerHTML =
+  const media = src
+    ? '<img class="card-art" src="' + escapeHtml(src) + '" alt="' + escapeHtml(card.name) +
+      '" width="720" height="1246" decoding="async">'
+    : '<div class="card-fallback">' +
         '<span class="fb-num">' + escapeHtml(card.roman) + "</span>" +
         '<span class="fb-name">' + escapeHtml(card.name) + "</span>" +
-        '<span class="fb-symbol">' + escapeHtml(card.symbol) + "</span>";
-    }
-  }
-
-  const prev = $("#present-prev");
-  const next = $("#present-next");
-  const single = p.cards.length <= 1;
-  if (prev) { prev.disabled = p.index === 0; prev.hidden = single; }
-  if (next) { next.disabled = p.index === p.cards.length - 1; next.hidden = single; }
-
-  const dots = $("#present-dots");
-  if (dots) {
-    dots.innerHTML = single ? "" : p.cards.map((_, i) =>
-      '<span class="present-dot' + (i === p.index ? " is-active" : "") + '"></span>'
-    ).join("");
-  }
+        '<span class="fb-symbol">' + escapeHtml(card.symbol) + "</span>" +
+      "</div>";
+  return (
+    '<figure class="present-card-item">' +
+      '<p class="present-card-label"><span>' + (index + 1) + "</span> " + escapeHtml(label) + "</p>" +
+      '<div class="present-card-media">' + media + "</div>" +
+      '<figcaption class="present-card-caption">' +
+        '<h3 class="present-card-name">' + escapeHtml(card.name) + "</h3>" +
+        '<p class="present-card-keyword">' + escapeHtml(card.keyword) + "</p>" +
+        '<p class="present-card-question">' + escapeHtml(card.question) + "</p>" +
+      "</figcaption>" +
+    "</figure>"
+  );
 }
 
-function presentStep(delta) {
+function renderPresentation() {
   const p = state.present;
-  if (!p) return;
-  const next = p.index + delta;
-  if (next < 0 || next >= p.cards.length) return;
-  p.index = next;
-  renderPresentation();
+  if (!p || !p.cards.length) return;
+  const set = (sel, text) => { const el = $(sel); if (el) el.textContent = text; };
+  set("#present-eyebrow", p.kind);
+  set("#present-title", p.title || "Lectura de Áurea");
+
+  const spread = $("#present-spread");
+  if (spread) {
+    spread.dataset.count = String(p.cards.length);
+    spread.innerHTML = p.cards.map((card, i) => presentCardHTML(card, i, p.labels)).join("");
+  }
+
+  const n = p.cards.length;
+  set("#present-counter", n + (n === 1 ? " carta en el paño" : " cartas en el paño"));
 }
 
 function presentFromWork() {
@@ -1908,25 +1888,6 @@ function presentFromWork() {
     cards: sp.cards,
     labels: labels,
   });
-}
-
-let presentSwipeX = null;
-function initPresentSwipe() {
-  const fig = $("#present .present-stage");
-  if (!fig || fig.dataset.swipeBound) return;
-  fig.dataset.swipeBound = "1";
-  fig.addEventListener("pointerdown", (e) => {
-    if (e.pointerType === "mouse" && e.button !== 0) return;
-    if (e.target.closest("button")) return;
-    presentSwipeX = e.clientX;
-  });
-  fig.addEventListener("pointerup", (e) => {
-    if (presentSwipeX === null) return;
-    const dx = e.clientX - presentSwipeX;
-    presentSwipeX = null;
-    if (Math.abs(dx) > 45) presentStep(dx < 0 ? 1 : -1);
-  });
-  fig.addEventListener("pointercancel", () => { presentSwipeX = null; });
 }
 
 let zoomSwipeX = null;
@@ -2945,12 +2906,6 @@ function bindGlobalEvents() {
     const presentCloser = event.target.closest("[data-present-close]");
     if (presentCloser) { closePresentation(); return; }
 
-    const presentPrev = event.target.closest("#present-prev");
-    if (presentPrev) { presentStep(-1); return; }
-
-    const presentNext = event.target.closest("#present-next");
-    if (presentNext) { presentStep(1); return; }
-
     const onboardingDismiss = event.target.closest("[data-onboarding-dismiss]");
     if (onboardingDismiss) { dismissOnboarding(); return; }
 
@@ -2997,11 +2952,6 @@ function bindGlobalEvents() {
       return;
     }
 
-    if (presentOpen && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
-      event.preventDefault();
-      presentStep(event.key === "ArrowLeft" ? -1 : 1);
-      return;
-    }
     if (zoomOpen && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
       event.preventDefault();
       zoomStep(event.key === "ArrowLeft" ? -1 : 1);
@@ -3085,7 +3035,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initArteCarousel();
   initScrollSpy();
   initZoomSwipe();
-  initPresentSwipe();
   bindGlobalEvents();
   initAuth().then(() => {
     updateGreeting();

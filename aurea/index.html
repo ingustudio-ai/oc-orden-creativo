@@ -1139,24 +1139,12 @@
       <button class="btn btn-ghost btn-sm" type="button" data-present-close>Salir</button>
     </header>
     <div class="present-stage">
-      <button class="present-nav present-prev" type="button" id="present-prev" aria-label="Carta anterior">‹</button>
-      <figure class="present-figure">
-        <div class="present-card">
-          <img id="present-img" class="card-art" alt="">
-          <div id="present-fallback" class="card-fallback" hidden></div>
-        </div>
-        <figcaption class="present-info">
-          <p class="present-label" id="present-label"></p>
-          <h3 class="present-name" id="present-name"></h3>
-          <p class="present-keyword" id="present-keyword"></p>
-          <p class="present-question" id="present-question"></p>
-        </figcaption>
-      </figure>
-      <button class="present-nav present-next" type="button" id="present-next" aria-label="Carta siguiente">›</button>
+      <div class="present-cloth">
+        <div id="present-spread" class="present-spread" role="group" aria-label="Cartas sobre el paño"></div>
+      </div>
     </div>
     <footer class="present-foot">
       <p id="present-counter" class="present-counter"></p>
-      <div id="present-dots" class="present-dots" aria-hidden="true"></div>
     </footer>
   </section>
 </div>
