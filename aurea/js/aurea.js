@@ -2771,50 +2771,35 @@ function showOnboardingAgain() {
   if (first) first.focus({ preventScroll: true });
 }
 
-/* ========================= CARRUSEL DE LA LANDING ========================= */
+/* ========================= PREVIEW DE ARCANOS EN LA LANDING ========================= */
+/*
+ * La landing pública muestra solo una preview del mazo: seis cartas, sin
+ * interacción ni significados. Los 22 arcanos completos se abren dentro de
+ * la experiencia ÁUREA (con cuenta) o en el Kit.
+ */
+const LANDING_PREVIEW_CARDS = [0, 6, 8, 17, 18, 21];
+
 function initArteCarousel() {
   const rail = $("#arte-carousel");
   if (!rail || rail.dataset.bound) return;
   rail.dataset.bound = "1";
 
-  rail.innerHTML = CARDS.map((card) => {
+  rail.innerHTML = LANDING_PREVIEW_CARDS.map((n) => {
+    const card = cardByNumber(n);
+    if (!card) return "";
     const img = getCardImage(card.n);
     const media = img
-      ? '<img class="card-art" data-card="' + card.n + '" src="' + img + '" alt="" loading="lazy" decoding="async" width="720" height="1246">'
+      ? '<img class="card-art" data-card="' + card.n + '" src="' + img + '" alt="Arcano ' + escapeHtml(card.roman) + ": " + escapeHtml(card.name) + '" loading="lazy" decoding="async" width="720" height="1246">'
       : '<div class="card-fallback"><span class="fb-num">' + escapeHtml(card.roman) + '</span><span class="fb-name">' + escapeHtml(card.name) + "</span></div>";
     return (
-      '<button class="rail-card" type="button" data-rail-card="' + card.n + '" aria-label="Arcano ' + escapeHtml(card.roman) + ": " + escapeHtml(card.name) + '">' +
-        '<span class="rail-media">' + media + "</span>" +
-        '<span class="rail-caption"><span>' + escapeHtml(card.name) + "</span><em>" + escapeHtml(card.keyword) + "</em></span>" +
-      "</button>"
+      '<figure class="preview-card">' +
+        '<span class="preview-media">' + media + "</span>" +
+        '<figcaption class="preview-caption"><em>Arcano ' + escapeHtml(card.roman) + "</em><span>" + escapeHtml(card.name) + "</span></figcaption>" +
+      "</figure>"
     );
   }).join("");
 
-  rail.querySelectorAll("[data-rail-card]").forEach((btn) => {
-    btn.addEventListener("click", () => openCardZoom(Number(btn.dataset.railCard)));
-  });
   bindCardImages(rail);
-
-  const prev = $("#rail-prev");
-  const next = $("#rail-next");
-  function railStep() {
-    const first = $(".rail-card", rail);
-    if (!first) return 220;
-    const styles = window.getComputedStyle(rail);
-    const gap = parseFloat(styles.columnGap || styles.gap || "14") || 14;
-    return first.getBoundingClientRect().width + gap;
-  }
-  function updateRailButtons() {
-    if (!prev || !next) return;
-    const max = rail.scrollWidth - rail.clientWidth - 2;
-    prev.disabled = rail.scrollLeft <= 2;
-    next.disabled = rail.scrollLeft >= max;
-  }
-  if (prev) prev.addEventListener("click", () => rail.scrollBy({ left: -railStep() * 2, behavior: "smooth" }));
-  if (next) next.addEventListener("click", () => rail.scrollBy({ left: railStep() * 2, behavior: "smooth" }));
-  rail.addEventListener("scroll", updateRailButtons, { passive: true });
-  window.addEventListener("resize", updateRailButtons);
-  updateRailButtons();
 }
 
 function initScrollSpy() {
@@ -3010,13 +2995,23 @@ function bindGlobalEvents() {
 const LAUNCH_PROMO_END = new Date("2026-12-27T02:59:59Z"); // 26/12/2026 23:59 en Argentina (UTC-3)
 
 function applyLaunchAvailability() {
-  const expired = Date.now() > LAUNCH_PROMO_END.getTime();
+  const remaining = LAUNCH_PROMO_END.getTime() - Date.now();
+  const expired = remaining <= 0;
   document.querySelectorAll("[data-promo-only]").forEach((el) => {
     el.hidden = expired;
   });
   document.querySelectorAll("[data-general-only]").forEach((el) => {
     el.hidden = !expired;
   });
+  if (!expired) {
+    const days = Math.ceil(remaining / 86400000);
+    const label = remaining <= 86400000
+      ? "Último día"
+      : (days === 1 ? "Queda 1 día" : "Quedan " + days + " días");
+    document.querySelectorAll("[data-launch-countdown]").forEach((el) => {
+      el.textContent = "· " + label;
+    });
+  }
   if (expired) {
     const offerBtn = document.querySelector(".offer-btn");
     if (offerBtn) {
