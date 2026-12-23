@@ -343,12 +343,6 @@ const CARD_IMAGES = {
   21: "assets/cards/21-el-mundo.webp",
 };
 
-const POSITIONS = [
-  { key: "origen", label: "El origen / La raíz" },
-  { key: "presente", label: "Lo presente / La tensión" },
-  { key: "movimiento", label: "El movimiento / La integración" },
-];
-
 /* ========================= UTILIDADES ========================= */
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -579,7 +573,6 @@ const state = {
   user: null,
   profile: null,
   daily: null,
-  spread: null,
   workSpread: null,
   workSize: 3,
   pendingReset: false,
@@ -985,12 +978,11 @@ const AUTH_ROUTES = {
   "#/activar": "activar",
 };
 
-const PANELS = ["inicio", "carta", "tirada", "trabajo", "comunidad", "arcanos", "biblioteca", "kit", "lecturas", "diario", "sobre"];
+const PANELS = ["inicio", "carta", "trabajo", "comunidad", "arcanos", "biblioteca", "kit", "lecturas", "diario", "sobre"];
 
 const PANEL_LABELS = {
   inicio: "Inicio",
   carta: "Carta del día",
-  tirada: "Tirada de 3 cartas",
   trabajo: "Lienzo Áurea",
   comunidad: "Comunidad Áurea",
   arcanos: "Los 22 Arcanos",
@@ -1015,11 +1007,9 @@ function showView(name) {
     updateGreeting();
     initDailyCard();
     initOnboarding();
-    renderMoreMenu();
     paintIcons();
   } else {
     closePresentation();
-    closeMoreMenu();
   }
 }
 
@@ -1034,25 +1024,26 @@ function showPanel(key, opts) {
   const panel = PANELS.includes(key) ? key : "inicio";
   const target = $('[data-panel-view="' + panel + '"]');
   const contextbar = $("#app-contextbar");
-  $$(".menu-chip").forEach((c) => {
-    const active = c.dataset.panel === panel;
-    c.classList.toggle("is-active", active);
-    if (active) c.setAttribute("aria-current", "page");
-    else c.removeAttribute("aria-current");
-  });
-  $$(".tabbar-btn[data-panel]").forEach((b) => {
+  let activeBtn = null;
+  $$(".app-nav-btn").forEach((b) => {
     const active = b.dataset.panel === panel;
     b.classList.toggle("is-active", active);
-    if (active) b.setAttribute("aria-current", "page");
-    else b.removeAttribute("aria-current");
-  });
-  $$(".more-item").forEach((b) => {
-    const active = b.dataset.panel === panel;
-    b.classList.toggle("is-active", active);
-    if (active) b.setAttribute("aria-current", "page");
-    else b.removeAttribute("aria-current");
+    if (active) {
+      b.setAttribute("aria-current", "page");
+      activeBtn = b;
+    } else {
+      b.removeAttribute("aria-current");
+    }
   });
   $$("[data-panel-view]").forEach((p) => { p.hidden = p.dataset.panelView !== panel; });
+
+  if (activeBtn) {
+    const headerInner = $(".app-header-inner");
+    if (headerInner && headerInner.scrollWidth > headerInner.clientWidth + 2) {
+      const targetLeft = activeBtn.offsetLeft - (headerInner.clientWidth - activeBtn.offsetWidth) / 2;
+      headerInner.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+    }
+  }
 
   if (contextbar) {
     contextbar.hidden = panel === "inicio";
@@ -1108,7 +1099,11 @@ function renderRoute() {
     if (!sbClient) { go("#/ingreso"); return; }
     if (!state.user) { go("#/ingreso"); return; }
     if (!state.profile || !state.profile.has_access) { go("#/activar"); return; }
-    const panel = path.split("/")[2] || "inicio";
+    let panel = path.split("/")[2] || "inicio";
+    if (panel === "tirada") {
+      panel = "trabajo";
+      history.replaceState(null, "", "#/app/trabajo");
+    }
     showView("app");
     showPanel(panel);
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -1359,7 +1354,6 @@ async function handleLogout() {
   }
   state.user = null;
   state.profile = null;
-  state.spread = null;
   toast("Sesión cerrada.");
   go("#/");
 }
@@ -1579,35 +1573,7 @@ function fillDailyInfo(card) {
   set("#daily-question", card.question);
 }
 
-/* ========================= TIRADA DE 3 CARTAS ========================= */
-function pickThree() {
-  const pool = CARDS.slice();
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [pool[i], pool[j]] = [pool[j], pool[i]];
-  }
-  return pool.slice(0, 3);
-}
-
-function buildSynthesis(question, picked) {
-  const [a, b, c] = picked;
-  const lines = [];
-  lines.push(
-    "En el origen, " + a.name + " (" + a.keyword + ") sostiene la raíz de esta mirada: " + a.healing
-  );
-  lines.push(
-    "En lo presente, " + b.name + " nombra lo que se está pidiendo atención: " + b.question
-  );
-  lines.push(
-    "El movimiento llega con " + c.name + " —" + c.keyword + "— y propone un paso concreto: " + c.healing
-  );
-  const close = question
-    ? "Sobre «" + question + "», Áurea no predice: ordena la mirada. Llevate la pregunta y observá qué se mueve en los próximos días."
-    : "Áurea no predice: ordena la mirada. Llevate la pregunta y observá qué se mueve en los próximos días.";
-  lines.push(close);
-  return lines.join("\n\n");
-}
-
+/* ========================= LIENZO ÁUREA ========================= */
 function slotInfoHTML(card) {
   return (
     "<h4>" + escapeHtml(card.name) + "</h4>" +
@@ -1624,149 +1590,6 @@ function slotInfoHTML(card) {
     '<div class="slot-actions"><button class="btn btn-ghost btn-sm" type="button" data-open-card="' + card.n + '">Ver arcano completo</button></div>'
   );
 }
-
-function renderSpread(picked) {
-  const stage = $("#spread-stage");
-  if (!stage) return;
-  stage.hidden = false;
-
-  $$(".spread-slot", stage).forEach((slot, i) => {
-    const card = picked[i];
-    const position = POSITIONS[i];
-    const flip = $(".flip", slot);
-    const face = $("[data-slot-face]", slot);
-    const info = $("[data-slot-info]", slot);
-
-    flip.classList.remove("is-flipped");
-    face.innerHTML =
-      '<div class="face face-back"><img class="card-art" src="assets/cards/dorso.webp" alt="Reverso de la carta"><span class="face-hint">' +
-      escapeHtml(position.label) +
-      "</span></div>" +
-      '<div class="face face-front">' + cardFaceHTML(card, position.label + ":") + "</div>";
-
-    info.hidden = true;
-    info.innerHTML = slotInfoHTML(card);
-
-    setTimeout(() => {
-      flip.classList.add("is-flipped");
-      setTimeout(() => { info.hidden = false; }, 500);
-    }, 300 + i * 750);
-  });
-
-  setTimeout(() => { bindCardImages(stage); }, 1800);
-}
-
-async function handleDraw(event) {
-  event.preventDefault();
-  const questionInput = $("#spread-question");
-  const question = questionInput ? questionInput.value.trim() : "";
-  const picked = pickThree();
-
-  state.spread = { question: question, cards: picked };
-  renderSpread(picked);
-
-  const synthesis = $("#synthesis");
-  const text = $("#synthesis-text");
-  const status = $("#spread-status");
-  if (status) setMsg(status, "", null);
-
-  setTimeout(() => {
-    if (synthesis) synthesis.hidden = false;
-    if (text) text.textContent = buildSynthesis(question, picked);
-    saveCurrentReading(status);
-  }, 2400);
-}
-
-async function saveCurrentReading(statusEl) {
-  const spread = state.spread;
-  if (!spread) return;
-
-  if (!SUPABASE_READY || !sbClient || !state.user) {
-    setMsg(statusEl, "Conectá tu cuenta para guardar esta lectura en tu historial.", "info");
-    return;
-  }
-
-  const payload = {
-    user_id: state.user.id,
-    question: spread.question || "—",
-    cards: spread.cards.map((c, i) => ({
-      position: POSITIONS[i].label,
-      number: c.n,
-      name: c.name,
-      keyword: c.keyword,
-      question: c.question,
-    })),
-  };
-
-  const { error } = await sbClient.from("readings").insert(payload);
-  if (error) setMsg(statusEl, "No se pudo guardar la lectura. Intentá nuevamente.", "error");
-  else setMsg(statusEl, "Lectura guardada en tu historial.", "ok");
-}
-
-function resetSpread() {
-  state.spread = null;
-  const stage = $("#spread-stage");
-  if (stage) { stage.hidden = true; stage.innerHTML = stageHTML; }
-  const synthesis = $("#synthesis");
-  if (synthesis) synthesis.hidden = true;
-  const input = $("#spread-question");
-  if (input) input.value = "";
-  const status = $("#spread-status");
-  if (status) setMsg(status, "", null);
-}
-
-const stageHTML = `
-  <article class="spread-slot" data-position="0">
-    <p class="slot-label"><span>1</span> El origen / La raíz</p>
-    <div class="flip slot-flip"><div class="flip-inner" data-slot-face></div></div>
-    <div class="slot-info" data-slot-info hidden></div>
-  </article>
-  <article class="spread-slot" data-position="1">
-    <p class="slot-label"><span>2</span> Lo presente / La tensión</p>
-    <div class="flip slot-flip"><div class="flip-inner" data-slot-face></div></div>
-    <div class="slot-info" data-slot-info hidden></div>
-  </article>
-  <article class="spread-slot" data-position="2">
-    <p class="slot-label"><span>3</span> El movimiento / La integración</p>
-    <div class="flip slot-flip"><div class="flip-inner" data-slot-face></div></div>
-    <div class="slot-info" data-slot-info hidden></div>
-  </article>`;
-
-function buildSpreadSummaryText() {
-  const sp = state.spread;
-  if (!sp) return "";
-  const lines = ["ÁUREA · Tirada de 3 cartas"];
-  if (sp.question) lines.push("Pregunta: " + sp.question);
-  sp.cards.forEach((c, i) => {
-    lines.push((i + 1) + ". " + POSITIONS[i].label + ": " + c.name + " (" + c.keyword + ")");
-  });
-  lines.push("", "Síntesis sistémica:", buildSynthesis(sp.question, sp.cards));
-  return lines.join("\n");
-}
-
-async function copySpreadSynthesis() {
-  const text = buildSpreadSummaryText();
-  if (!text) return;
-  const status = $("#spread-status");
-  const ok = await copyText(text);
-  if (status) setMsg(status, ok ? "Síntesis copiada al portapapeles." : "No se pudo copiar.", ok ? "ok" : "error");
-  if (status) setTimeout(() => setMsg(status, "", null), 3500);
-}
-
-function saveSpreadToDiary() {
-  const sp = state.spread;
-  if (!sp) return;
-  saveDiaryEntry({
-    type: "Tirada de 3",
-    title: sp.cards.map((c) => c.name).join(" · "),
-    question: sp.question || "Sin pregunta",
-    synthesis: buildSynthesis(sp.question, sp.cards),
-    cardN: sp.cards[0].n,
-    cards: sp.cards.map((c) => ({ n: c.n, name: c.name, keyword: c.keyword })),
-  });
-}
-
-/* ========================= LIENZO ÁUREA ========================= */
 const WORK_LABELS = {
   1: ["La carta"],
   3: ["El origen / La raíz", "Lo presente / La tensión", "El movimiento / La integración"],
@@ -2073,16 +1896,6 @@ function presentStep(delta) {
   if (next < 0 || next >= p.cards.length) return;
   p.index = next;
   renderPresentation();
-}
-
-function presentFromSpread() {
-  if (!state.spread) return;
-  openPresentation({
-    kind: "Tirada de 3 cartas",
-    title: state.spread.question || "Origen · Presente · Movimiento",
-    cards: state.spread.cards,
-    labels: POSITIONS.map((p) => p.label),
-  });
 }
 
 function presentFromWork() {
@@ -2581,7 +2394,7 @@ async function loadReadings() {
     list.innerHTML = "";
     if (empty) {
       empty.hidden = false;
-      if (emptyText) emptyText.textContent = "Todavía no guardaste ninguna lectura. Hacé una tirada de tres cartas y va a aparecer acá.";
+      if (emptyText) emptyText.textContent = "Todavía no guardaste ninguna lectura. Abrí el Lienzo Áurea y hacé tu primera tirada.";
     }
     return;
   }
@@ -2992,58 +2805,6 @@ function showOnboardingAgain() {
   if (first) first.focus({ preventScroll: true });
 }
 
-/* ========================= MENÚ "MÁS" ========================= */
-const MORE_ITEMS = [
-  ["inicio", "home", "Inicio"],
-  ["carta", "sun", "Carta del día"],
-  ["tirada", "cards", "Tirada de 3"],
-  ["trabajo", "canvas", "Lienzo Áurea"],
-  ["arcanos", "compass", "Los 22 Arcanos"],
-  ["biblioteca", "book", "Biblioteca"],
-  ["kit", "printer", "Kit imprimible"],
-  ["lecturas", "bookmark", "Mis lecturas"],
-  ["diario", "pen", "Mi diario"],
-  ["sobre", "infinity", "Sobre Áurea"],
-  ["comunidad", "users", "Comunidad"],
-];
-
-function renderMoreMenu() {
-  const list = $("#more-list");
-  if (!list) return;
-  const activeChip = $(".menu-chip.is-active");
-  const active = activeChip ? activeChip.dataset.panel : "inicio";
-  list.innerHTML = MORE_ITEMS.map(([panel, icon, label]) =>
-    '<button class="more-item' + (panel === active ? " is-active" : "") + '" type="button" data-panel="' + panel + '">' +
-      '<span class="chip-icon" aria-hidden="true">' + iconSvg(icon) + "</span>" +
-      "<span>" + escapeHtml(label) + "</span>" +
-    "</button>"
-  ).join("");
-}
-
-function openMoreMenu() {
-  const menu = $("#more-menu");
-  const btn = $("#btn-more-menu");
-  if (!menu) return;
-  renderMoreMenu();
-  menu.hidden = false;
-  if (btn) btn.setAttribute("aria-expanded", "true");
-  requestAnimationFrame(() => {
-    const first = $(".more-item", menu);
-    if (first) first.focus({ preventScroll: true });
-  });
-}
-
-function closeMoreMenu() {
-  const menu = $("#more-menu");
-  const btn = $("#btn-more-menu");
-  if (!menu || menu.hidden) return;
-  menu.hidden = true;
-  if (btn) {
-    btn.setAttribute("aria-expanded", "false");
-    if (document.body.classList.contains("is-app")) btn.focus({ preventScroll: true });
-  }
-}
-
 /* ========================= CARRUSEL DE LA LANDING ========================= */
 function initArteCarousel() {
   const rail = $("#arte-carousel");
@@ -3130,8 +2891,6 @@ function activeOverlay() {
   if (slide && !slide.hidden) return $(".slide-panel", slide);
   const modal = $("#modal");
   if (modal && !modal.hidden) return $(".modal-dialog", modal);
-  const more = $("#more-menu");
-  if (more && !more.hidden) return $(".more-panel", more);
   return null;
 }
 
@@ -3192,26 +2951,12 @@ function bindGlobalEvents() {
     const presentNext = event.target.closest("#present-next");
     if (presentNext) { presentStep(1); return; }
 
-    const moreCloser = event.target.closest("[data-more-close]");
-    if (moreCloser) { closeMoreMenu(); return; }
-
-    const moreBtn = event.target.closest("#btn-more-menu");
-    if (moreBtn) {
-      const menu = $("#more-menu");
-      if (menu && !menu.hidden) closeMoreMenu();
-      else openMoreMenu();
-      return;
-    }
-
     const onboardingDismiss = event.target.closest("[data-onboarding-dismiss]");
     if (onboardingDismiss) { dismissOnboarding(); return; }
 
     const showOnboarding = event.target.closest("#btn-show-onboarding");
     if (showOnboarding) { showOnboardingAgain(); return; }
 
-    if (event.target.closest("#btn-spread-copy")) { copySpreadSynthesis(); return; }
-    if (event.target.closest("#btn-spread-save")) { saveSpreadToDiary(); return; }
-    if (event.target.closest("#btn-spread-present")) { presentFromSpread(); return; }
     if (event.target.closest("#btn-diary-export")) { exportDiary(); return; }
     if (event.target.closest("#btn-diary-clear")) { clearDiary(); return; }
 
@@ -3225,7 +2970,6 @@ function bindGlobalEvents() {
     const panelTrigger = event.target.closest("[data-panel]");
     if (panelTrigger) {
       if (panelTrigger.closest("#app-onboarding")) dismissOnboarding();
-      closeMoreMenu();
       showPanel(panelTrigger.dataset.panel, { scroll: true });
       if (state.user || document.body.classList.contains("is-app")) {
         history.replaceState(null, "", "#/app/" + panelTrigger.dataset.panel);
@@ -3244,12 +2988,9 @@ function bindGlobalEvents() {
     const presentOpen = present && !present.hidden;
     const zoom = $("#zoom");
     const zoomOpen = zoom && !zoom.hidden;
-    const more = $("#more-menu");
-    const moreOpen = more && !more.hidden;
 
     if (event.key === "Escape") {
       if (presentOpen) { closePresentation(); return; }
-      if (moreOpen) { closeMoreMenu(); return; }
       if (zoomOpen) { closeCardZoom(); return; }
       closeModal();
       closeSlide();
@@ -3298,11 +3039,6 @@ function bindGlobalEvents() {
   if (resetSave) resetSave.addEventListener("click", handleReset);
   const activate = $("#form-activate");
   if (activate) activate.addEventListener("submit", handleActivate);
-
-  const spreadForm = $("#spread-form");
-  if (spreadForm) spreadForm.addEventListener("submit", handleDraw);
-  const newSpread = $("#btn-new-spread");
-  if (newSpread) newSpread.addEventListener("click", resetSpread);
 
   const loginLink = $("#btn-login");
   if (loginLink) loginLink.addEventListener("click", (e) => { e.preventDefault(); go("#/ingreso"); });

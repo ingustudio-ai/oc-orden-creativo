@@ -170,6 +170,7 @@ main, .site-header, .modal, .toast, .config-banner { position: relative; z-index
 .icon-btn:hover { border-color: var(--borde); background: rgba(217, 178, 100, 0.08); }
 
 .only-mobile { display: none; }
+.is-app .only-mobile { display: none; }
 
 /* ---------- Botones ---------- */
 .btn {
@@ -877,30 +878,37 @@ main, .site-header, .modal, .toast, .config-banner { position: relative; z-index
 }
 .app-sub { color: var(--crema-muted); font-style: italic; margin-top: 0.9rem; }
 
-.app-menu {
-  position: sticky; top: 74px; z-index: 45;
-  display: flex; flex-wrap: wrap; gap: 0.55rem 0.9rem; justify-content: center;
-  margin-bottom: clamp(1.1rem, 2.6vw, 1.6rem);
-  padding: 0.85rem 0.9rem;
-  border: 1px solid var(--borde-suave); border-radius: 18px;
-  background: rgba(10, 8, 18, 0.9);
+/* Header de la app · botones de navegación */
+.app-header {
+  position: sticky; top: 74px; z-index: 55;
+  background: rgba(9, 7, 16, 0.92);
   backdrop-filter: blur(14px);
+  border-top: 1px solid var(--borde-suave);
+  border-bottom: 1px solid var(--borde);
   box-shadow: 0 18px 36px -30px rgba(0, 0, 0, 0.95);
 }
-.menu-group {
-  display: flex; flex-wrap: nowrap; gap: 0.5rem; justify-content: center;
-  align-items: center;
+.app-header-inner {
+  display: flex; align-items: center;
+  padding: 0.5rem 0;
+  overflow-x: auto; overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
 }
-.menu-group + .menu-group {
-  padding-left: 0.9rem; border-left: 1px solid var(--borde-suave);
+.app-header-inner::-webkit-scrollbar { display: none; }
+.app-nav {
+  display: flex; align-items: center; gap: 0.45rem;
+  width: max-content; margin-inline: auto;
+  padding: 0 1rem;
 }
-
-.menu-chip {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  min-height: 42px; padding: 0.5rem 0.95rem;
+.app-nav-btn {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  min-height: 40px; padding: 0.45rem 0.9rem;
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid var(--borde-suave); border-radius: 999px;
-  font-family: var(--fuente-display); font-size: 0.62rem;
+  font-family: var(--fuente-display); font-size: 0.6rem;
   letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--crema-dim); cursor: pointer;
   transition: all 0.25s var(--transicion);
@@ -908,12 +916,12 @@ main, .site-header, .modal, .toast, .config-banner { position: relative; z-index
 }
 .chip-icon { display: inline-grid; place-items: center; color: var(--dorado); line-height: 0; }
 .chip-icon svg, .search-icon svg, .icon svg { width: 16px; height: 16px; display: block; }
-.menu-chip:hover { border-color: var(--borde); color: var(--dorado-claro); transform: translateY(-2px); }
-.menu-chip.is-active, .tabbar-btn.is-active, .more-item.is-active {
+.app-nav-btn:hover { border-color: var(--borde); color: var(--dorado-claro); transform: translateY(-2px); }
+.app-nav-btn.is-active {
   background: linear-gradient(135deg, rgba(244, 227, 189, 0.95), rgba(217, 178, 100, 0.95));
   color: #14100a; border-color: transparent;
 }
-.menu-chip.is-active .chip-icon, .tabbar-btn.is-active .chip-icon, .more-item.is-active .chip-icon { color: #14100a; }
+.app-nav-btn.is-active .chip-icon { color: #14100a; }
 
 .panel { scroll-margin-top: 170px; }
 .panel[hidden] { display: none; }
@@ -1054,9 +1062,6 @@ main, .site-header, .modal, .toast, .config-banner { position: relative; z-index
 .free-result { animation: fadeUp 0.7s var(--transicion) both; }
 
 /* ---------- Tirada ---------- */
-.spread-form { max-width: 640px; margin-bottom: clamp(1.8rem, 4vw, 2.6rem); }
-.spread-form .btn { justify-self: center; }
-
 .spread-stage {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1rem, 3vw, 2rem);
@@ -1925,7 +1930,7 @@ button.modal-card:focus-visible { outline: 2px solid var(--dorado); outline-offs
   margin-bottom: clamp(1.6rem, 4vw, 2.2rem);
 }
 .onboarding[hidden] { display: none; }
-#app-onboarding { margin-bottom: 0; scroll-margin-top: 150px; }
+#app-onboarding { margin-bottom: 0; scroll-margin-top: 154px; }
 .onboarding-close {
   position: absolute; top: 0.75rem; right: 0.75rem;
   width: 36px; height: 36px; border-radius: 50%;
@@ -1967,51 +1972,6 @@ button.modal-card:focus-visible { outline: 2px solid var(--dorado); outline-offs
 @media (max-width: 760px) {
   .onboarding-steps { grid-template-columns: 1fr; }
 }
-
-/* ---------- Navegación móvil ---------- */
-.app-tabbar { display: none; }
-.more-menu {
-  position: fixed; inset: 0; z-index: 96;
-  display: flex; align-items: flex-end;
-}
-.more-menu[hidden] { display: none; }
-.more-backdrop {
-  position: absolute; inset: 0;
-  background: rgba(4, 3, 8, 0.78); backdrop-filter: blur(4px);
-  animation: fadeIn 0.25s ease both;
-}
-.more-panel {
-  position: relative; width: 100%; max-height: 82dvh; overflow-y: auto;
-  border-radius: 22px 22px 0 0; border-top: 1px solid var(--borde);
-  background: linear-gradient(180deg, rgba(28, 20, 50, 0.99) 0%, rgba(9, 7, 16, 1) 45%);
-  box-shadow: 0 -30px 80px -30px rgba(0, 0, 0, 0.95);
-  padding: 0 1rem calc(1.1rem + env(safe-area-inset-bottom, 0px));
-  animation: slideUp 0.32s var(--transicion) both;
-}
-.more-bar {
-  position: sticky; top: 0; z-index: 2;
-  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
-  padding: 0.9rem 0 0.7rem;
-  background: linear-gradient(180deg, rgba(28, 20, 50, 0.99) 70%, rgba(28, 20, 50, 0));
-}
-.more-bar .slide-grabber { top: 0.35rem; }
-.more-title {
-  margin: 0; font-family: var(--fuente-display); font-size: 0.68rem;
-  letter-spacing: 0.24em; text-transform: uppercase; color: var(--dorado);
-}
-.more-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; padding-top: 0.2rem; }
-.more-item {
-  display: flex; align-items: center; gap: 0.65rem;
-  min-height: 54px; padding: 0.7rem 0.8rem;
-  border: 1px solid var(--borde-suave); border-radius: 14px;
-  background: rgba(255, 255, 255, 0.02);
-  color: var(--crema-dim); font-family: var(--fuente-texto); font-size: 0.95rem;
-  text-align: left; cursor: pointer;
-  transition: border-color 0.25s, background 0.25s, transform 0.25s;
-}
-.more-item:hover { border-color: var(--borde); color: var(--dorado-claro); transform: translateY(-2px); }
-.more-item .chip-icon svg { width: 19px; height: 19px; }
-.more-item.is-active { color: #14100a; }
 
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes slideUp { from { transform: translateY(100%); } to { transform: none; } }
@@ -2226,31 +2186,10 @@ button.modal-card:focus-visible { outline: 2px solid var(--dorado); outline-offs
 }
 
 @media (max-width: 860px) {
-  .app-menu { display: none; }
-  .app-tabbar {
-    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
-    background: rgba(10, 8, 18, 0.96);
-    backdrop-filter: blur(16px);
-    border-top: 1px solid var(--borde);
-    padding: 0.35rem 0.35rem calc(0.35rem + env(safe-area-inset-bottom, 0px));
-    box-shadow: 0 -18px 40px -30px rgba(0, 0, 0, 0.95);
-  }
-  .tabbar-btn {
-    display: grid; justify-items: center; align-content: center; gap: 0.18rem;
-    min-height: 52px; padding: 0.35rem 0.15rem;
-    background: none; border: 0; border-radius: 12px;
-    color: var(--crema-muted); cursor: pointer;
-    font-family: var(--fuente-display); font-size: 0.5rem;
-    letter-spacing: 0.12em; text-transform: uppercase;
-    transition: background 0.25s, color 0.25s;
-  }
-  .tabbar-btn .chip-icon svg { width: 19px; height: 19px; }
-  .tabbar-btn.is-active { background: rgba(217, 178, 100, 0.12); color: var(--dorado-claro); }
-  .tabbar-btn.is-active .chip-icon { color: var(--dorado-claro); }
-  .is-app .app-wrap { padding-bottom: 7.5rem; }
-  .is-app .toast { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
-  .panel { scroll-margin-top: 96px; }
+  .app-header-inner { padding: 0.45rem 0; }
+  .app-nav { padding: 0 0.85rem; gap: 0.4rem; }
+  .app-nav-btn { min-height: 38px; padding: 0.4rem 0.8rem; font-size: 0.56rem; }
+  .panel { scroll-margin-top: 150px; }
 }
 
 /* ---------- Inicio · dashboard visual ---------- */
@@ -2320,7 +2259,7 @@ button.modal-card:focus-visible { outline: 2px solid var(--dorado); outline-offs
 
 .home-tiles {
   display: grid; gap: clamp(0.8rem, 2.2vw, 1.2rem);
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 .home-tile {
   position: relative; overflow: hidden; display: block; width: 100%;
@@ -2376,7 +2315,7 @@ button.modal-card:focus-visible { outline: 2px solid var(--dorado); outline-offs
   border: 1px solid var(--borde-suave); border-radius: 999px;
   background: rgba(10, 8, 18, 0.72);
   backdrop-filter: blur(10px);
-  scroll-margin-top: 160px;
+  scroll-margin-top: 154px;
 }
 .app-contextbar[hidden] { display: none; }
 .context-back {
@@ -2511,7 +2450,8 @@ button.modal-card:focus-visible { outline: 2px solid var(--dorado); outline-offs
 }
 
 @media (max-width: 860px) {
-  .app-contextbar { scroll-margin-top: 92px; }
+  .app-contextbar { scroll-margin-top: 148px; }
+  #app-onboarding { scroll-margin-top: 148px; }
   .context-title { font-size: 0.55rem; letter-spacing: 0.16em; }
 }
 
