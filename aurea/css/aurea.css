@@ -705,6 +705,7 @@ main, .site-header, .modal, .toast, .config-banner { position: relative; z-index
   font-size: 0.68rem;
   letter-spacing: 0.12em;
 }
+.offer-btn-wa { margin-top: 0.55rem; min-height: 46px; font-size: 0.64rem; letter-spacing: 0.1em; }
 /* Kit de lanzamiento: botones y destacados en violeta oscuro con tipografía dorada */
 .launch .btn-gold {
   background: linear-gradient(135deg, #4a2e7a 0%, #2c1b49 55%, #160f2b 100%);
