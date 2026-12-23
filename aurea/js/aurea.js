@@ -1880,7 +1880,12 @@ function renderPresentation() {
 
 function presentFromWork() {
   const sp = state.workSpread;
-  if (!sp) return;
+  if (!sp) {
+    toast("Primero tirá las cartas para abrir el modo presentación.");
+    const draw = $("#btn-work-draw");
+    if (draw) draw.focus({ preventScroll: true });
+    return;
+  }
   const labels = WORK_LABELS[sp.count] || WORK_LABELS[3];
   openPresentation({
     kind: "Lienzo Áurea · " + sp.count + (sp.count === 1 ? " carta" : " cartas"),

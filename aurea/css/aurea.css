@@ -1354,6 +1354,9 @@ main, .site-header, .modal, .toast, .config-banner { position: relative; z-index
 .work-shuffle { min-height: 40px; padding: 0.5rem 1.1rem; font-size: 0.62rem; }
 
 .work-form { display: grid; gap: 0.9rem; }
+.work-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.work-actions .btn { flex: 1 1 200px; justify-content: center; }
+.work-present-btn .chip-icon svg { width: 17px; height: 17px; }
 
 .work-size { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .work-size-btn {

@@ -768,7 +768,10 @@
                 <button class="work-size-btn" type="button" data-size="5" aria-pressed="false">5 cartas</button>
               </div>
             </div>
-            <button class="btn btn-gold" type="submit" id="btn-work-draw">Tirar las cartas</button>
+            <div class="work-actions">
+              <button class="btn btn-gold" type="submit" id="btn-work-draw">Tirar las cartas</button>
+              <button class="btn btn-ghost work-present-btn" type="button" id="btn-work-present"><span class="chip-icon" data-icon="present" aria-hidden="true"></span> Modo presentación</button>
+            </div>
           </form>
         </div>
 
@@ -780,7 +783,6 @@
           <div class="synthesis-actions">
             <button class="btn btn-ghost" type="button" id="btn-work-new">Nueva tirada</button>
             <button class="btn btn-ghost btn-sm" type="button" id="btn-work-copy">Copiar resumen</button>
-            <button class="btn btn-gold btn-sm" type="button" id="btn-work-present">Modo presentación</button>
             <button class="btn btn-ghost btn-sm" type="button" id="btn-work-save">Guardar en mi diario</button>
             <span id="work-status" class="form-msg" role="status" aria-live="polite"></span>
           </div>
